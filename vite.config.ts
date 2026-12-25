@@ -14,15 +14,6 @@ export default defineConfig({
     ],
     test: {
         expect: { requireAssertions: true },
-        // fake values, the app does not start without them
-        env: {
-            DISCORD_CLIENT_ID: "100",
-            DISCORD_CLIENT_SECRET: "test-client-secret",
-            DISCORD_TOKEN: "test-bot-token",
-            API_BASE: "http://api.test/",
-            SESSION_SECRET: Buffer.alloc(32, 1).toString("base64"),
-            ORIGIN: "http://localhost:5173",
-        },
         projects: [
             {
                 extends: "./vite.config.ts",
