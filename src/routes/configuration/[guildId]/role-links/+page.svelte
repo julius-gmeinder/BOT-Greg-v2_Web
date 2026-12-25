@@ -1,0 +1,159 @@
+<script lang="ts">
+    import { enhance } from "$app/forms";
+    import { resolve } from "$app/paths";
+    import PageHeader from "#lib/components/page-header.svelte";
+    import RoleLinkCard from "#lib/components/role-link-card.svelte";
+    import { submitAction } from "#lib/components/submit-action.ts";
+    import Button from "#lib/components/ui/button.svelte";
+    import Dialog from "#lib/components/ui/dialog.svelte";
+    import Notice from "#lib/components/ui/notice.svelte";
+    import Select from "#lib/components/ui/select.svelte";
+    import type { PageProps } from "./$types";
+
+    // api limit, counts the links of the whole server
+    const maxLinks = 20;
+
+    let { data }: PageProps = $props();
+
+    const cards = $derived(data.cards ?? []);
+    const count = $derived(cards.reduce((sum, card) => sum + card.links.length, 0));
+    const full = $derived(count >= maxLinks);
+
+    let linkOpen = $state(false);
+    let unlinkOpen = $state(false);
+    let pending = $state(false);
+    let botRoleId = $state("");
+    let linkedRoleId = $state("");
+
+    const card = $derived(cards.find((x) => x.role.id === botRoleId));
+    const linked = $derived(card?.links.find((x) => x.id === linkedRoleId));
+    const options = $derived(
+        (data.linkable ?? [])
+            .filter((role) => !card?.links.some((x) => x.id === role.id))
+            .map((role) => ({
+                value: role.id,
+                label: role.name,
+                color: role.color ? `#${role.color.toString(16).padStart(6, "0")}` : undefined,
+            })),
+    );
+
+    function openLink(roleId: string) {
+        botRoleId = roleId;
+        linkedRoleId = "";
+        linkOpen = true;
+    }
+
+    function openUnlink(roleId: string, linkedId: string) {
+        botRoleId = roleId;
+        linkedRoleId = linkedId;
+        unlinkOpen = true;
+    }
+
+    const submit = (success: string, ondone: () => void) =>
+        submitAction({
+            success,
+            ondone,
+            onstart: () => (pending = true),
+            onend: () => (pending = false),
+        });
+</script>
+
+<div class="role-links">
+    <PageHeader
+        title="Role links"
+        description="A linked role gets mentioned too whenever Greg mentions his role in an alert."
+    />
+
+    {#if !data.roleManagement}
+        <Notice title="Role management is off">
+            Role links need Gregs own roles. You can turn role management on in the
+            <a href={resolve("/configuration/[guildId]/settings", { guildId: data.guildId })}>settings</a>.
+        </Notice>
+    {:else}
+        <p class="count">
+            <strong>{count} / {maxLinks}</strong> links used on this server
+        </p>
+
+        {#if full}
+            <Notice variant="warning">
+                You have reached the maximum of {maxLinks} links. Unlink a role to add a new one.
+            </Notice>
+        {/if}
+
+        {#if cards.some((x) => x.role.missing)}
+            <Notice variant="warning" title="Some of Gregs roles are missing">
+                They were deleted in Discord. Turn role management off and on again in the
+                <a href={resolve("/configuration/[guildId]/settings", { guildId: data.guildId })}>settings</a>
+                to recreate them. This also removes all role links.
+            </Notice>
+        {/if}
+
+        {#each cards as item, index (item.role.id)}
+            <RoleLinkCard
+                role={item.role}
+                links={item.links}
+                isAlertRole={index === 0}
+                linkDisabled={full}
+                onlink={() => openLink(item.role.id)}
+                onunlink={(x: { id: string }) => openUnlink(item.role.id, x.id)}
+            />
+        {/each}
+    {/if}
+</div>
+
+<Dialog bind:open={linkOpen} title="Link role" description="Mentioned together with {card?.role.name ?? 'this role'}">
+    <form
+        id="link-form"
+        method="POST"
+        action="?/link"
+        {@attach enhance(submit("Roles linked", () => (linkOpen = false)))}
+    >
+        <input type="hidden" name="botRoleId" value={botRoleId} />
+        <Select label="Role" name="linkedRoleId" placeholder="Choose a role" bind:value={linkedRoleId} {options} />
+    </form>
+    {#snippet footer()}
+        <Button onclick={() => (linkOpen = false)}>Cancel</Button>
+        <Button variant="primary" type="submit" form="link-form" disabled={!linkedRoleId || full} loading={pending}>
+            Link roles
+        </Button>
+    {/snippet}
+</Dialog>
+
+<Dialog bind:open={unlinkOpen} title="Unlink roles?">
+    <p class="confirm">
+        <strong>{linked?.name}</strong> will no longer be mentioned together with <strong>{card?.role.name}</strong>.
+    </p>
+    <form
+        id="unlink-form"
+        method="POST"
+        action="?/unlink"
+        {@attach enhance(submit("Roles unlinked", () => (unlinkOpen = false)))}
+    >
+        <input type="hidden" name="botRoleId" value={botRoleId} />
+        <input type="hidden" name="linkedRoleId" value={linkedRoleId} />
+    </form>
+    {#snippet footer()}
+        <Button onclick={() => (unlinkOpen = false)}>Cancel</Button>
+        <Button variant="danger" type="submit" form="unlink-form" loading={pending}>Unlink roles</Button>
+    {/snippet}
+</Dialog>
+
+<style>
+    .role-links {
+        --role-links-gap: var(--space-4);
+
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--role-links-gap);
+    }
+
+    .count {
+        --role-links-count-text: var(--color-text-muted);
+
+        color: var(--role-links-count-text);
+    }
+
+    .confirm {
+        overflow-wrap: anywhere;
+    }
+</style>

@@ -1,0 +1,158 @@
+/* everything shared: 1. raw values, 2. meanings */
+
+:root {
+    color-scheme: light dark;
+
+    /* 1. raw values: palette */
+    --amber-100: #fdeec9;
+    --amber-300: #fdc75b;
+    --amber-500: #fbac18;
+    --amber-600: #e99c0a;
+    --amber-800: #8a5700;
+    --amber-900: #4a3000;
+    --amber-950: #2b2008;
+    --stone-0: #ffffff;
+    --stone-50: #f8f6f3;
+    --stone-100: #f1eee9;
+    --stone-200: #e4dfd7;
+    --stone-300: #d3ccc2;
+    --stone-400: #b0a89d;
+    --stone-500: #857d73;
+    --stone-600: #625b53;
+    --stone-700: #48433d;
+    --stone-750: #37332e;
+    --stone-800: #2a2723;
+    --stone-850: #221f1c;
+    --stone-900: #1b1916;
+    --stone-950: #131110;
+    --green-100: #e2f2e7;
+    --green-300: #85d6a1;
+    --green-800: #17602f;
+    --green-950: #14291b;
+    --red-100: #fbe7e4;
+    --red-300: #ff9c90;
+    --red-700: #b02a1f;
+    --red-800: #8f1f16;
+    --red-950: #311a16;
+    --black-alpha-50: rgb(19 17 16 / 50%);
+    --black-alpha-70: rgb(0 0 0 / 68%);
+    --black-alpha-12: rgb(19 17 16 / 12%);
+
+    /* spacing */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4rem;
+
+    /* type */
+    --font-sans:
+        system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+    --font-size-xs: 0.75rem;
+    --font-size-s: 0.8125rem;
+    --font-size-m: 0.9375rem;
+    --font-size-l: 1.0625rem;
+    --font-size-xl: 1.375rem;
+    --font-size-2xl: 1.75rem;
+    --font-size-3xl: 2.5rem;
+    /* phones zoom into inputs below 16px */
+    --font-size-input: var(--font-size-m);
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-bold: 650;
+    --line-height-tight: 1.2;
+    --line-height-normal: 1.5;
+    --letter-spacing-tight: -0.015em;
+
+    /* sizes */
+    --size-icon-s: 0.875rem;
+    --size-icon-m: 1rem;
+    --size-icon-l: 1.25rem;
+    --size-control-s: 2rem;
+    --size-control-m: 2.5rem;
+    --size-hit: 2rem;
+    --size-dialog: 30rem;
+    --size-popup-max: 18rem;
+    --size-tooltip-max: 16rem;
+    --size-toast: 22rem;
+    --size-content: 60rem;
+    --radius-s: 4px;
+    --radius-m: 6px;
+    --radius-l: 8px;
+    --radius-round: 999px;
+    --border-width: 1px;
+    --focus-width: 2px;
+    --focus-offset: 2px;
+
+    /* motion */
+    --duration-fast: 120ms;
+    --duration-normal: 180ms;
+    --duration-spin: 700ms;
+    --easing: cubic-bezier(0.2, 0, 0, 1);
+
+    /* layers */
+    --layer-dialog: 40;
+    --layer-popup: 50;
+    --layer-toast: 60;
+
+    /* 2. meanings */
+    --color-bg: light-dark(var(--stone-50), var(--stone-950));
+    --color-surface: light-dark(var(--stone-0), var(--stone-900));
+    --color-surface-subtle: light-dark(var(--stone-100), var(--stone-850));
+    --color-surface-hover: light-dark(var(--stone-100), var(--stone-800));
+    --color-surface-active: light-dark(var(--stone-200), var(--stone-750));
+    --color-border: light-dark(var(--stone-200), var(--stone-750));
+    --color-border-hover: light-dark(var(--stone-400), var(--stone-600));
+    /* borders that are needed to see a control, at least 3:1 */
+    --color-border-control: light-dark(var(--stone-500), var(--stone-500));
+
+    --color-text: light-dark(var(--stone-900), var(--stone-100));
+    --color-text-muted: light-dark(var(--stone-600), var(--stone-400));
+    --color-text-disabled: light-dark(var(--stone-500), var(--stone-500));
+
+    --color-accent: var(--amber-500);
+    --color-accent-hover: light-dark(var(--amber-600), var(--amber-300));
+    --color-accent-text: var(--amber-950);
+    --color-accent-border: light-dark(var(--amber-800), var(--amber-500));
+    --color-accent-soft: light-dark(var(--amber-100), var(--amber-900));
+    /* amber is not readable as text on light surfaces */
+    --color-link: light-dark(var(--stone-900), var(--amber-500));
+    --color-focus: light-dark(var(--amber-800), var(--amber-500));
+
+    --color-success-text: light-dark(var(--green-800), var(--green-300));
+    --color-success-bg: light-dark(var(--green-100), var(--green-950));
+    --color-warning-text: light-dark(var(--amber-900), var(--amber-300));
+    --color-warning-bg: light-dark(var(--amber-100), var(--amber-950));
+    --color-danger-text: light-dark(var(--red-700), var(--red-300));
+    --color-danger-bg: light-dark(var(--red-100), var(--red-950));
+    --color-danger: light-dark(var(--red-700), var(--red-300));
+    --color-danger-hover: light-dark(var(--red-800), var(--red-100));
+    --color-on-danger: light-dark(var(--stone-0), var(--red-950));
+
+    --color-overlay: light-dark(var(--black-alpha-50), var(--black-alpha-70));
+    --shadow-popup: 0 6px 20px var(--black-alpha-12);
+    --opacity-disabled: 0.55;
+}
+
+:root[data-theme="light"],
+[data-theme="light"] {
+    color-scheme: light;
+}
+
+:root[data-theme="dark"],
+[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+@media (pointer: coarse) {
+    :root {
+        --size-control-s: 2.5rem;
+        --size-control-m: 2.75rem;
+        --size-hit: 2.75rem;
+        --font-size-input: 1rem;
+    }
+}

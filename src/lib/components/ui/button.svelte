@@ -1,0 +1,179 @@
+<script lang="ts">
+    import LoaderCircle from "@lucide/svelte/icons/loader-circle";
+    import type { Snippet } from "svelte";
+    import type { HTMLAnchorAttributes, HTMLButtonAttributes } from "svelte/elements";
+
+    type Props = Omit<HTMLButtonAttributes & HTMLAnchorAttributes, "href" | "type" | "disabled" | "children"> & {
+        variant?: "primary" | "secondary" | "ghost" | "danger";
+        size?: "s" | "m";
+        href?: string;
+        type?: HTMLButtonAttributes["type"];
+        disabled?: boolean;
+        loading?: boolean;
+        children: Snippet;
+    };
+
+    let {
+        variant = "secondary",
+        size = "m",
+        href,
+        type = "button",
+        disabled = false,
+        loading = false,
+        children,
+        class: className,
+        ...rest
+    }: Props = $props();
+
+    const inactive = $derived(disabled || loading);
+</script>
+
+{#snippet content()}
+    {#if loading}
+        <span class="spinner" aria-hidden="true"><LoaderCircle /></span>
+    {/if}
+    <span class="content">{@render children()}</span>
+{/snippet}
+
+{#if href !== undefined}
+    <!-- href comes from the caller, who resolves internal links -->
+    <!-- eslint-disable svelte/no-navigation-without-resolve -->
+    <a
+        {...rest}
+        class={["button", variant, size, className]}
+        href={inactive ? undefined : href}
+        role={inactive ? "link" : undefined}
+        aria-disabled={inactive || undefined}
+        aria-busy={loading || undefined}
+    >
+        {@render content()}
+    </a>
+    <!-- eslint-enable svelte/no-navigation-without-resolve -->
+{:else}
+    <button
+        {...rest}
+        class={["button", variant, size, className]}
+        {type}
+        disabled={inactive}
+        aria-busy={loading || undefined}
+    >
+        {@render content()}
+    </button>
+{/if}
+
+<style>
+    .button {
+        --button-bg: var(--color-surface);
+        --button-bg-hover: var(--color-surface-hover);
+        --button-bg-active: var(--color-surface-active);
+        --button-text: var(--color-text);
+        --button-border: var(--color-border);
+        --button-border-hover: var(--color-border-hover);
+        --button-height: var(--size-control-m);
+        --button-padding: var(--space-4);
+        --button-font-size: var(--font-size-m);
+        --button-font-weight: var(--font-weight-medium);
+        --button-radius: var(--radius-m);
+        --button-border-width: var(--border-width);
+        --button-gap: var(--space-2);
+        --button-icon-size: var(--size-icon-m);
+        --button-opacity-disabled: var(--opacity-disabled);
+        --button-duration: var(--duration-fast);
+        --button-duration-spin: var(--duration-spin);
+
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        gap: var(--button-gap);
+        min-height: var(--button-height);
+        padding: 0 var(--button-padding);
+        border: var(--button-border-width) solid var(--button-border);
+        border-radius: var(--button-radius);
+        background: var(--button-bg);
+        color: var(--button-text);
+        font-size: var(--button-font-size);
+        font-weight: var(--button-font-weight);
+        line-height: var(--line-height-tight);
+        text-align: center;
+        text-decoration: none;
+        user-select: none;
+        transition:
+            background-color var(--button-duration),
+            border-color var(--button-duration);
+    }
+
+    .button:hover:not(:disabled, [aria-disabled="true"]) {
+        border-color: var(--button-border-hover);
+        background: var(--button-bg-hover);
+    }
+
+    .button:active:not(:disabled, [aria-disabled="true"]) {
+        background: var(--button-bg-active);
+    }
+
+    .button:disabled,
+    .button[aria-disabled="true"] {
+        opacity: var(--button-opacity-disabled);
+        cursor: not-allowed;
+    }
+
+    .button[aria-busy="true"] {
+        cursor: progress;
+    }
+
+    .primary {
+        --button-bg: var(--color-accent);
+        --button-bg-hover: var(--color-accent-hover);
+        --button-bg-active: var(--color-accent-hover);
+        --button-text: var(--color-accent-text);
+        --button-border: var(--color-accent-border);
+        --button-border-hover: var(--color-accent-border);
+    }
+
+    .ghost {
+        --button-bg: transparent;
+        --button-border: transparent;
+        --button-border-hover: transparent;
+    }
+
+    .danger {
+        --button-bg: var(--color-danger);
+        --button-bg-hover: var(--color-danger-hover);
+        --button-bg-active: var(--color-danger-hover);
+        --button-text: var(--color-on-danger);
+        --button-border: var(--color-danger);
+        --button-border-hover: var(--color-danger-hover);
+    }
+
+    .s {
+        --button-height: var(--size-control-s);
+        --button-padding: var(--space-3);
+        --button-font-size: var(--font-size-s);
+        --button-gap: var(--space-1);
+        --button-icon-size: var(--size-icon-s);
+    }
+
+    .content {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--button-gap);
+    }
+
+    .content :global(svg),
+    .spinner :global(svg) {
+        width: var(--button-icon-size);
+        height: var(--button-icon-size);
+    }
+
+    .spinner {
+        display: inline-flex;
+        animation: spin var(--button-duration-spin) linear infinite;
+    }
+
+    @keyframes spin {
+        to {
+            rotate: 360deg;
+        }
+    }
+</style>
