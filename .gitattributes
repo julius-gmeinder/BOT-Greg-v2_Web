@@ -1,0 +1,2 @@
+# prettier checks for lf, git on windows would check out crlf
+* text=auto eol=lf
