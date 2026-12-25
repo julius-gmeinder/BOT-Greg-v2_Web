@@ -130,6 +130,8 @@
         --select-opacity-disabled: var(--opacity-disabled);
 
         display: grid;
+        /* auto columns grow with a long option and would widen the page */
+        grid-template-columns: minmax(0, 1fr);
         gap: var(--select-gap);
         min-width: 0;
     }
