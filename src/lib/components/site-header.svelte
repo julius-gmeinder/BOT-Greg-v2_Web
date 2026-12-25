@@ -64,7 +64,6 @@
 
 <style>
     .site-header {
-        --site-header-bg: var(--color-frame);
         --site-header-gap: var(--space-5);
         --site-header-link-text: var(--color-text-muted);
         --site-header-link-text-hover: var(--color-text);
@@ -73,7 +72,6 @@
 
         /* no space at the bottom, the current link reaches the island */
         padding: 0 var(--space-4);
-        background: var(--site-header-bg);
     }
 
     .inner {
@@ -100,6 +98,8 @@
         /* same space above and below, so the text lines up with the logo */
         min-height: calc(var(--size-site-header) - var(--space-2));
         padding: 0 var(--space-4) var(--space-2);
+        border: var(--border-width) solid transparent;
+        border-bottom: none;
         border-radius: var(--site-header-link-corner) var(--site-header-link-corner) 0 0;
         color: var(--site-header-link-text);
         font-weight: var(--font-weight-medium);
@@ -114,6 +114,7 @@
 
     /* the current link is a part of the island: same color, no gap, rounded inner corners */
     .link[aria-current] {
+        border-color: var(--color-frame-border);
         background: var(--site-header-link-bg-current);
     }
 
@@ -131,7 +132,9 @@
         right: 100%;
         background: radial-gradient(
             circle at 0 0,
-            transparent var(--site-header-link-corner),
+            transparent calc(var(--site-header-link-corner) - var(--border-width)),
+            var(--color-frame-border) calc(var(--site-header-link-corner) - var(--border-width) + 0.5px),
+            var(--color-frame-border) var(--site-header-link-corner),
             var(--site-header-link-bg-current) calc(var(--site-header-link-corner) + 0.5px)
         );
     }
@@ -140,7 +143,9 @@
         left: 100%;
         background: radial-gradient(
             circle at 100% 0,
-            transparent var(--site-header-link-corner),
+            transparent calc(var(--site-header-link-corner) - var(--border-width)),
+            var(--color-frame-border) calc(var(--site-header-link-corner) - var(--border-width) + 0.5px),
+            var(--color-frame-border) var(--site-header-link-corner),
             var(--site-header-link-bg-current) calc(var(--site-header-link-corner) + 0.5px)
         );
     }
@@ -178,6 +183,13 @@
             position: sticky;
             top: 0;
             z-index: var(--layer-nav);
+        }
+    }
+
+    /* the island paints the frame with a shadow, which is off in this mode */
+    @media (forced-colors: active) {
+        .site-header {
+            background: Canvas;
         }
     }
 </style>

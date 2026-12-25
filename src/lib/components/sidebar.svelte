@@ -131,10 +131,7 @@
 <style>
     .sidebar,
     .topbar {
-        --sidebar-bg: var(--color-frame);
         --sidebar-padding: var(--space-4);
-
-        background: var(--sidebar-bg);
     }
 
     .sidebar {
@@ -236,6 +233,10 @@
 
         position: relative;
         margin-right: 0;
+        border: var(--border-width) solid var(--color-frame-border);
+        border-right: none;
+        /* the border must not move the text */
+        padding-left: calc(var(--space-3) - var(--border-width));
         border-radius: var(--sidebar-item-corner) 0 0 var(--sidebar-item-corner);
         background: var(--sidebar-item-bg-current);
         outline-offset: calc(var(--focus-width) * -1);
@@ -255,7 +256,9 @@
         bottom: 100%;
         background: radial-gradient(
             circle at 0 0,
-            transparent var(--sidebar-item-corner),
+            transparent calc(var(--sidebar-item-corner) - var(--border-width)),
+            var(--color-frame-border) calc(var(--sidebar-item-corner) - var(--border-width) + 0.5px),
+            var(--color-frame-border) var(--sidebar-item-corner),
             var(--sidebar-item-bg-current) calc(var(--sidebar-item-corner) + 0.5px)
         );
     }
@@ -264,7 +267,9 @@
         top: 100%;
         background: radial-gradient(
             circle at 0 100%,
-            transparent var(--sidebar-item-corner),
+            transparent calc(var(--sidebar-item-corner) - var(--border-width)),
+            var(--color-frame-border) calc(var(--sidebar-item-corner) - var(--border-width) + 0.5px),
+            var(--color-frame-border) var(--sidebar-item-corner),
             var(--sidebar-item-bg-current) calc(var(--sidebar-item-corner) + 0.5px)
         );
     }

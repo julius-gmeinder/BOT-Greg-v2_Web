@@ -109,6 +109,7 @@
     /* 2. meanings */
     /* behind the island, holds the navigation */
     --color-frame: light-dark(var(--stone-200), var(--stone-850));
+    --color-frame-border: light-dark(var(--stone-400), var(--stone-700));
     --color-frame-hover: light-dark(var(--stone-300), var(--stone-750));
     --color-bg: light-dark(var(--stone-50), var(--stone-950));
     --color-surface: light-dark(var(--stone-0), var(--stone-900));
