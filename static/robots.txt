@@ -1,3 +1,6 @@
-# allow crawling everything by default
+# everything public may be crawled, the rest needs a login anyway
 User-agent: *
-Disallow:
+Disallow: /configuration
+Disallow: /login
+Disallow: /logout
+Disallow: /dev

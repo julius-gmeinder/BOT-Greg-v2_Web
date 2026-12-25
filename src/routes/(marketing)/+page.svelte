@@ -1,0 +1,206 @@
+<script lang="ts">
+    import { resolve } from "$app/paths";
+    import AlertPreview from "#lib/components/alert-preview.svelte";
+    import PageMeta from "#lib/components/page-meta.svelte";
+    import Button from "#lib/components/ui/button.svelte";
+    import type { PageProps } from "./$types";
+
+    let { data }: PageProps = $props();
+
+    // only what the bot can do, see its commands
+    const features = [
+        {
+            title: "Match alerts",
+            text: "A message when a CS2 match is about to start, with teams, event, format, streams and links.",
+        },
+        {
+            title: "Delays and results",
+            text: "He tells you when a match gets pushed back, and posts the map scores when it is over.",
+        },
+        {
+            title: "Filters",
+            text: "By team, event, event tier, VRS rank or HLTV coverage. A match only has to pass one of up to 20.",
+        },
+        {
+            title: "No spoilers",
+            text: "Censor results and the score stays hidden until you go looking for it.",
+        },
+        {
+            title: "Roles, if you want them",
+            text: "Off by default. Turn them on and people pick what gets them mentioned. Your own roles can be linked.",
+        },
+        {
+            title: "Schedule",
+            command: "/matches /events /results",
+            text: "Ask him what is live, what is next and how it ended.",
+        },
+    ];
+</script>
+
+<PageMeta
+    title="Greg · CS2 match alerts for Discord"
+    description="Greg is a Discord bot that posts CS2 match alerts, delays and results to your server, filtered by team, event, tier or rank."
+/>
+
+<div class="landing">
+    <section class="intro" aria-labelledby="intro-title">
+        <div class="pitch">
+            <h1 id="intro-title">CS2 match alerts. In your Discord.</h1>
+            <p>
+                Greg watches the schedule so you don't have to. He posts when a match starts, when it is late and how it
+                ended. He is not thrilled about it, but he does it.
+            </p>
+            <div class="actions">
+                <Button variant="primary" href={data.inviteUrl}>Add to Discord</Button>
+                <Button href={resolve("/configuration")}>Configure</Button>
+            </div>
+        </div>
+        <AlertPreview />
+    </section>
+
+    <section id="features" aria-labelledby="features-title">
+        <h2 id="features-title">What he does</h2>
+        <dl class="features">
+            {#each features as { title, text, command } (title)}
+                <div class="feature">
+                    <dt>
+                        {title}
+                        {#if command}<code>{command}</code>{/if}
+                    </dt>
+                    <dd>{text}</dd>
+                </div>
+            {/each}
+        </dl>
+    </section>
+
+    <section aria-labelledby="steps-title">
+        <h2 id="steps-title">How it works</h2>
+        <ol class="steps">
+            <li>
+                <h3>Add him</h3>
+                <p>Invite Greg to your server. You need the permissions to do that.</p>
+            </li>
+            <li>
+                <h3>Pick a channel</h3>
+                <p>
+                    Use <code>/alerts config</code> or this website. Match and result alerts can go to different channels.
+                </p>
+            </li>
+            <li>
+                <h3>Narrow it down</h3>
+                <p>You start with HLTV covered matches only. Add your own filters before your members complain.</p>
+            </li>
+        </ol>
+    </section>
+</div>
+
+<style>
+    .landing {
+        --landing-gap: var(--space-8);
+
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--landing-gap);
+        width: 100%;
+        max-width: var(--size-content);
+        margin: 0 auto;
+        padding: var(--space-7) var(--space-4) 0;
+    }
+
+    .intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: center;
+        gap: var(--space-7);
+    }
+
+    .pitch {
+        display: grid;
+        gap: var(--space-4);
+    }
+
+    h1 {
+        font-size: var(--font-size-3xl);
+    }
+
+    .pitch p {
+        color: var(--color-text-muted);
+        font-size: var(--font-size-l);
+    }
+
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3);
+    }
+
+    /* the header must not cover the target of the features link */
+    section {
+        scroll-margin-top: var(--space-8);
+    }
+
+    h2 {
+        margin-bottom: var(--space-4);
+    }
+
+    .feature {
+        display: grid;
+        gap: var(--space-1);
+        padding: var(--space-4) 0;
+        border-top: var(--border-width) solid var(--color-border);
+    }
+
+    dt {
+        font-weight: var(--font-weight-bold);
+    }
+
+    dt code {
+        display: block;
+        color: var(--color-text-muted);
+        font-weight: var(--font-weight-regular);
+    }
+
+    dd,
+    .steps p {
+        color: var(--color-text-muted);
+    }
+
+    .steps {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-5);
+        padding: 0;
+        counter-reset: step;
+        list-style: none;
+    }
+
+    .steps li {
+        display: grid;
+        align-content: start;
+        gap: var(--space-2);
+        padding-top: var(--space-3);
+        border-top: var(--focus-width) solid var(--color-accent);
+        counter-increment: step;
+    }
+
+    .steps h3::before {
+        content: counter(step) ". ";
+    }
+
+    @media (min-width: 40rem) {
+        .feature {
+            grid-template-columns: 14rem minmax(0, 1fr);
+            gap: var(--space-5);
+        }
+
+        .steps {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 52rem) {
+        .intro {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+    }
+</style>
