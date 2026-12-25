@@ -148,12 +148,14 @@
     dt {
         font-family: var(--font-display);
         font-style: var(--font-style-display);
+        text-transform: var(--text-transform-display);
         font-weight: var(--font-weight-bold);
     }
 
     dt code {
         display: block;
         font-style: normal;
+        text-transform: none;
         color: var(--color-text-muted);
         font-weight: var(--font-weight-regular);
     }

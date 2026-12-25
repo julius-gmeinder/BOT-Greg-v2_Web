@@ -54,8 +54,9 @@
     --font-sans:
         "Inter Variable", system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue",
         Arial, sans-serif;
-    /* headings and primary buttons, only loaded as italic in 600 and 700: always use both vars */
+    /* headings and primary buttons, only loaded as italic in 600 and 700: always use all three vars */
     --font-style-display: italic;
+    --text-transform-display: uppercase;
     --font-display: "Chakra Petch", var(--font-sans);
     --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
     --font-size-xs: 0.75rem;

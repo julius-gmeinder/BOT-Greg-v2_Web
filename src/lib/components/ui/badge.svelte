@@ -33,6 +33,7 @@
         /* also upright inside of a heading */
         font-family: var(--font-sans);
         font-style: normal;
+        text-transform: none;
         font-size: var(--badge-size);
         font-weight: var(--badge-weight);
         line-height: var(--line-height-normal);

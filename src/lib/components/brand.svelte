@@ -24,6 +24,7 @@
         color: var(--brand-text);
         font-family: var(--font-display);
         font-style: var(--font-style-display);
+        text-transform: var(--text-transform-display);
         font-size: var(--brand-size);
         font-weight: var(--font-weight-bold);
         text-decoration: none;

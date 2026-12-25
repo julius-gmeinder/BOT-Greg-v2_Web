@@ -129,6 +129,7 @@
     :global(.dialog-title) {
         font-family: var(--font-display);
         font-style: var(--font-style-display);
+        text-transform: var(--text-transform-display);
         font-size: var(--dialog-title-size);
         font-weight: var(--font-weight-bold);
     }
