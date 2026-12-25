@@ -1,4 +1,5 @@
 <script lang="ts">
+    import Plus from "@lucide/svelte/icons/plus";
     import { resolve } from "$app/paths";
     import AlertPreview from "#lib/components/alert-preview.svelte";
     import PageMeta from "#lib/components/page-meta.svelte";
@@ -51,7 +52,7 @@
                 ended. He is not thrilled about it, but he does it.
             </p>
             <div class="actions">
-                <Button variant="primary" href={data.inviteUrl}>Add to Discord</Button>
+                <Button variant="primary" icon={Plus} href={data.inviteUrl}>Add to Discord</Button>
                 <Button href={resolve("/configuration")}>Configure</Button>
             </div>
         </div>

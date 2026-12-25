@@ -1,4 +1,5 @@
 <script lang="ts">
+    import ExternalLink from "@lucide/svelte/icons/external-link";
     import RotateCw from "@lucide/svelte/icons/rotate-cw";
     import { refreshAll } from "$app/navigation";
     import GuildCard from "#lib/components/guild-card.svelte";
@@ -37,7 +38,9 @@
             <div class="empty">
                 <p>You are not an admin of any Discord server, so there is nothing to set up yet.</p>
                 <p>Create a server or ask for admin rights, then invite Greg.</p>
-                <Button variant="primary" href={data.inviteUrl} target="_blank" rel="noreferrer">Invite Greg</Button>
+                <Button variant="primary" icon={ExternalLink} href={data.inviteUrl} target="_blank" rel="noreferrer">
+                    Invite Greg
+                </Button>
             </div>
         {/if}
     </div>

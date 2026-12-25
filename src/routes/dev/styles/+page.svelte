@@ -1,5 +1,6 @@
 <script lang="ts">
     import Plus from "@lucide/svelte/icons/plus";
+    import Save from "@lucide/svelte/icons/save";
     import Trash from "@lucide/svelte/icons/trash-2";
     import { page } from "$app/state";
     import ThemeToggle from "#lib/components/theme-toggle.svelte";
@@ -69,19 +70,19 @@
             {#each ["m", "s"] as const as size (size)}
                 <div class="row">
                     {#each variants as variant (variant)}
-                        <Button {variant} {size}>{variant}</Button>
+                        <Button {variant} icon={Plus} {size}>{variant}</Button>
                     {/each}
                 </div>
             {/each}
             <div class="row">
                 {#each variants as variant (variant)}
-                    <Button {variant} disabled>disabled</Button>
+                    <Button {variant} icon={Plus} disabled>disabled</Button>
                 {/each}
             </div>
             <div class="row">
-                <Button variant="primary" loading>Saving</Button>
+                <Button variant="primary" icon={Save} loading>Saving</Button>
                 <Button loading>Loading</Button>
-                <Button variant="primary" href="#top"><Plus />Add filter</Button>
+                <Button variant="primary" icon={Plus} href="#top">Add filter</Button>
                 <Button href="#top" disabled>Disabled link</Button>
                 <Button variant="ghost" aria-label="Delete"><Trash /></Button>
             </div>
@@ -180,7 +181,7 @@
     {/each}
     {#snippet footer()}
         <Button onclick={() => (dialogOpen = false)}>Cancel</Button>
-        <Button variant="primary" onclick={() => (dialogOpen = false)}>Save</Button>
+        <Button variant="primary" icon={Save} onclick={() => (dialogOpen = false)}>Save</Button>
     {/snippet}
 </Dialog>
 

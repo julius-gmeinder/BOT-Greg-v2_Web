@@ -2,6 +2,7 @@
     import { beforeNavigate } from "$app/navigation";
     import { enhance } from "$app/forms";
     import ArrowRight from "@lucide/svelte/icons/arrow-right";
+    import Save from "@lucide/svelte/icons/save";
     import { submitAction } from "#lib/components/submit-action.ts";
     import Button from "#lib/components/ui/button.svelte";
     import Dialog from "#lib/components/ui/dialog.svelte";
@@ -44,7 +45,13 @@
         </div>
         <div class="buttons">
             <Button variant="ghost" disabled={saving} onclick={onreset}>Discard</Button>
-            <Button variant="primary" disabled={Boolean(blocked)} loading={saving} onclick={() => (open = true)}>
+            <Button
+                variant="primary"
+                icon={Save}
+                disabled={Boolean(blocked)}
+                loading={saving}
+                onclick={() => (open = true)}
+            >
                 Save
             </Button>
         </div>
@@ -91,7 +98,7 @@
                 <input type="hidden" {name} {value} />
             {/each}
             <Button variant="ghost" onclick={() => (open = false)}>Cancel</Button>
-            <Button type="submit" variant="primary" loading={saving}>Save</Button>
+            <Button type="submit" variant="primary" icon={Save} loading={saving}>Save</Button>
         </form>
     {/snippet}
 </Dialog>

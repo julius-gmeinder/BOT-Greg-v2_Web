@@ -1,4 +1,5 @@
 <script lang="ts">
+    import Link from "@lucide/svelte/icons/link";
     import { enhance } from "$app/forms";
     import { resolve } from "$app/paths";
     import PageHeader from "#lib/components/page-header.svelte";
@@ -113,7 +114,14 @@
     </form>
     {#snippet footer()}
         <Button onclick={() => (linkOpen = false)}>Cancel</Button>
-        <Button variant="primary" type="submit" form="link-form" disabled={!linkedRoleId || full} loading={pending}>
+        <Button
+            variant="primary"
+            icon={Link}
+            type="submit"
+            form="link-form"
+            disabled={!linkedRoleId || full}
+            loading={pending}
+        >
             Link roles
         </Button>
     {/snippet}

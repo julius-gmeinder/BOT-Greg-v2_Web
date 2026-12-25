@@ -1,20 +1,24 @@
 <script lang="ts">
     import LoaderCircle from "@lucide/svelte/icons/loader-circle";
+    import type { LucideIcon } from "@lucide/svelte";
     import type { Snippet } from "svelte";
     import type { HTMLAnchorAttributes, HTMLButtonAttributes } from "svelte/elements";
 
     type Props = Omit<HTMLButtonAttributes & HTMLAnchorAttributes, "href" | "type" | "disabled" | "children"> & {
-        variant?: "primary" | "secondary" | "ghost" | "danger";
         size?: "s" | "m";
         href?: string;
         type?: HTMLButtonAttributes["type"];
         disabled?: boolean;
         loading?: boolean;
         children: Snippet;
-    };
+    } & (
+            | { variant: "primary"; icon: LucideIcon } // every primary button has an icon
+            | { variant?: "secondary" | "ghost" | "danger"; icon?: LucideIcon }
+        );
 
     let {
         variant = "secondary",
+        icon: Icon,
         size = "m",
         href,
         type = "button",
@@ -32,7 +36,12 @@
     {#if loading}
         <span class="spinner" aria-hidden="true"><LoaderCircle /></span>
     {/if}
-    <span class="content">{@render children()}</span>
+    <span class="content">
+        {#if Icon && !loading}
+            <Icon aria-hidden="true" />
+        {/if}
+        {@render children()}
+    </span>
 {/snippet}
 
 {#if href !== undefined}

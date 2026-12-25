@@ -1,4 +1,5 @@
 <script lang="ts">
+    import Plus from "@lucide/svelte/icons/plus";
     import type { PageProps } from "./$types";
     import { enhance } from "$app/forms";
     import FilterCard from "#lib/components/filter-card.svelte";
@@ -36,7 +37,7 @@
             <span class="counter">
                 <span class="visually-hidden">Filters used: </span>{data.filters.length} / {maxFilters}
             </span>
-            <Button variant="primary" disabled={full} onclick={() => (addOpen = true)}>Add filter</Button>
+            <Button variant="primary" icon={Plus} disabled={full} onclick={() => (addOpen = true)}>Add filter</Button>
         {/snippet}
     </PageHeader>
 
