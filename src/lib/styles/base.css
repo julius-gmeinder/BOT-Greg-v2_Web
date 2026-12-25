@@ -20,9 +20,12 @@ h1,
 h2,
 h3,
 h4 {
+    font-family: var(--font-display);
+    font-style: var(--font-style-display);
+    /* keeps emojis in role names upright, they would get slanted by the browser */
+    font-synthesis-style: none;
     font-weight: var(--font-weight-bold);
     line-height: var(--line-height-tight);
-    letter-spacing: var(--letter-spacing-tight);
     text-wrap: balance;
 }
 

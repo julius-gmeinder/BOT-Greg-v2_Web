@@ -146,11 +146,14 @@
     }
 
     dt {
+        font-family: var(--font-display);
+        font-style: var(--font-style-display);
         font-weight: var(--font-weight-bold);
     }
 
     dt code {
         display: block;
+        font-style: normal;
         color: var(--color-text-muted);
         font-weight: var(--font-weight-regular);
     }

@@ -22,6 +22,8 @@
         gap: var(--brand-gap);
         min-height: var(--size-hit);
         color: var(--brand-text);
+        font-family: var(--font-display);
+        font-style: var(--font-style-display);
         font-size: var(--brand-size);
         font-weight: var(--font-weight-bold);
         text-decoration: none;

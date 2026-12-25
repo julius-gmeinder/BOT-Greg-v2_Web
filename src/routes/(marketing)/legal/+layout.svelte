@@ -77,6 +77,8 @@
     }
 
     article :global(ol > li::marker) {
+        font-family: var(--font-display);
+        font-style: var(--font-style-display);
         font-size: var(--font-size-l);
         font-weight: var(--font-weight-bold);
     }

@@ -71,6 +71,8 @@
         --button-border-hover: var(--color-border-hover);
         --button-height: var(--size-control-m);
         --button-padding: var(--space-4);
+        --button-font-family: var(--font-sans);
+        --button-font-style: normal;
         --button-font-size: var(--font-size-m);
         --button-font-weight: var(--font-weight-medium);
         --button-radius: var(--radius-m);
@@ -92,6 +94,8 @@
         border-radius: var(--button-radius);
         background: var(--button-bg);
         color: var(--button-text);
+        font-family: var(--button-font-family);
+        font-style: var(--button-font-style);
         font-size: var(--button-font-size);
         font-weight: var(--button-font-weight);
         line-height: var(--line-height-tight);
@@ -129,6 +133,9 @@
         --button-text: var(--color-accent-text);
         --button-border: var(--color-accent-border);
         --button-border-hover: var(--color-accent-border);
+        --button-font-family: var(--font-display);
+        --button-font-style: var(--font-style-display);
+        --button-font-weight: var(--font-weight-semibold);
     }
 
     .ghost {
