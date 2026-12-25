@@ -1,12 +1,19 @@
 body {
     min-height: 100vh;
     min-height: 100dvh;
-    background: var(--color-bg);
+    background: var(--color-frame);
     color: var(--color-text);
     font-family: var(--font-sans);
     font-size: var(--font-size-m);
     line-height: var(--line-height-normal);
     -webkit-font-smoothing: antialiased;
+}
+
+/* nothing jumps or gets focused below the sticky header */
+@media (min-width: 52rem) {
+    html {
+        scroll-padding-top: calc(var(--size-site-header) + var(--space-4));
+    }
 }
 
 h1,

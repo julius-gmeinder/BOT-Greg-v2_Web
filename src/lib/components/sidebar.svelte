@@ -131,8 +131,7 @@
 <style>
     .sidebar,
     .topbar {
-        --sidebar-bg: var(--color-surface);
-        --sidebar-border: var(--color-border);
+        --sidebar-bg: var(--color-frame);
         --sidebar-padding: var(--space-4);
 
         background: var(--sidebar-bg);
@@ -141,6 +140,7 @@
     .sidebar {
         position: sticky;
         top: 0;
+        z-index: var(--layer-nav);
         display: none;
         flex-direction: column;
         gap: var(--space-4);
@@ -148,8 +148,8 @@
         height: 100dvh;
         min-width: 0;
         overflow-y: auto;
-        padding: var(--sidebar-padding);
-        border-right: var(--border-width) solid var(--sidebar-border);
+        /* no space on the right, the current item reaches the island */
+        padding: var(--sidebar-padding) 0 var(--sidebar-padding) var(--sidebar-padding);
     }
 
     .topbar {
@@ -158,7 +158,6 @@
         justify-content: space-between;
         gap: var(--space-4);
         padding: var(--space-2) var(--sidebar-padding);
-        border-bottom: var(--border-width) solid var(--sidebar-border);
     }
 
     @media (min-width: 52rem) {
@@ -196,6 +195,7 @@
         --sidebar-item-bg-hover: var(--color-surface-hover);
         --sidebar-item-bg-current: var(--color-accent-soft);
         --sidebar-item-radius: var(--radius-m);
+        --sidebar-item-icon-current: var(--color-accent-border);
         --sidebar-item-icon-size: var(--size-icon-m);
 
         display: flex;
@@ -217,6 +217,60 @@
     .item[aria-current] {
         background: var(--sidebar-item-bg-current);
         color: var(--sidebar-item-text-active);
+    }
+
+    .sidebar .guild,
+    .sidebar .footer,
+    .sidebar .nav .item {
+        margin-right: var(--sidebar-padding);
+    }
+
+    .sidebar .item:hover {
+        --sidebar-item-bg-hover: var(--color-frame-hover);
+    }
+
+    /* the current item is a part of the island: same color, no gap, rounded inner corners */
+    .sidebar .nav .item[aria-current] {
+        --sidebar-item-bg-current: var(--color-bg);
+        --sidebar-item-corner: var(--radius-xl);
+
+        position: relative;
+        margin-right: 0;
+        border-radius: var(--sidebar-item-corner) 0 0 var(--sidebar-item-corner);
+        background: var(--sidebar-item-bg-current);
+        outline-offset: calc(var(--focus-width) * -1);
+    }
+
+    .sidebar .item[aria-current]::before,
+    .sidebar .item[aria-current]::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        width: var(--sidebar-item-corner);
+        height: var(--sidebar-item-corner);
+        pointer-events: none;
+    }
+
+    .sidebar .item[aria-current]::before {
+        bottom: 100%;
+        background: radial-gradient(
+            circle at 0 0,
+            transparent var(--sidebar-item-corner),
+            var(--sidebar-item-bg-current) calc(var(--sidebar-item-corner) + 0.5px)
+        );
+    }
+
+    .sidebar .item[aria-current]::after {
+        top: 100%;
+        background: radial-gradient(
+            circle at 0 100%,
+            transparent var(--sidebar-item-corner),
+            var(--sidebar-item-bg-current) calc(var(--sidebar-item-corner) + 0.5px)
+        );
+    }
+
+    .item[aria-current] :global(svg) {
+        color: var(--sidebar-item-icon-current);
     }
 
     .item :global(svg) {

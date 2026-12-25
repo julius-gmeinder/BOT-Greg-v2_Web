@@ -1,6 +1,7 @@
 <script lang="ts">
     import { page } from "$app/state";
     import ErrorView from "#lib/components/error-view.svelte";
+    import Island from "#lib/components/island.svelte";
     import SiteHeader from "#lib/components/site-header.svelte";
     import type { ErrorProps } from "./$types";
 
@@ -8,12 +9,6 @@
 </script>
 
 <SiteHeader profile={page.data.profile ?? null} theme={page.data.theme ?? "system"} />
-<main id="main" tabindex="-1">
+<Island>
     <ErrorView {error} />
-</main>
-
-<style>
-    main:focus {
-        outline: none;
-    }
-</style>
+</Island>

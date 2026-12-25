@@ -134,11 +134,6 @@
         gap: var(--space-3);
     }
 
-    /* the header must not cover the target of the features link */
-    section {
-        scroll-margin-top: var(--space-8);
-    }
-
     h2 {
         margin-bottom: var(--space-4);
     }

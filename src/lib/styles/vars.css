@@ -47,10 +47,13 @@
     --space-6: 2rem;
     --space-7: 3rem;
     --space-8: 4rem;
+    /* between the island and the window */
+    --space-frame: 0.5rem;
 
     /* type */
     --font-sans:
-        system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        "Inter Variable", system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue",
+        Arial, sans-serif;
     --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
     --font-size-xs: 0.75rem;
     --font-size-s: 0.8125rem;
@@ -80,9 +83,11 @@
     --size-tooltip-max: 16rem;
     --size-toast: 22rem;
     --size-content: 60rem;
+    --size-site-header: 3.5rem;
     --radius-s: 4px;
     --radius-m: 6px;
     --radius-l: 8px;
+    --radius-xl: 12px;
     --radius-round: 999px;
     --border-width: 1px;
     --focus-width: 2px;
@@ -95,11 +100,16 @@
     --easing: cubic-bezier(0.2, 0, 0, 1);
 
     /* layers */
+    --layer-frame: 10;
+    --layer-nav: 20;
     --layer-dialog: 40;
     --layer-popup: 50;
     --layer-toast: 60;
 
     /* 2. meanings */
+    /* behind the island, holds the navigation */
+    --color-frame: light-dark(var(--stone-200), var(--stone-850));
+    --color-frame-hover: light-dark(var(--stone-300), var(--stone-750));
     --color-bg: light-dark(var(--stone-50), var(--stone-950));
     --color-surface: light-dark(var(--stone-0), var(--stone-900));
     --color-surface-subtle: light-dark(var(--stone-100), var(--stone-850));

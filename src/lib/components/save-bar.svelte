@@ -104,7 +104,7 @@
         --save-bar-shadow: var(--shadow-popup);
         --save-bar-padding: var(--space-3) var(--space-4);
         --save-bar-gap: var(--space-3);
-        --save-bar-offset: var(--space-4);
+        --save-bar-offset: calc(var(--space-frame) + var(--space-4));
         --save-bar-blocked-text: var(--color-danger-text);
         --save-bar-blocked-size: var(--font-size-s);
 
