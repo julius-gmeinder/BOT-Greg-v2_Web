@@ -26,7 +26,15 @@
         <Brand />
         <nav aria-label="Main">
             <ul class="links">
-                <li><a class="link" href="{resolve('/(marketing)')}#features">Features</a></li>
+                <li>
+                    <a
+                        class="link"
+                        href="{resolve('/(marketing)')}#features"
+                        aria-current={path === resolve("/(marketing)") ? "page" : undefined}
+                    >
+                        Features
+                    </a>
+                </li>
                 <li>
                     <a
                         class="link"
@@ -65,18 +73,22 @@
 <style>
     .site-header {
         --site-header-gap: var(--space-5);
+        --site-header-padding: var(--space-4);
+        --site-header-account-gap: var(--space-2);
+        --site-header-link-padding: var(--space-4);
         --site-header-link-text: var(--color-text-muted);
         --site-header-link-text-hover: var(--color-text);
         --site-header-link-bg-current: var(--color-bg);
         --site-header-link-corner: var(--radius-xl);
 
         /* no space at the bottom, the current link reaches the island */
-        padding: 0 var(--space-4);
+        padding: 0 var(--site-header-padding);
     }
 
     .inner {
-        display: flex;
-        flex-wrap: wrap;
+        display: grid;
+        /* equal sides, so the links are in the center of the page */
+        grid-template-columns: 1fr auto 1fr;
         align-items: center;
         column-gap: var(--site-header-gap);
         min-height: var(--size-site-header);
@@ -97,7 +109,7 @@
         align-items: center;
         /* same space above and below, so the text lines up with the logo */
         min-height: calc(var(--size-site-header) - var(--space-2));
-        padding: 0 var(--space-4) var(--space-2);
+        padding: 0 var(--site-header-link-padding) var(--space-2);
         border: var(--border-width) solid transparent;
         border-bottom: none;
         border-radius: var(--site-header-link-corner) var(--site-header-link-corner) 0 0;
@@ -153,22 +165,22 @@
     .account {
         display: flex;
         align-items: center;
-        gap: var(--space-2);
-        min-width: 0;
-        max-width: 100%;
-        margin-inline-start: auto;
+        gap: var(--site-header-account-gap);
+        justify-self: end;
     }
 
     /* two rows: the links get the second one */
-    @media (max-width: 40rem) {
+    @media (width < 52rem) {
         .inner {
+            grid-template-columns: 1fr auto;
             column-gap: var(--space-2);
             padding-top: var(--space-2);
         }
 
         nav {
             order: 1;
-            width: 100%;
+            grid-column: 1 / -1;
+            justify-self: center;
             margin-top: var(--space-2);
         }
 
@@ -180,6 +192,10 @@
 
     @media (min-width: 52rem) {
         .site-header {
+            --site-header-padding: var(--space-5);
+            --site-header-account-gap: var(--space-4);
+            --site-header-link-padding: var(--space-5);
+
             position: sticky;
             top: 0;
             z-index: var(--layer-nav);

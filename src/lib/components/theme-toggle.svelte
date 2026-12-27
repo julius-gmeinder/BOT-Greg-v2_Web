@@ -50,37 +50,48 @@
 <style>
     .theme-toggle {
         --theme-toggle-bg: var(--color-surface-subtle);
-        --theme-toggle-border: var(--color-border);
+        --theme-toggle-border: var(--color-frame-border);
+        /* closer to the background than the border */
+        --theme-toggle-line: var(--color-frame-hover);
         --theme-toggle-radius: var(--radius-m);
-        --theme-toggle-padding: 2px;
         --theme-toggle-option-size: var(--size-control-s);
-        --theme-toggle-option-radius: var(--radius-s);
         --theme-toggle-option-text: var(--color-text-muted);
         --theme-toggle-option-text-hover: var(--color-text);
-        --theme-toggle-option-bg-checked: var(--color-surface);
-        --theme-toggle-option-border-checked: var(--color-border-control);
+        /* lighter than the toggle in both themes */
+        --theme-toggle-option-bg-checked: light-dark(var(--color-surface), var(--color-surface-hover));
         --theme-toggle-icon-size: var(--size-icon-m);
 
         display: inline-flex;
-        gap: var(--theme-toggle-padding);
         min-width: 0;
-        padding: var(--theme-toggle-padding);
         border: var(--border-width) solid var(--theme-toggle-border);
         border-radius: var(--theme-toggle-radius);
         background: var(--theme-toggle-bg);
     }
 
     .option {
+        --theme-toggle-option-radius: calc(var(--theme-toggle-radius) - var(--border-width));
+
         position: relative;
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        box-sizing: content-box;
         width: var(--theme-toggle-option-size);
         height: var(--theme-toggle-option-size);
-        border: var(--border-width) solid transparent;
-        border-radius: var(--theme-toggle-option-radius);
         color: var(--theme-toggle-option-text);
         cursor: pointer;
+    }
+
+    .option + .option {
+        border-left: var(--border-width) solid var(--theme-toggle-line);
+    }
+
+    .option:first-of-type {
+        border-radius: var(--theme-toggle-option-radius) 0 0 var(--theme-toggle-option-radius);
+    }
+
+    .option:last-of-type {
+        border-radius: 0 var(--theme-toggle-option-radius) var(--theme-toggle-option-radius) 0;
     }
 
     .option:hover {
@@ -88,18 +99,26 @@
     }
 
     .option:has(:checked) {
-        border-color: var(--theme-toggle-option-border-checked);
         background: var(--theme-toggle-option-bg-checked);
         color: var(--theme-toggle-option-text-hover);
     }
 
     .option:has(:focus-visible) {
         outline: var(--focus-width) solid var(--color-focus);
-        outline-offset: var(--focus-offset);
+        outline-offset: calc(var(--focus-width) * -1);
     }
 
     .option :global(svg) {
         width: var(--theme-toggle-icon-size);
         height: var(--theme-toggle-icon-size);
+    }
+
+    /* this mode removes the background, which is the only sign of the current theme */
+    @media (forced-colors: active) {
+        .option:has(:checked) {
+            background: Highlight;
+            color: HighlightText;
+            forced-color-adjust: none;
+        }
     }
 </style>
