@@ -61,10 +61,7 @@
                 <Profile {profile} />
             {:else}
                 <!-- /login is an endpoint, not a page -->
-                <Button href="/login" data-sveltekit-reload size="s">
-                    <LogIn aria-hidden="true" />
-                    Log in
-                </Button>
+                <Button variant="primary" icon={LogIn} href="/login" data-sveltekit-reload size="s">Log in</Button>
             {/if}
         </div>
     </div>
@@ -169,6 +166,14 @@
         justify-self: end;
     }
 
+    /* the log in button is as high as the theme toggle, and a little wider than other small ones */
+    .account > :global(.button) {
+        --button-padding: calc(var(--space-3) + 1px);
+        --button-gap: calc(var(--space-2) + 1px);
+
+        align-self: stretch;
+    }
+
     /* two rows: the links get the second one */
     @media (width < 52rem) {
         .inner {
@@ -187,6 +192,14 @@
         .link {
             min-height: var(--size-control-m);
             padding-bottom: 0;
+        }
+    }
+
+    /* very small phones: the log in button needs the space */
+    @media (width < 23rem) {
+        .site-header {
+            --site-header-padding: var(--space-2);
+            --site-header-account-gap: var(--space-1);
         }
     }
 

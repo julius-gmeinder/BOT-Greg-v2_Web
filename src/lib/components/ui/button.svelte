@@ -169,7 +169,6 @@
         --button-height: var(--size-control-s);
         --button-padding: var(--space-3);
         --button-font-size: var(--font-size-s);
-        --button-gap: var(--space-1);
         --button-icon-size: var(--size-icon-s);
     }
 
