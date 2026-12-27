@@ -1,7 +1,9 @@
 <script lang="ts">
+    import ExternalLink from "@lucide/svelte/icons/external-link";
     import RotateCw from "@lucide/svelte/icons/rotate-cw";
     import { refreshAll } from "$app/navigation";
     import GuildCard from "#lib/components/guild-card.svelte";
+    import Island from "#lib/components/island.svelte";
     import PageHeader from "#lib/components/page-header.svelte";
     import SiteHeader from "#lib/components/site-header.svelte";
     import Button from "#lib/components/ui/button.svelte";
@@ -13,35 +15,39 @@
 </script>
 
 <SiteHeader profile={data.profile} theme={data.theme} />
-<main id="main" tabindex="-1">
-    <PageHeader title="Your servers" description="Choose the server you want to set up.">
-        {#snippet actions()}
-            {#if missing}
-                <Button onclick={() => refreshAll()}>
-                    <RotateCw aria-hidden="true" />
-                    Refresh
-                </Button>
-            {/if}
-        {/snippet}
-    </PageHeader>
+<Island>
+    <div class="overview">
+        <PageHeader title="Your servers">
+            {#snippet actions()}
+                {#if missing}
+                    <Button onclick={() => refreshAll()}>
+                        <RotateCw aria-hidden="true" />
+                        Refresh
+                    </Button>
+                {/if}
+            {/snippet}
+        </PageHeader>
 
-    {#if data.guilds.length}
-        <ul class="guilds">
-            {#each data.guilds as guild (guild.id)}
-                <li><GuildCard {guild} inviteUrl={guild.inviteUrl} /></li>
-            {/each}
-        </ul>
-    {:else}
-        <div class="empty">
-            <p>You are not an admin of any Discord server, so there is nothing to set up yet.</p>
-            <p>Create a server or ask for admin rights, then invite Greg.</p>
-            <Button variant="primary" href={data.inviteUrl} target="_blank" rel="noreferrer">Invite Greg</Button>
-        </div>
-    {/if}
-</main>
+        {#if data.guilds.length}
+            <ul class="guilds">
+                {#each data.guilds as guild (guild.id)}
+                    <li><GuildCard {guild} inviteUrl={guild.inviteUrl} /></li>
+                {/each}
+            </ul>
+        {:else}
+            <div class="empty">
+                <p>You are not an admin of any Discord server, so there is nothing to set up yet.</p>
+                <p>Create a server or ask for admin rights, then invite Greg.</p>
+                <Button variant="primary" icon={ExternalLink} href={data.inviteUrl} target="_blank" rel="noreferrer">
+                    Invite Greg
+                </Button>
+            </div>
+        {/if}
+    </div>
+</Island>
 
 <style>
-    main {
+    .overview {
         --overview-gap: var(--space-5);
         --overview-card-min: 16rem;
 
@@ -51,10 +57,6 @@
         max-width: var(--size-content);
         margin: 0 auto;
         padding: var(--space-6) var(--space-4);
-    }
-
-    main:focus {
-        outline: none;
     }
 
     .guilds {

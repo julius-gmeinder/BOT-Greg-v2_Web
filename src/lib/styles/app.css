@@ -1,3 +1,6 @@
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource/chakra-petch/600-italic.css";
+@import "@fontsource/chakra-petch/700-italic.css";
 @import "./vars.css";
 @import "./reset.css";
 @import "./base.css";

@@ -5,6 +5,10 @@
 -->
 <script lang="ts">
     import icon from "#lib/assets/icon.svg";
+    import RoleMention from "#lib/components/role-mention.svelte";
+
+    // the color Greg gives his roles
+    const roleColor = 0xfbac18;
 </script>
 
 <figure class="preview">
@@ -13,7 +17,7 @@
         <div class="body">
             <p class="author"><strong>Greg</strong> <span class="tag">APP</span></p>
             <div class="container">
-                <p><span class="mention">@⭕ Alerts: HLTV covered</span></p>
+                <p><RoleMention name="⭕ Alerts: HLTV covered" color={roleColor} /></p>
                 <div>
                     <p class="teams">Sunday Smokes <span class="versus">vs</span> Eco Pensioners</p>
                     <p><span aria-hidden="true">🔴</span> Live <strong class="time">in 5 minutes</strong></p>
@@ -92,13 +96,6 @@
         border-radius: var(--radius-l);
         background: var(--color-surface-subtle);
         overflow-wrap: anywhere;
-    }
-
-    .mention {
-        padding: 0 var(--space-1);
-        border-radius: var(--radius-s);
-        background: var(--color-accent-soft);
-        font-weight: var(--font-weight-medium);
     }
 
     .teams {

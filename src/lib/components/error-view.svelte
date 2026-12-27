@@ -55,20 +55,13 @@
     <div class="actions">
         {#if gregMissing}
             {#if inviteUrl}
-                <Button variant="primary" href={inviteUrl} target="_blank" rel="noreferrer">
-                    <ExternalLink aria-hidden="true" />
+                <Button variant="primary" icon={ExternalLink} href={inviteUrl} target="_blank" rel="noreferrer">
                     Invite Greg
                 </Button>
             {/if}
-            <Button onclick={reload}>
-                <RotateCw aria-hidden="true" />
-                Reload
-            </Button>
+            <Button icon={RotateCw} onclick={reload}>Reload</Button>
         {:else if page.status === 502}
-            <Button variant="primary" onclick={reload}>
-                <RotateCw aria-hidden="true" />
-                Try again
-            </Button>
+            <Button variant="primary" icon={RotateCw} onclick={reload}>Try again</Button>
         {/if}
     </div>
     <p class="links">

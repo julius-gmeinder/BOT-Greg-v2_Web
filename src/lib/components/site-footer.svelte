@@ -22,11 +22,6 @@
         padding: 0 var(--space-4) var(--space-6);
     }
 
-    nav {
-        padding-top: var(--space-4);
-        border-top: var(--border-width) solid var(--color-border);
-    }
-
     ul {
         display: flex;
         flex-wrap: wrap;

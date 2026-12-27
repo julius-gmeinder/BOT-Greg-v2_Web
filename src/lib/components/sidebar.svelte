@@ -3,7 +3,6 @@
     import Bell from "@lucide/svelte/icons/bell";
     import Funnel from "@lucide/svelte/icons/funnel";
     import LayoutDashboard from "@lucide/svelte/icons/layout-dashboard";
-    import LayoutGrid from "@lucide/svelte/icons/layout-grid";
     import Link from "@lucide/svelte/icons/link";
     import Menu from "@lucide/svelte/icons/menu";
     import Settings from "@lucide/svelte/icons/settings";
@@ -13,7 +12,7 @@
     import { page } from "$app/state";
     import Brand from "#lib/components/brand.svelte";
     import { currentTheme } from "#lib/components/current-theme.ts";
-    import GuildSelect from "#lib/components/guild-select.svelte";
+    import GuildMenu from "#lib/components/guild-menu.svelte";
     import Profile from "#lib/components/profile.svelte";
     import ThemeToggle from "#lib/components/theme-toggle.svelte";
     import Button from "#lib/components/ui/button.svelte";
@@ -73,11 +72,7 @@
 
 {#snippet content()}
     <div class="guild">
-        <GuildSelect {guild} {guilds} />
-        <a class="item" href="{resolve('/configuration')}?all">
-            <LayoutGrid aria-hidden="true" />
-            All servers
-        </a>
+        <GuildMenu {guild} {guilds} />
     </div>
 
     <nav aria-label="Server configuration">
@@ -100,10 +95,12 @@
             <ArrowLeft aria-hidden="true" />
             Back to website
         </a>
-        <ThemeToggle theme={currentTheme(theme)} />
-        {#if profile}
-            <Profile {profile} />
-        {/if}
+        <div class="account">
+            {#if profile}
+                <Profile {profile} />
+            {/if}
+            <ThemeToggle theme={currentTheme(theme)} />
+        </div>
     </div>
 {/snippet}
 
@@ -131,16 +128,13 @@
 <style>
     .sidebar,
     .topbar {
-        --sidebar-bg: var(--color-surface);
-        --sidebar-border: var(--color-border);
         --sidebar-padding: var(--space-4);
-
-        background: var(--sidebar-bg);
     }
 
     .sidebar {
         position: sticky;
         top: 0;
+        z-index: var(--layer-nav);
         display: none;
         flex-direction: column;
         gap: var(--space-4);
@@ -148,8 +142,8 @@
         height: 100dvh;
         min-width: 0;
         overflow-y: auto;
-        padding: var(--sidebar-padding);
-        border-right: var(--border-width) solid var(--sidebar-border);
+        /* no space on the right, the current item reaches the island */
+        padding: var(--sidebar-padding) 0 var(--sidebar-padding) var(--sidebar-padding);
     }
 
     .topbar {
@@ -158,7 +152,6 @@
         justify-content: space-between;
         gap: var(--space-4);
         padding: var(--space-2) var(--sidebar-padding);
-        border-bottom: var(--border-width) solid var(--sidebar-border);
     }
 
     @media (min-width: 52rem) {
@@ -179,12 +172,6 @@
         min-width: 0;
     }
 
-    .guild {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: var(--space-2);
-    }
-
     .nav {
         display: grid;
         gap: var(--space-1);
@@ -194,7 +181,7 @@
         --sidebar-item-text: var(--color-text-muted);
         --sidebar-item-text-active: var(--color-text);
         --sidebar-item-bg-hover: var(--color-surface-hover);
-        --sidebar-item-bg-current: var(--color-accent-soft);
+        --sidebar-item-bg-current: var(--color-surface-active);
         --sidebar-item-radius: var(--radius-m);
         --sidebar-item-icon-size: var(--size-icon-m);
 
@@ -206,6 +193,8 @@
         border-radius: var(--sidebar-item-radius);
         color: var(--sidebar-item-text);
         font-weight: var(--font-weight-medium);
+        /* the normal one is a fraction of a px high here, which moves the text 1px above the icon */
+        line-height: var(--line-height-tight);
         text-decoration: none;
     }
 
@@ -219,6 +208,69 @@
         color: var(--sidebar-item-text-active);
     }
 
+    .sidebar .guild,
+    .sidebar .footer,
+    .sidebar .nav .item {
+        margin-right: var(--sidebar-padding);
+    }
+
+    /* same height as the server button */
+    .sidebar .nav .item {
+        min-height: calc(var(--size-control-m) + var(--space-2));
+    }
+
+    .sidebar .item:hover {
+        --sidebar-item-bg-hover: var(--color-frame-hover);
+    }
+
+    /* the current item is a part of the island: same color, no gap, rounded inner corners */
+    .sidebar .nav .item[aria-current] {
+        --sidebar-item-bg-current: var(--color-bg);
+        --sidebar-item-corner: var(--radius-xl);
+
+        position: relative;
+        margin-right: 0;
+        border: var(--border-width) solid var(--color-frame-border);
+        border-right: none;
+        /* the border must not move the text */
+        padding-left: calc(var(--space-3) - var(--border-width));
+        border-radius: var(--sidebar-item-corner) 0 0 var(--sidebar-item-corner);
+        background: var(--sidebar-item-bg-current);
+        outline-offset: calc(var(--focus-width) * -1);
+    }
+
+    .sidebar .item[aria-current]::before,
+    .sidebar .item[aria-current]::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        width: var(--sidebar-item-corner);
+        height: var(--sidebar-item-corner);
+        pointer-events: none;
+    }
+
+    .sidebar .item[aria-current]::before {
+        bottom: 100%;
+        background: radial-gradient(
+            circle at 0 0,
+            transparent calc(var(--sidebar-item-corner) - var(--border-width)),
+            var(--color-frame-border) calc(var(--sidebar-item-corner) - var(--border-width) + 0.5px),
+            var(--color-frame-border) var(--sidebar-item-corner),
+            var(--sidebar-item-bg-current) calc(var(--sidebar-item-corner) + 0.5px)
+        );
+    }
+
+    .sidebar .item[aria-current]::after {
+        top: 100%;
+        background: radial-gradient(
+            circle at 0 100%,
+            transparent calc(var(--sidebar-item-corner) - var(--border-width)),
+            var(--color-frame-border) calc(var(--sidebar-item-corner) - var(--border-width) + 0.5px),
+            var(--color-frame-border) var(--sidebar-item-corner),
+            var(--sidebar-item-bg-current) calc(var(--sidebar-item-corner) + 0.5px)
+        );
+    }
+
     .item :global(svg) {
         flex-shrink: 0;
         width: var(--sidebar-item-icon-size);
@@ -228,18 +280,15 @@
     .footer {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        justify-items: start;
         gap: var(--space-3);
         margin-top: auto;
     }
 
-    .footer > :global(*) {
-        max-width: 100%;
-    }
-
-    .footer > .item,
-    .footer > :global(.profile) {
-        justify-self: stretch;
+    .account {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3);
     }
 
     /* turns the dialog into a drawer on the left */

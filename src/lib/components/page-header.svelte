@@ -1,8 +1,10 @@
 <script lang="ts">
     import type { Snippet } from "svelte";
+    import InfoTip from "#lib/components/ui/info-tip.svelte";
 
     type Props = {
         title: string;
+        // shown in a tooltip next to the title
         description?: string;
         actions?: Snippet;
     };
@@ -18,7 +20,7 @@
     <div class="heading">
         <h1>{title}</h1>
         {#if description}
-            <p class="description">{description}</p>
+            <InfoTip label={title} text={description} />
         {/if}
     </div>
     {#if actions}
@@ -29,7 +31,6 @@
 <style>
     .page-header {
         --page-header-gap: var(--space-4);
-        --page-header-description-text: var(--color-text-muted);
 
         display: flex;
         flex-wrap: wrap;
@@ -40,14 +41,11 @@
     }
 
     .heading {
-        display: grid;
-        gap: var(--space-1);
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
         min-width: 0;
         overflow-wrap: anywhere;
-    }
-
-    .description {
-        color: var(--page-header-description-text);
     }
 
     .actions {

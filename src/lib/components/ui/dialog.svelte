@@ -6,7 +6,7 @@
     type Props = {
         open?: boolean;
         title: string;
-        description?: string;
+        description?: string | Snippet;
         children: Snippet;
         footer?: Snippet;
         trigger?: Snippet;
@@ -33,7 +33,13 @@
                 <div class="dialog-heading">
                     <Dialog.Title class="dialog-title">{title}</Dialog.Title>
                     {#if description}
-                        <Dialog.Description class="dialog-description">{description}</Dialog.Description>
+                        <Dialog.Description class="dialog-description">
+                            {#if typeof description === "string"}
+                                {description}
+                            {:else}
+                                {@render description()}
+                            {/if}
+                        </Dialog.Description>
                     {/if}
                 </div>
                 <Dialog.Close class="dialog-close" aria-label="Close">
@@ -127,7 +133,11 @@
     }
 
     :global(.dialog-title) {
+        font-family: var(--font-display);
+        font-style: var(--font-style-display);
+        text-transform: var(--text-transform-display);
         font-size: var(--dialog-title-size);
+        font-weight: var(--font-weight-bold);
     }
 
     :global(.dialog-description) {
@@ -174,7 +184,6 @@
         flex-wrap: wrap;
         justify-content: flex-end;
         gap: var(--space-2);
-        padding: var(--dialog-gap) var(--dialog-padding);
-        border-top: var(--border-width) solid var(--dialog-border);
+        padding: var(--space-2) var(--dialog-padding) var(--dialog-padding);
     }
 </style>

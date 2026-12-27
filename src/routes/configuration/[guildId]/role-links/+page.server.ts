@@ -34,11 +34,7 @@ export const load: PageServerLoad = async (event) => {
             role: toView(id, rolesById.get(id)),
             links: [...linked].map((linkedId) => toView(linkedId, rolesById.get(linkedId))),
         })),
-        linkable: getLinkableRoles(roles, [...links.keys()], guildId).map(({ id, name, color }) => ({
-            id,
-            name,
-            color,
-        })),
+        linkable: getLinkableRoles(roles, [...links.keys()], guildId).map(({ id, name }) => ({ id, name })),
     };
 };
 

@@ -1,7 +1,7 @@
 body {
     min-height: 100vh;
     min-height: 100dvh;
-    background: var(--color-bg);
+    background: var(--color-frame);
     color: var(--color-text);
     font-family: var(--font-sans);
     font-size: var(--font-size-m);
@@ -9,13 +9,24 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+/* nothing jumps or gets focused below the sticky header */
+@media (min-width: 52rem) {
+    html {
+        scroll-padding-top: calc(var(--size-site-header) + var(--space-4));
+    }
+}
+
 h1,
 h2,
 h3,
 h4 {
+    font-family: var(--font-display);
+    font-style: var(--font-style-display);
+    text-transform: var(--text-transform-display);
+    /* keeps emojis in role names upright, they would get slanted by the browser */
+    font-synthesis-style: none;
     font-weight: var(--font-weight-bold);
     line-height: var(--line-height-tight);
-    letter-spacing: var(--letter-spacing-tight);
     text-wrap: balance;
 }
 

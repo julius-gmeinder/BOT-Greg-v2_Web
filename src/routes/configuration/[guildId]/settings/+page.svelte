@@ -48,7 +48,7 @@
 </script>
 
 <div class="settings">
-    <PageHeader title="Settings" description="How Greg behaves on this server." />
+    <PageHeader title="Settings" />
 
     <Card>
         <div class="rows">
@@ -123,13 +123,10 @@
     }
 
     .rows {
-        --settings-row-border: var(--color-border);
+        --settings-row-gap: var(--space-5);
 
         display: grid;
-    }
-
-    .rows > :global(* + *) {
-        border-top: var(--border-width) solid var(--settings-row-border);
+        gap: var(--settings-row-gap);
     }
 
     .danger-zone {

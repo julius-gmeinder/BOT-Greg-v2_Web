@@ -1,9 +1,11 @@
 <script lang="ts">
+    import Plus from "@lucide/svelte/icons/plus";
     import type { PageProps } from "./$types";
     import { enhance } from "$app/forms";
     import FilterCard from "#lib/components/filter-card.svelte";
     import FilterForm from "#lib/components/filter-form.svelte";
     import PageHeader from "#lib/components/page-header.svelte";
+    import RoleMention from "#lib/components/role-mention.svelte";
     import { submitAction } from "#lib/components/submit-action.ts";
     import Button from "#lib/components/ui/button.svelte";
     import Dialog from "#lib/components/ui/dialog.svelte";
@@ -36,7 +38,7 @@
             <span class="counter">
                 <span class="visually-hidden">Filters used: </span>{data.filters.length} / {maxFilters}
             </span>
-            <Button variant="primary" disabled={full} onclick={() => (addOpen = true)}>Add filter</Button>
+            <Button variant="primary" icon={Plus} disabled={full} onclick={() => (addOpen = true)}>Add filter</Button>
         {/snippet}
     </PageHeader>
 
@@ -68,7 +70,8 @@
     {/if}
     {#if selectedRole}
         <p class="delete-name">
-            Its role "{selectedRole.name}" gets deleted too, together with its role links. Members lose it.
+            Its role <RoleMention name={selectedRole.name} color={selectedRole.color} /> gets deleted too, together with its
+            role links. Members lose it.
         </p>
     {/if}
     {#if data.filters.length === 1}

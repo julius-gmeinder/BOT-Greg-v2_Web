@@ -26,7 +26,15 @@
         <Brand />
         <nav aria-label="Main">
             <ul class="links">
-                <li><a class="link" href="{resolve('/(marketing)')}#features">Features</a></li>
+                <li>
+                    <a
+                        class="link"
+                        href="{resolve('/(marketing)')}#features"
+                        aria-current={path === resolve("/(marketing)") ? "page" : undefined}
+                    >
+                        Features
+                    </a>
+                </li>
                 <li>
                     <a
                         class="link"
@@ -50,7 +58,7 @@
         <div class="account">
             <ThemeToggle theme={currentTheme(theme)} />
             {#if profile}
-                <Profile {profile} compact />
+                <Profile {profile} />
             {:else}
                 <!-- /login is an endpoint, not a page -->
                 <Button href="/login" data-sveltekit-reload size="s">
@@ -64,42 +72,51 @@
 
 <style>
     .site-header {
-        --site-header-bg: var(--color-surface);
-        --site-header-border: var(--color-border);
         --site-header-gap: var(--space-5);
-        --site-header-padding: var(--space-2) var(--space-4);
+        --site-header-padding: var(--space-4);
+        --site-header-account-gap: var(--space-2);
+        --site-header-link-padding: var(--space-4);
         --site-header-link-text: var(--color-text-muted);
         --site-header-link-text-hover: var(--color-text);
-        --site-header-link-mark: var(--color-accent);
+        --site-header-link-bg-current: var(--color-bg);
+        --site-header-link-corner: var(--radius-xl);
 
-        padding: var(--site-header-padding);
-        border-bottom: var(--border-width) solid var(--site-header-border);
-        background: var(--site-header-bg);
+        /* no space at the bottom, the current link reaches the island */
+        padding: 0 var(--site-header-padding);
     }
 
     .inner {
-        display: flex;
-        flex-wrap: wrap;
+        display: grid;
+        /* equal sides, so the links are in the center of the page */
+        grid-template-columns: 1fr auto 1fr;
         align-items: center;
-        gap: var(--space-2) var(--site-header-gap);
-        max-width: var(--size-content);
-        margin: 0 auto;
+        column-gap: var(--site-header-gap);
+        min-height: var(--size-site-header);
+    }
+
+    nav {
+        align-self: flex-end;
     }
 
     .links {
         display: flex;
         flex-wrap: wrap;
-        gap: var(--space-4);
     }
 
     .link {
+        position: relative;
         display: inline-flex;
         align-items: center;
-        min-height: var(--size-hit);
-        border-block: var(--focus-width) solid transparent;
+        /* same space above and below, so the text lines up with the logo */
+        min-height: calc(var(--size-site-header) - var(--space-2));
+        padding: 0 var(--site-header-link-padding) var(--space-2);
+        border: var(--border-width) solid transparent;
+        border-bottom: none;
+        border-radius: var(--site-header-link-corner) var(--site-header-link-corner) 0 0;
         color: var(--site-header-link-text);
         font-weight: var(--font-weight-medium);
         text-decoration: none;
+        outline-offset: calc(var(--focus-width) * -1);
     }
 
     .link:hover,
@@ -107,28 +124,88 @@
         color: var(--site-header-link-text-hover);
     }
 
+    /* the current link is a part of the island: same color, no gap, rounded inner corners */
     .link[aria-current] {
-        border-bottom-color: var(--site-header-link-mark);
+        border-color: var(--color-frame-border);
+        background: var(--site-header-link-bg-current);
+    }
+
+    .link[aria-current]::before,
+    .link[aria-current]::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        width: var(--site-header-link-corner);
+        height: var(--site-header-link-corner);
+        pointer-events: none;
+    }
+
+    .link[aria-current]::before {
+        right: 100%;
+        background: radial-gradient(
+            circle at 0 0,
+            transparent calc(var(--site-header-link-corner) - var(--border-width)),
+            var(--color-frame-border) calc(var(--site-header-link-corner) - var(--border-width) + 0.5px),
+            var(--color-frame-border) var(--site-header-link-corner),
+            var(--site-header-link-bg-current) calc(var(--site-header-link-corner) + 0.5px)
+        );
+    }
+
+    .link[aria-current]::after {
+        left: 100%;
+        background: radial-gradient(
+            circle at 100% 0,
+            transparent calc(var(--site-header-link-corner) - var(--border-width)),
+            var(--color-frame-border) calc(var(--site-header-link-corner) - var(--border-width) + 0.5px),
+            var(--color-frame-border) var(--site-header-link-corner),
+            var(--site-header-link-bg-current) calc(var(--site-header-link-corner) + 0.5px)
+        );
     }
 
     .account {
         display: flex;
         align-items: center;
-        gap: var(--space-2);
-        min-width: 0;
-        max-width: 100%;
-        margin-inline-start: auto;
+        gap: var(--site-header-account-gap);
+        justify-self: end;
     }
 
     /* two rows: the links get the second one */
-    @media (max-width: 40rem) {
+    @media (width < 52rem) {
         .inner {
+            grid-template-columns: 1fr auto;
             column-gap: var(--space-2);
+            padding-top: var(--space-2);
         }
 
         nav {
             order: 1;
-            width: 100%;
+            grid-column: 1 / -1;
+            justify-self: center;
+            margin-top: var(--space-2);
+        }
+
+        .link {
+            min-height: var(--size-control-m);
+            padding-bottom: 0;
+        }
+    }
+
+    @media (min-width: 52rem) {
+        .site-header {
+            --site-header-padding: var(--space-5);
+            --site-header-account-gap: var(--space-4);
+            --site-header-link-padding: var(--space-5);
+
+            position: sticky;
+            top: 0;
+            z-index: var(--layer-nav);
+        }
+    }
+
+    /* the island paints the frame with a shadow, which is off in this mode */
+    @media (forced-colors: active) {
+        .site-header {
+            background: Canvas;
         }
     }
 </style>

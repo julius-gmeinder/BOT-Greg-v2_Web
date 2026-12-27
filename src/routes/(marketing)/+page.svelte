@@ -1,4 +1,5 @@
 <script lang="ts">
+    import Plus from "@lucide/svelte/icons/plus";
     import { resolve } from "$app/paths";
     import AlertPreview from "#lib/components/alert-preview.svelte";
     import PageMeta from "#lib/components/page-meta.svelte";
@@ -51,7 +52,7 @@
                 ended. He is not thrilled about it, but he does it.
             </p>
             <div class="actions">
-                <Button variant="primary" href={data.inviteUrl}>Add to Discord</Button>
+                <Button variant="primary" icon={Plus} href={data.inviteUrl}>Add to Discord</Button>
                 <Button href={resolve("/configuration")}>Configure</Button>
             </div>
         </div>
@@ -134,28 +135,31 @@
         gap: var(--space-3);
     }
 
-    /* the header must not cover the target of the features link */
-    section {
-        scroll-margin-top: var(--space-8);
+    h2 {
+        margin-bottom: var(--space-5);
     }
 
-    h2 {
-        margin-bottom: var(--space-4);
+    .features {
+        display: grid;
+        gap: var(--space-6);
     }
 
     .feature {
         display: grid;
         gap: var(--space-1);
-        padding: var(--space-4) 0;
-        border-top: var(--border-width) solid var(--color-border);
     }
 
     dt {
+        font-family: var(--font-display);
+        font-style: var(--font-style-display);
+        text-transform: var(--text-transform-display);
         font-weight: var(--font-weight-bold);
     }
 
     dt code {
         display: block;
+        font-style: normal;
+        text-transform: none;
         color: var(--color-text-muted);
         font-weight: var(--font-weight-regular);
     }
@@ -168,7 +172,7 @@
     .steps {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        gap: var(--space-5);
+        gap: var(--space-6);
         padding: 0;
         counter-reset: step;
         list-style: none;
@@ -178,8 +182,6 @@
         display: grid;
         align-content: start;
         gap: var(--space-2);
-        padding-top: var(--space-3);
-        border-top: var(--focus-width) solid var(--color-accent);
         counter-increment: step;
     }
 

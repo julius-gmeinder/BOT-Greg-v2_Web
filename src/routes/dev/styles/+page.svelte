@@ -1,7 +1,9 @@
 <script lang="ts">
     import Plus from "@lucide/svelte/icons/plus";
+    import Save from "@lucide/svelte/icons/save";
     import Trash from "@lucide/svelte/icons/trash-2";
     import { page } from "$app/state";
+    import RoleMention from "#lib/components/role-mention.svelte";
     import ThemeToggle from "#lib/components/theme-toggle.svelte";
     import Badge from "#lib/components/ui/badge.svelte";
     import Button from "#lib/components/ui/button.svelte";
@@ -25,8 +27,8 @@
         { value: "3", label: "#a-very-long-channel-name-that-has-to-be-cut-off-somewhere-in-the-field" },
     ];
     const roles = [
-        { value: "a", label: "Alerts", color: "#fbac18" },
-        { value: "b", label: "Members", color: "#3ba55d" },
+        { value: "a", label: "Members" },
+        { value: "b", label: "Moderators" },
     ];
 
     let checked = $state(true);
@@ -69,19 +71,19 @@
             {#each ["m", "s"] as const as size (size)}
                 <div class="row">
                     {#each variants as variant (variant)}
-                        <Button {variant} {size}>{variant}</Button>
+                        <Button {variant} icon={Plus} {size}>{variant}</Button>
                     {/each}
                 </div>
             {/each}
             <div class="row">
                 {#each variants as variant (variant)}
-                    <Button {variant} disabled>disabled</Button>
+                    <Button {variant} icon={Plus} disabled>disabled</Button>
                 {/each}
             </div>
             <div class="row">
-                <Button variant="primary" loading>Saving</Button>
+                <Button variant="primary" icon={Save} loading>Saving</Button>
                 <Button loading>Loading</Button>
-                <Button variant="primary" href="#top"><Plus />Add filter</Button>
+                <Button variant="primary" icon={Plus} href="#top">Add filter</Button>
                 <Button href="#top" disabled>Disabled link</Button>
                 <Button variant="ghost" aria-label="Delete"><Trash /></Button>
             </div>
@@ -94,7 +96,11 @@
 
             <h3>Select</h3>
             <Select bind:value={channel} options={channels} label="Channel" name="channel" />
-            <Select bind:value={role} options={roles} label="Role with color" />
+            <Select bind:value={role} options={roles} label="Role">
+                {#snippet text(option: { label: string })}
+                    <RoleMention name={option.label} />
+                {/snippet}
+            </Select>
             <Select bind:value={empty} options={roles} label="Placeholder" placeholder="Pick a role" />
             <Select bind:value={empty} options={[]} label="No options" />
             <Select value="1" options={channels} label="Error" error="This channel is missing." />
@@ -142,6 +148,13 @@
                 <Badge variant="danger">danger</Badge>
             </div>
 
+            <h3>Role mention</h3>
+            <div class="row">
+                <RoleMention name="Role of Greg" color={0xfbac18} />
+                <RoleMention name="Other role" />
+                <RoleMention name="Deleted role" missing />
+            </div>
+
             <h3>Card</h3>
             <Card title="Match alerts" description="Where Greg posts upcoming matches.">
                 <p>#cs2-matches</p>
@@ -180,7 +193,7 @@
     {/each}
     {#snippet footer()}
         <Button onclick={() => (dialogOpen = false)}>Cancel</Button>
-        <Button variant="primary" onclick={() => (dialogOpen = false)}>Save</Button>
+        <Button variant="primary" icon={Save} onclick={() => (dialogOpen = false)}>Save</Button>
     {/snippet}
 </Dialog>
 

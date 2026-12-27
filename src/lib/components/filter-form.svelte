@@ -1,4 +1,5 @@
 <script lang="ts">
+    import Plus from "@lucide/svelte/icons/plus";
     import { enhance } from "$app/forms";
     import { submitAction } from "#lib/components/submit-action.ts";
     import Button from "#lib/components/ui/button.svelte";
@@ -96,7 +97,7 @@
     </p>
 
     <div class="submit">
-        <Button type="submit" variant="primary" disabled={empty} loading={adding}>Add filter</Button>
+        <Button type="submit" variant="primary" icon={Plus} disabled={empty} loading={adding}>Add filter</Button>
     </div>
 </form>
 

@@ -1,20 +1,24 @@
 <script lang="ts">
     import LoaderCircle from "@lucide/svelte/icons/loader-circle";
+    import type { LucideIcon } from "@lucide/svelte";
     import type { Snippet } from "svelte";
     import type { HTMLAnchorAttributes, HTMLButtonAttributes } from "svelte/elements";
 
     type Props = Omit<HTMLButtonAttributes & HTMLAnchorAttributes, "href" | "type" | "disabled" | "children"> & {
-        variant?: "primary" | "secondary" | "ghost" | "danger";
         size?: "s" | "m";
         href?: string;
         type?: HTMLButtonAttributes["type"];
         disabled?: boolean;
         loading?: boolean;
         children: Snippet;
-    };
+    } & (
+            | { variant: "primary"; icon: LucideIcon } // every primary button has an icon
+            | { variant?: "secondary" | "ghost" | "danger"; icon?: LucideIcon }
+        );
 
     let {
         variant = "secondary",
+        icon: Icon,
         size = "m",
         href,
         type = "button",
@@ -32,7 +36,12 @@
     {#if loading}
         <span class="spinner" aria-hidden="true"><LoaderCircle /></span>
     {/if}
-    <span class="content">{@render children()}</span>
+    <span class="content">
+        {#if Icon && !loading}
+            <Icon aria-hidden="true" />
+        {/if}
+        {@render children()}
+    </span>
 {/snippet}
 
 {#if href !== undefined}
@@ -71,6 +80,9 @@
         --button-border-hover: var(--color-border-hover);
         --button-height: var(--size-control-m);
         --button-padding: var(--space-4);
+        --button-font-family: var(--font-sans);
+        --button-font-style: normal;
+        --button-text-transform: none;
         --button-font-size: var(--font-size-m);
         --button-font-weight: var(--font-weight-medium);
         --button-radius: var(--radius-m);
@@ -92,6 +104,9 @@
         border-radius: var(--button-radius);
         background: var(--button-bg);
         color: var(--button-text);
+        font-family: var(--button-font-family);
+        font-style: var(--button-font-style);
+        text-transform: var(--button-text-transform);
         font-size: var(--button-font-size);
         font-weight: var(--button-font-weight);
         line-height: var(--line-height-tight);
@@ -129,6 +144,10 @@
         --button-text: var(--color-accent-text);
         --button-border: var(--color-accent-border);
         --button-border-hover: var(--color-accent-border);
+        --button-font-family: var(--font-display);
+        --button-font-style: var(--font-style-display);
+        --button-text-transform: var(--text-transform-display);
+        --button-font-weight: var(--font-weight-semibold);
     }
 
     .ghost {

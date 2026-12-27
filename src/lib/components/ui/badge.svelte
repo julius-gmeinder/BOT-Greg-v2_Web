@@ -30,6 +30,10 @@
         border-radius: var(--badge-radius);
         background: var(--badge-bg);
         color: var(--badge-text);
+        /* also upright inside of a heading */
+        font-family: var(--font-sans);
+        font-style: normal;
+        text-transform: none;
         font-size: var(--badge-size);
         font-weight: var(--badge-weight);
         line-height: var(--line-height-normal);

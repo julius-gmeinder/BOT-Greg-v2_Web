@@ -1,4 +1,5 @@
 <script lang="ts">
+    import Island from "#lib/components/island.svelte";
     import SiteFooter from "#lib/components/site-footer.svelte";
     import SiteHeader from "#lib/components/site-header.svelte";
     import type { LayoutProps } from "./$types";
@@ -7,13 +8,9 @@
 </script>
 
 <SiteHeader profile={data.profile} theme={data.theme} />
-<main id="main" tabindex="-1">
+<Island>
     {@render children()}
-</main>
-<SiteFooter />
-
-<style>
-    main:focus {
-        outline: none;
-    }
-</style>
+    {#snippet footer()}
+        <SiteFooter />
+    {/snippet}
+</Island>
