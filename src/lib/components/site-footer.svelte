@@ -8,8 +8,8 @@
         <ul>
             <li><a href={resolve("/(marketing)/(legal)/terms")}>Terms of Service</a></li>
             <li><a href={resolve("/(marketing)/(legal)/privacy")}>Privacy Policy</a></li>
-            <li><a href={communityUrl} rel="external noreferrer">Community server</a></li>
-            <li><a href={topggUrl} rel="external noreferrer">top.gg</a></li>
+            <li><a href={communityUrl} target="_blank" rel="external noreferrer">Community server</a></li>
+            <li><a href={topggUrl} target="_blank" rel="external noreferrer">top.gg</a></li>
         </ul>
     </nav>
 </footer>
