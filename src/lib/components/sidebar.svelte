@@ -132,12 +132,17 @@
     }
 
     .sidebar {
+        /* in one line with the server button and the nav items */
+        --brand-logo-block: 0px;
+        --brand-logo-start: 0px;
+
         position: sticky;
         top: 0;
         z-index: var(--layer-nav);
         display: none;
         flex-direction: column;
-        gap: var(--space-4);
+        /* same as in the panel */
+        gap: var(--space-5);
         height: 100vh;
         height: 100dvh;
         min-width: 0;

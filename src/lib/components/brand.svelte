@@ -66,7 +66,8 @@
     }
 
     /* the mark is 56.6% of the width of its square. The margins pull in the empty space around it,
-       only the mark takes up space in the layout and the background overlaps the gap */
+       only the mark takes up space in the layout and the background overlaps the gap.
+       A parent can set --brand-logo-block and --brand-logo-start to 0px, then the background is what lines up */
     .logo {
         --brand-logo-size: calc(var(--brand-mark-size) / 0.566);
 
@@ -74,8 +75,9 @@
         flex-shrink: 0;
         width: var(--brand-logo-size);
         height: var(--brand-logo-size);
-        margin: calc(var(--brand-logo-size) * -0.133) calc(var(--brand-logo-size) * -0.235)
-            calc(var(--brand-logo-size) * -0.133) calc(var(--brand-logo-size) * -0.199);
+        margin-block: var(--brand-logo-block, calc(var(--brand-logo-size) * -0.133));
+        margin-inline: var(--brand-logo-start, calc(var(--brand-logo-size) * -0.199))
+            calc(var(--brand-logo-size) * -0.235);
     }
 
     .background,
