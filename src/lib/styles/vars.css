@@ -33,11 +33,12 @@
     --green-300: #85d6a1;
     --green-800: #17602f;
     --green-950: #14291b;
-    --red-100: #fbe7e4;
-    --red-300: #ff9c90;
-    --red-700: #b02a1f;
-    --red-800: #8f1f16;
-    --red-950: #311a16;
+    --red-100: #fde8e8;
+    --red-400: #ff7a7a;
+    /* the error color of the bot, see its colorUtils */
+    --red-500: #fb5050;
+    --red-700: #b32020;
+    --red-950: #2b1212;
     --black-alpha-50: rgb(19 17 16 / 50%);
     --black-alpha-70: rgb(0 0 0 / 68%);
     --black-alpha-12: rgb(19 17 16 / 12%);
@@ -152,11 +153,11 @@
     --color-success-bg: light-dark(var(--green-100), var(--green-950));
     --color-warning-text: light-dark(var(--amber-900), var(--amber-300));
     --color-warning-bg: light-dark(var(--amber-100), var(--amber-950));
-    --color-danger-text: light-dark(var(--red-700), var(--red-300));
+    --color-danger-text: light-dark(var(--red-700), var(--red-500));
     --color-danger-bg: light-dark(var(--red-100), var(--red-950));
-    --color-danger: light-dark(var(--red-700), var(--red-300));
-    --color-danger-hover: light-dark(var(--red-800), var(--red-100));
-    --color-on-danger: light-dark(var(--stone-0), var(--red-950));
+    --color-danger: var(--red-500);
+    --color-danger-hover: var(--red-400);
+    --color-on-danger: var(--red-950);
 
     --color-overlay: light-dark(var(--black-alpha-50), var(--black-alpha-70));
     --shadow-popup: 0 6px 20px var(--black-alpha-12);
