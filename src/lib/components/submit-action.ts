@@ -25,7 +25,7 @@ export function submitAction({ success, ondone, onstart, onend, onredirect }: Su
                 } else if (result.type === "failure") {
                     showToast({ type: "error", message: readMessage(result.data?.message) });
                 } else if (result.type === "redirect") {
-                    // not goto: the login is an endpoint, not a page
+                    // not goto: a full load, so nothing of the old session stays in the browser
                     onredirect?.();
                     window.location.href = result.location;
                 } else {

@@ -18,6 +18,8 @@
     let { profile, theme }: Props = $props();
 
     const path = $derived(page.url.pathname);
+    // the way to the configuration goes through it
+    const onLogin = $derived(path === resolve("/login"));
 </script>
 
 <SkipLink />
@@ -48,7 +50,7 @@
                     <a
                         class="link"
                         href={resolve("/configuration")}
-                        aria-current={path.startsWith("/configuration") ? "page" : undefined}
+                        aria-current={path.startsWith("/configuration") || onLogin ? "page" : undefined}
                     >
                         Configuration
                     </a>
@@ -59,9 +61,11 @@
             <ThemeToggle theme={currentTheme(theme)} />
             {#if profile}
                 <Profile {profile} />
-            {:else}
-                <!-- /login is an endpoint, not a page -->
-                <Button variant="primary" icon={LogIn} href="/login" data-sveltekit-reload size="s">Log in</Button>
+            {:else if !onLogin}
+                <!-- an endpoint, not a page. Skips the login page, the button already says what happens -->
+                <Button variant="primary" icon={LogIn} href="/login/discord" data-sveltekit-reload size="s">
+                    Log in
+                </Button>
             {/if}
         </div>
     </div>

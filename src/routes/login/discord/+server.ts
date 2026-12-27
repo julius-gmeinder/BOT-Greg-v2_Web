@@ -5,9 +5,9 @@ import { dev } from "$app/env";
 import { buildLoginUrl } from "#lib/server/discord/oauth.ts";
 import { validateReturnTo } from "#lib/server/validators/return-to.ts";
 
+import { getRedirectUri } from "../redirect-uri.ts";
+import { STATE_COOKIE, type LoginState } from "../state.ts";
 import type { RequestHandler } from "./$types";
-import { getRedirectUri } from "./redirect-uri.ts";
-import { STATE_COOKIE, type LoginState } from "./state.ts";
 
 export const GET: RequestHandler = ({ cookies, locals, url }) => {
     const returnTo = validateReturnTo(url.searchParams.get("returnTo"));
