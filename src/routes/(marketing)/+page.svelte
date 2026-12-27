@@ -53,7 +53,9 @@
                 ended. He is not thrilled about it, but he does it.
             </p>
             <div class="actions">
-                <Button variant="primary" icon={Plus} href={data.inviteUrl}>Add to Discord</Button>
+                <Button variant="primary" icon={Plus} href={data.inviteUrl} target="_blank" rel="noreferrer">
+                    Add to Discord
+                </Button>
                 <Button href={resolve("/configuration")}>Configure</Button>
             </div>
         </div>
