@@ -50,7 +50,7 @@
         <div class="account">
             <ThemeToggle theme={currentTheme(theme)} />
             {#if profile}
-                <Profile {profile} compact />
+                <Profile {profile} />
             {:else}
                 <!-- /login is an endpoint, not a page -->
                 <Button href="/login" data-sveltekit-reload size="s">

@@ -3,7 +3,6 @@
     import Bell from "@lucide/svelte/icons/bell";
     import Funnel from "@lucide/svelte/icons/funnel";
     import LayoutDashboard from "@lucide/svelte/icons/layout-dashboard";
-    import LayoutGrid from "@lucide/svelte/icons/layout-grid";
     import Link from "@lucide/svelte/icons/link";
     import Menu from "@lucide/svelte/icons/menu";
     import Settings from "@lucide/svelte/icons/settings";
@@ -13,7 +12,7 @@
     import { page } from "$app/state";
     import Brand from "#lib/components/brand.svelte";
     import { currentTheme } from "#lib/components/current-theme.ts";
-    import GuildSelect from "#lib/components/guild-select.svelte";
+    import GuildMenu from "#lib/components/guild-menu.svelte";
     import Profile from "#lib/components/profile.svelte";
     import ThemeToggle from "#lib/components/theme-toggle.svelte";
     import Button from "#lib/components/ui/button.svelte";
@@ -73,11 +72,7 @@
 
 {#snippet content()}
     <div class="guild">
-        <GuildSelect {guild} {guilds} />
-        <a class="item" href="{resolve('/configuration')}?all">
-            <LayoutGrid aria-hidden="true" />
-            All servers
-        </a>
+        <GuildMenu {guild} {guilds} />
     </div>
 
     <nav aria-label="Server configuration">
@@ -100,10 +95,12 @@
             <ArrowLeft aria-hidden="true" />
             Back to website
         </a>
-        <ThemeToggle theme={currentTheme(theme)} />
-        {#if profile}
-            <Profile {profile} />
-        {/if}
+        <div class="account">
+            {#if profile}
+                <Profile {profile} />
+            {/if}
+            <ThemeToggle theme={currentTheme(theme)} />
+        </div>
     </div>
 {/snippet}
 
@@ -175,12 +172,6 @@
         min-width: 0;
     }
 
-    .guild {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: var(--space-2);
-    }
-
     .nav {
         display: grid;
         gap: var(--space-1);
@@ -190,9 +181,8 @@
         --sidebar-item-text: var(--color-text-muted);
         --sidebar-item-text-active: var(--color-text);
         --sidebar-item-bg-hover: var(--color-surface-hover);
-        --sidebar-item-bg-current: var(--color-accent-soft);
+        --sidebar-item-bg-current: var(--color-surface-active);
         --sidebar-item-radius: var(--radius-m);
-        --sidebar-item-icon-current: var(--color-accent-border);
         --sidebar-item-icon-size: var(--size-icon-m);
 
         display: flex;
@@ -203,6 +193,8 @@
         border-radius: var(--sidebar-item-radius);
         color: var(--sidebar-item-text);
         font-weight: var(--font-weight-medium);
+        /* the normal one is a fraction of a px high here, which moves the text 1px above the icon */
+        line-height: var(--line-height-tight);
         text-decoration: none;
     }
 
@@ -220,6 +212,11 @@
     .sidebar .footer,
     .sidebar .nav .item {
         margin-right: var(--sidebar-padding);
+    }
+
+    /* same height as the server button */
+    .sidebar .nav .item {
+        min-height: calc(var(--size-control-m) + var(--space-2));
     }
 
     .sidebar .item:hover {
@@ -274,10 +271,6 @@
         );
     }
 
-    .item[aria-current] :global(svg) {
-        color: var(--sidebar-item-icon-current);
-    }
-
     .item :global(svg) {
         flex-shrink: 0;
         width: var(--sidebar-item-icon-size);
@@ -287,18 +280,15 @@
     .footer {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        justify-items: start;
         gap: var(--space-3);
         margin-top: auto;
     }
 
-    .footer > :global(*) {
-        max-width: 100%;
-    }
-
-    .footer > .item,
-    .footer > :global(.profile) {
-        justify-self: stretch;
+    .account {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3);
     }
 
     /* turns the dialog into a drawer on the left */
