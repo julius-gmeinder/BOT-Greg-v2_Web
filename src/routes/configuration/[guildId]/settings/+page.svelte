@@ -67,13 +67,17 @@
 
     <SaveBar {diff} action="?/save" {fields} {notes} onreset={discard} />
 
-    <section class="danger-zone" aria-labelledby="reset-title">
-        <div class="danger-text">
-            <h2 id="reset-title">Reset configuration</h2>
-            <p>Puts this server back to how it was when Greg joined. This can not be undone.</p>
+    <Card>
+        <div class="reset">
+            <div class="reset-text">
+                <p class="reset-title">Reset configuration</p>
+                <p class="reset-description">
+                    Puts this server back to how it was when Greg joined. This can not be undone.
+                </p>
+            </div>
+            <Button variant="danger" aria-label="Reset configuration" onclick={() => (resetOpen = true)}>Reset</Button>
         </div>
-        <Button variant="danger" onclick={() => (resetOpen = true)}>Reset</Button>
-    </section>
+    </Card>
 </div>
 
 <Dialog bind:open={resetOpen} title="Reset configuration?" description="This can not be undone.">
@@ -129,34 +133,33 @@
         gap: var(--settings-row-gap);
     }
 
-    .danger-zone {
-        --danger-zone-border: var(--color-danger);
-        --danger-zone-title-size: var(--font-size-l);
-        --danger-zone-text: var(--color-text-muted);
+    /* same look as the settings above */
+    .reset {
+        --reset-title-weight: var(--font-weight-medium);
+        --reset-description-text: var(--color-text-muted);
+        --reset-description-size: var(--font-size-s);
 
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: var(--space-4);
-        padding: var(--space-5);
-        border: var(--border-width) solid var(--danger-zone-border);
-        border-radius: var(--radius-l);
     }
 
-    .danger-text {
+    .reset-text {
         display: grid;
         flex: 1 1 14rem;
         gap: var(--space-1);
         min-width: 0;
     }
 
-    .danger-text h2 {
-        font-size: var(--danger-zone-title-size);
+    .reset-title {
+        font-weight: var(--reset-title-weight);
     }
 
-    .danger-text p {
-        color: var(--danger-zone-text);
+    .reset-description {
+        color: var(--reset-description-text);
+        font-size: var(--reset-description-size);
     }
 
     .reset-list {
