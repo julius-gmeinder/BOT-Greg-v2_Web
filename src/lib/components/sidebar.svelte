@@ -221,7 +221,7 @@
     }
 
     /* same height as the server button */
-    .sidebar .nav .item {
+    .sidebar .item {
         min-height: calc(var(--size-control-m) + var(--space-2));
     }
 
@@ -286,7 +286,8 @@
     .footer {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        gap: var(--space-3);
+        /* same as in the panel */
+        gap: var(--space-5);
         margin-top: auto;
     }
 
