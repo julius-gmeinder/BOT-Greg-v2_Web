@@ -3,6 +3,7 @@
     import Save from "@lucide/svelte/icons/save";
     import Trash from "@lucide/svelte/icons/trash-2";
     import { page } from "$app/state";
+    import RoleMention from "#lib/components/role-mention.svelte";
     import ThemeToggle from "#lib/components/theme-toggle.svelte";
     import Badge from "#lib/components/ui/badge.svelte";
     import Button from "#lib/components/ui/button.svelte";
@@ -26,8 +27,8 @@
         { value: "3", label: "#a-very-long-channel-name-that-has-to-be-cut-off-somewhere-in-the-field" },
     ];
     const roles = [
-        { value: "a", label: "Alerts", color: "#fbac18" },
-        { value: "b", label: "Members", color: "#3ba55d" },
+        { value: "a", label: "Members" },
+        { value: "b", label: "Moderators" },
     ];
 
     let checked = $state(true);
@@ -95,7 +96,11 @@
 
             <h3>Select</h3>
             <Select bind:value={channel} options={channels} label="Channel" name="channel" />
-            <Select bind:value={role} options={roles} label="Role with color" />
+            <Select bind:value={role} options={roles} label="Role">
+                {#snippet text(option: { label: string })}
+                    <RoleMention name={option.label} />
+                {/snippet}
+            </Select>
             <Select bind:value={empty} options={roles} label="Placeholder" placeholder="Pick a role" />
             <Select bind:value={empty} options={[]} label="No options" />
             <Select value="1" options={channels} label="Error" error="This channel is missing." />
@@ -141,6 +146,13 @@
                 <Badge variant="success">success</Badge>
                 <Badge variant="warning">warning</Badge>
                 <Badge variant="danger">danger</Badge>
+            </div>
+
+            <h3>Role mention</h3>
+            <div class="row">
+                <RoleMention name="Role of Greg" color={0xfbac18} />
+                <RoleMention name="Other role" />
+                <RoleMention name="Deleted role" missing />
             </div>
 
             <h3>Card</h3>

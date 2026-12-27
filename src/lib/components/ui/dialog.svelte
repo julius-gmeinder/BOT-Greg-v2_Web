@@ -6,7 +6,7 @@
     type Props = {
         open?: boolean;
         title: string;
-        description?: string;
+        description?: string | Snippet;
         children: Snippet;
         footer?: Snippet;
         trigger?: Snippet;
@@ -33,7 +33,13 @@
                 <div class="dialog-heading">
                     <Dialog.Title class="dialog-title">{title}</Dialog.Title>
                     {#if description}
-                        <Dialog.Description class="dialog-description">{description}</Dialog.Description>
+                        <Dialog.Description class="dialog-description">
+                            {#if typeof description === "string"}
+                                {description}
+                            {:else}
+                                {@render description()}
+                            {/if}
+                        </Dialog.Description>
                     {/if}
                 </div>
                 <Dialog.Close class="dialog-close" aria-label="Close">

@@ -1,7 +1,7 @@
 <script lang="ts">
     import Link from "@lucide/svelte/icons/link";
     import Unlink from "@lucide/svelte/icons/unlink";
-    import RoleChip from "#lib/components/role-chip.svelte";
+    import RoleMention from "#lib/components/role-mention.svelte";
     import Badge from "#lib/components/ui/badge.svelte";
     import Button from "#lib/components/ui/button.svelte";
     import Card from "#lib/components/ui/card.svelte";
@@ -34,7 +34,7 @@
     <div class="role-link-card">
         <div class="header">
             <h2 class="title">
-                <RoleChip name={role.name} color={role.color} missing={role.missing} />
+                <RoleMention name={role.name} color={role.color} missing={role.missing} />
                 {#if isAlertRole}
                     <Badge>every alert</Badge>
                 {/if}
@@ -52,7 +52,7 @@
             <ul class="links">
                 {#each links as linked (linked.id)}
                     <li class="item">
-                        <RoleChip name={linked.name} color={linked.color} missing={linked.missing} />
+                        <RoleMention name={linked.name} missing={linked.missing} />
                         <Button
                             variant="ghost"
                             size="s"

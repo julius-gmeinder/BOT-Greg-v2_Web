@@ -1,5 +1,6 @@
 <script lang="ts">
     import Trash from "@lucide/svelte/icons/trash-2";
+    import RoleMention from "#lib/components/role-mention.svelte";
     import Badge from "#lib/components/ui/badge.svelte";
     import Button from "#lib/components/ui/button.svelte";
     import Card from "#lib/components/ui/card.svelte";
@@ -33,13 +34,6 @@
 
         return result;
     });
-
-    // 0 = the role has no color
-    const color = $derived(
-        filter.role !== null && filter.role !== "missing" && filter.role.color !== 0
-            ? `#${filter.role.color.toString(16).padStart(6, "0")}`
-            : undefined,
-    );
 </script>
 
 <Card title={name}>
@@ -61,13 +55,14 @@
             {#if isDefaultFilter(filter)}
                 <Badge>default</Badge>
             {/if}
-            {#if filter.role === "missing"}
-                <Badge variant="danger">Role missing</Badge>
-            {:else if filter.role !== null}
-                <span class="role">
-                    <span class="dot" style:--filter-card-dot={color} aria-hidden="true"></span>
+            {#if filter.role !== null}
+                <span>
                     <span class="visually-hidden">Role: </span>
-                    <span class="role-name">{filter.role.name}</span>
+                    {#if filter.role === "missing"}
+                        <RoleMention name="Deleted role" missing />
+                    {:else}
+                        <RoleMention name={filter.role.name} color={filter.role.color} />
+                    {/if}
                 </span>
             {/if}
         </div>
@@ -95,7 +90,6 @@
 
     .meta {
         --filter-card-role-size: var(--font-size-s);
-        --filter-card-dot-size: 0.625rem;
 
         display: flex;
         flex-wrap: wrap;
@@ -104,25 +98,5 @@
         min-width: 0;
         margin-top: var(--space-3);
         font-size: var(--filter-card-role-size);
-    }
-
-    .role {
-        display: flex;
-        align-items: center;
-        gap: var(--space-2);
-        min-width: 0;
-    }
-
-    .dot {
-        flex-shrink: 0;
-        width: var(--filter-card-dot-size);
-        height: var(--filter-card-dot-size);
-        border-radius: var(--radius-round);
-        background: var(--filter-card-dot, var(--color-text-muted));
-    }
-
-    .role-name {
-        min-width: 0;
-        overflow-wrap: anywhere;
     }
 </style>

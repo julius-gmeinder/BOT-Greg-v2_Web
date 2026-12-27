@@ -5,6 +5,7 @@
     import FilterCard from "#lib/components/filter-card.svelte";
     import FilterForm from "#lib/components/filter-form.svelte";
     import PageHeader from "#lib/components/page-header.svelte";
+    import RoleMention from "#lib/components/role-mention.svelte";
     import { submitAction } from "#lib/components/submit-action.ts";
     import Button from "#lib/components/ui/button.svelte";
     import Dialog from "#lib/components/ui/dialog.svelte";
@@ -69,7 +70,8 @@
     {/if}
     {#if selectedRole}
         <p class="delete-name">
-            Its role "{selectedRole.name}" gets deleted too, together with its role links. Members lose it.
+            Its role <RoleMention name={selectedRole.name} color={selectedRole.color} /> gets deleted too, together with its
+            role links. Members lose it.
         </p>
     {/if}
     {#if data.filters.length === 1}

@@ -4,6 +4,7 @@
     import { resolve } from "$app/paths";
     import PageHeader from "#lib/components/page-header.svelte";
     import RoleLinkCard from "#lib/components/role-link-card.svelte";
+    import RoleMention from "#lib/components/role-mention.svelte";
     import { submitAction } from "#lib/components/submit-action.ts";
     import Button from "#lib/components/ui/button.svelte";
     import Dialog from "#lib/components/ui/dialog.svelte";
@@ -31,11 +32,7 @@
     const options = $derived(
         (data.linkable ?? [])
             .filter((role) => !card?.links.some((x) => x.id === role.id))
-            .map((role) => ({
-                value: role.id,
-                label: role.name,
-                color: role.color ? `#${role.color.toString(16).padStart(6, "0")}` : undefined,
-            })),
+            .map((role) => ({ value: role.id, label: role.name })),
     );
 
     function openLink(roleId: string) {
@@ -102,7 +99,15 @@
     {/if}
 </div>
 
-<Dialog bind:open={linkOpen} title="Link role" description="Mentioned together with {card?.role.name ?? 'this role'}">
+<Dialog bind:open={linkOpen} title="Link role">
+    {#snippet description()}
+        Mentioned together with
+        {#if card}
+            <RoleMention name={card.role.name} color={card.role.color} missing={card.role.missing} />
+        {:else}
+            this role
+        {/if}
+    {/snippet}
     <form
         id="link-form"
         method="POST"
@@ -110,7 +115,11 @@
         {@attach enhance(submit("Roles linked", () => (linkOpen = false)))}
     >
         <input type="hidden" name="botRoleId" value={botRoleId} />
-        <Select label="Role" name="linkedRoleId" placeholder="Choose a role" bind:value={linkedRoleId} {options} />
+        <Select label="Role" name="linkedRoleId" placeholder="Choose a role" bind:value={linkedRoleId} {options}>
+            {#snippet text(role: { label: string })}
+                <RoleMention name={role.label} />
+            {/snippet}
+        </Select>
     </form>
     {#snippet footer()}
         <Button onclick={() => (linkOpen = false)}>Cancel</Button>
@@ -128,9 +137,13 @@
 </Dialog>
 
 <Dialog bind:open={unlinkOpen} title="Unlink roles?">
-    <p class="confirm">
-        <strong>{linked?.name}</strong> will no longer be mentioned together with <strong>{card?.role.name}</strong>.
-    </p>
+    {#if card && linked}
+        <p class="confirm">
+            <RoleMention name={linked.name} missing={linked.missing} />
+            will no longer be mentioned together with
+            <RoleMention name={card.role.name} color={card.role.color} missing={card.role.missing} />.
+        </p>
+    {/if}
     <form
         id="unlink-form"
         method="POST"

@@ -4,7 +4,7 @@
     import ChevronDown from "@lucide/svelte/icons/chevron-down";
     import type { Snippet } from "svelte";
 
-    type Option = { value: string; label: string; hint?: string; icon?: Snippet; color?: string };
+    type Option = { value: string; label: string; hint?: string; icon?: Snippet };
 
     type Props = {
         value: string;
@@ -14,6 +14,8 @@
         disabled?: boolean;
         name?: string;
         error?: string;
+        // replaces the plain label, e. g. with a role mention
+        text?: Snippet<[Option]>;
     };
 
     let {
@@ -24,6 +26,7 @@
         disabled = false,
         name,
         error,
+        text,
     }: Props = $props();
 
     const id = $props.id();
@@ -33,12 +36,13 @@
 </script>
 
 {#snippet marker(option: Option)}
-    {#if option.color}
-        <span class="select-dot" style:--select-dot-color={option.color} aria-hidden="true"></span>
-    {/if}
     {#if option.icon}
         <span class="select-icon" aria-hidden="true">{@render option.icon()}</span>
     {/if}
+{/snippet}
+
+{#snippet labelOf(option: Option)}
+    {#if text}{@render text(option)}{:else}{option.label}{/if}
 {/snippet}
 
 <div class="select">
@@ -54,7 +58,9 @@
                 {#if selected}
                     {@render marker(selected)}
                 {/if}
-                <span class="value-text">{selected?.label ?? placeholder}</span>
+                <span class="value-text">
+                    {#if selected}{@render labelOf(selected)}{:else}{placeholder}{/if}
+                </span>
             </span>
             <span class="chevron" aria-hidden="true"><ChevronDown /></span>
         </Select.Trigger>
@@ -66,7 +72,7 @@
                             {#snippet children({ selected: isSelected })}
                                 {@render marker(option)}
                                 <span class="select-item-text">
-                                    <span>{option.label}</span>
+                                    <span>{@render labelOf(option)}</span>
                                     {#if option.hint}
                                         <span class="select-item-hint">{option.hint}</span>
                                     {/if}
@@ -108,8 +114,6 @@
         --select-item-padding: var(--space-2) var(--space-3);
         --select-item-radius: var(--radius-s);
         --select-item-gap: var(--space-2);
-        --select-dot-size: 0.625rem;
-        --select-dot-color: var(--color-text-muted);
         --select-icon-size: var(--size-icon-m);
     }
 
@@ -152,6 +156,7 @@
         border: var(--border-width) solid var(--select-trigger-border);
         border-radius: var(--select-trigger-radius);
         background: var(--select-trigger-bg);
+        line-height: var(--line-height-tight);
         text-align: start;
     }
 
@@ -175,6 +180,8 @@
     }
 
     .value-text {
+        /* keeps the box of a role mention from getting cut off */
+        padding-block: var(--space-1);
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -198,14 +205,6 @@
     .error {
         color: var(--select-error-text);
         font-size: var(--select-error-size);
-    }
-
-    .select-dot {
-        flex-shrink: 0;
-        width: var(--select-dot-size);
-        height: var(--select-dot-size);
-        border-radius: var(--radius-round);
-        background: var(--select-dot-color);
     }
 
     .select-icon {
