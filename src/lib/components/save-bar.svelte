@@ -44,7 +44,7 @@
             {/if}
         </div>
         <div class="buttons">
-            <Button variant="ghost" disabled={saving} onclick={onreset}>Discard</Button>
+            <Button disabled={saving} onclick={onreset}>Discard</Button>
             <Button
                 variant="primary"
                 icon={Save}
