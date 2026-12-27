@@ -184,12 +184,13 @@
         --sidebar-item-bg-current: var(--color-surface-active);
         --sidebar-item-radius: var(--radius-m);
         --sidebar-item-icon-size: var(--size-icon-m);
+        --sidebar-item-indent: var(--space-4);
 
         display: flex;
         align-items: center;
         gap: var(--space-3);
         min-height: var(--size-control-m);
-        padding: 0 var(--space-3);
+        padding: 0 var(--space-3) 0 var(--sidebar-item-indent);
         border-radius: var(--sidebar-item-radius);
         color: var(--sidebar-item-text);
         font-weight: var(--font-weight-medium);
@@ -233,7 +234,7 @@
         border: var(--border-width) solid var(--color-frame-border);
         border-right: none;
         /* the border must not move the text */
-        padding-left: calc(var(--space-3) - var(--border-width));
+        padding-left: calc(var(--sidebar-item-indent) - var(--border-width));
         border-radius: var(--sidebar-item-corner) 0 0 var(--sidebar-item-corner);
         background: var(--sidebar-item-bg-current);
         outline-offset: calc(var(--focus-width) * -1);

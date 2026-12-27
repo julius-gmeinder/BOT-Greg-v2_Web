@@ -74,7 +74,7 @@
         min-width: 0;
         min-height: var(--guild-menu-height);
         /* the icon lines up with the ones of the nav below */
-        padding: 0 calc(var(--space-3) - var(--border-width));
+        padding: 0 calc(var(--space-3) - var(--border-width)) 0 calc(var(--space-4) - var(--border-width));
         border: var(--border-width) solid var(--guild-menu-border);
         border-radius: var(--guild-menu-radius);
         background: var(--guild-menu-bg);
