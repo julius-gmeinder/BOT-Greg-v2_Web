@@ -13,11 +13,11 @@
         children: Snippet;
     } & (
             | { variant: "primary"; icon: LucideIcon } // every primary button has an icon
-            | { variant?: "secondary" | "ghost" | "danger"; icon?: LucideIcon }
+            | { variant?: "secondary" | "tertiary" | "ghost" | "danger"; icon?: LucideIcon }
         );
 
     let {
-        variant = "secondary",
+        variant = "tertiary",
         icon: Icon,
         size = "m",
         href,
@@ -150,6 +150,17 @@
         --button-text-transform: var(--text-transform-display);
         --button-font-weight: var(--font-weight-semibold);
     }
+
+    .secondary {
+        --button-bg: var(--color-accent-alt);
+        --button-bg-hover: var(--color-accent-alt-hover);
+        --button-bg-active: var(--color-accent-alt-hover);
+        --button-text: var(--color-accent-alt-text);
+        --button-border: var(--color-accent-alt-border);
+        --button-border-hover: var(--color-accent-alt-border);
+    }
+
+    /* tertiary is the default above */
 
     .ghost {
         --button-bg: transparent;

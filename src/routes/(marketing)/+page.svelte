@@ -1,5 +1,6 @@
 <script lang="ts">
-    import Plus from "@lucide/svelte/icons/plus";
+    import ExternalLink from "@lucide/svelte/icons/external-link";
+    import SlidersHorizontal from "@lucide/svelte/icons/sliders-horizontal";
     import { resolve } from "$app/paths";
     import AlertPreview from "#lib/components/alert-preview.svelte";
     import PageMeta from "#lib/components/page-meta.svelte";
@@ -53,10 +54,10 @@
                 ended. He is not thrilled about it, but he does it.
             </p>
             <div class="actions">
-                <Button variant="primary" icon={Plus} href={data.inviteUrl} target="_blank" rel="noreferrer">
+                <Button variant="primary" icon={ExternalLink} href={data.inviteUrl} target="_blank" rel="noreferrer">
                     Add to Discord
                 </Button>
-                <Button href={resolve("/configuration")}>Configure</Button>
+                <Button variant="secondary" icon={SlidersHorizontal} href={resolve("/configuration")}>Configure</Button>
             </div>
         </div>
         <AlertPreview />

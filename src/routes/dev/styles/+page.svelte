@@ -18,7 +18,7 @@
     import Tooltip from "#lib/components/ui/tooltip.svelte";
 
     const themes = ["light", "dark"] as const;
-    const variants = ["primary", "secondary", "ghost", "danger"] as const;
+    const variants = ["primary", "secondary", "tertiary", "ghost", "danger"] as const;
     const teams = ["Natus Vincere", "FaZe Clan", "Team Vitality", "G2 Esports", "MOUZ", "Team Spirit"];
 
     const channels = [

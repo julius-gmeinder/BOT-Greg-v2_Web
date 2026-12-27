@@ -1,4 +1,5 @@
 <script lang="ts">
+    import ExternalLink from "@lucide/svelte/icons/external-link";
     import LogIn from "@lucide/svelte/icons/log-in";
     import { onMount } from "svelte";
     import { refreshAll } from "$app/navigation";
@@ -31,7 +32,7 @@
             <Button variant="primary" icon={LogIn} href={data.loginUrl} data-sveltekit-reload>
                 Log in with Discord
             </Button>
-            <Button href={data.inviteUrl} target="_blank" rel="noreferrer">Add to Discord</Button>
+            <Button icon={ExternalLink} href={data.inviteUrl} target="_blank" rel="noreferrer">Add to Discord</Button>
         </div>
         <p class="note">
             Discord only shares your name, your avatar and the list of your servers. The login gives no access to your
