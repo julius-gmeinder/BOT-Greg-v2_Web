@@ -145,7 +145,6 @@
     --color-accent-alt-text: var(--sky-950);
     --color-accent-alt-border: light-dark(var(--sky-700), var(--sky-400));
     --color-link: light-dark(var(--sky-700), var(--sky-300));
-    --color-link-line: light-dark(var(--sky-300), var(--sky-700));
     --color-focus: light-dark(var(--sky-700), var(--sky-400));
     --color-note: light-dark(var(--sky-700), var(--sky-300));
 

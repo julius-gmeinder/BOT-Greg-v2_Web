@@ -51,13 +51,12 @@ p {
 
 a {
     color: var(--color-link);
-    text-decoration-color: var(--color-link-line);
-    text-decoration-thickness: var(--focus-width);
+    text-decoration-thickness: var(--border-width);
     text-underline-offset: 0.2em;
 }
 
 a:hover {
-    text-decoration-color: currentColor;
+    text-decoration-thickness: var(--focus-width);
 }
 
 ::selection {
