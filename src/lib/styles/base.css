@@ -9,10 +9,12 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* nothing jumps or gets focused below the sticky header */
 @media (min-width: 52rem) {
     html {
+        /* nothing jumps or gets focused below the sticky header */
         scroll-padding-top: calc(var(--size-site-header) + var(--space-4));
+        /* the bounce at the end of the page would move the island out of its fixed frame, both have a border */
+        overscroll-behavior-y: none;
     }
 }
 
