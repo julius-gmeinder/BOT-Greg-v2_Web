@@ -63,7 +63,7 @@
     --font-style-display: italic;
     --text-transform-display: uppercase;
     --font-display: "Chakra Petch", var(--font-sans);
-    --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+    --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
     --font-size-xs: 0.75rem;
     --font-size-s: 0.8125rem;
     --font-size-m: 0.9375rem;

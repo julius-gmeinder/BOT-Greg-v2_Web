@@ -4,6 +4,7 @@
     import AlertPreview from "#lib/components/alert-preview.svelte";
     import PageMeta from "#lib/components/page-meta.svelte";
     import Button from "#lib/components/ui/button.svelte";
+    import Code from "#lib/components/ui/code.svelte";
     import type { PageProps } from "./$types";
 
     let { data }: PageProps = $props();
@@ -32,7 +33,7 @@
         },
         {
             title: "Schedule",
-            command: "/matches /events /results",
+            commands: ["/matches", "/events", "/results"],
             text: "Ask him what is live, what is next and how it ended.",
         },
     ];
@@ -62,11 +63,17 @@
     <section id="features" aria-labelledby="features-title">
         <h2 id="features-title">What he does</h2>
         <dl class="features">
-            {#each features as { title, text, command } (title)}
+            {#each features as { title, text, commands } (title)}
                 <div class="feature">
                     <dt>
                         {title}
-                        {#if command}<code>{command}</code>{/if}
+                        {#if commands}
+                            <span class="commands">
+                                {#each commands as command (command)}
+                                    <Code>{command}</Code>
+                                {/each}
+                            </span>
+                        {/if}
                     </dt>
                     <dd>{text}</dd>
                 </div>
@@ -84,7 +91,7 @@
             <li>
                 <h3>Pick a channel</h3>
                 <p>
-                    Use <code>/alerts config</code> or this website. Match and result alerts can go to different channels.
+                    Use <Code>/alerts config</Code> or this website. Match and result alerts can go to different channels.
                 </p>
             </li>
             <li>
@@ -156,12 +163,11 @@
         font-weight: var(--font-weight-bold);
     }
 
-    dt code {
-        display: block;
-        font-style: normal;
-        text-transform: none;
-        color: var(--color-text-muted);
-        font-weight: var(--font-weight-regular);
+    .commands {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-1);
+        margin-top: var(--space-1);
     }
 
     dd,

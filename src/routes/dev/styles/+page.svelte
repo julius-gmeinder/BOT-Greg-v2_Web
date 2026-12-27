@@ -8,6 +8,7 @@
     import Badge from "#lib/components/ui/badge.svelte";
     import Button from "#lib/components/ui/button.svelte";
     import Card from "#lib/components/ui/card.svelte";
+    import Code from "#lib/components/ui/code.svelte";
     import Combobox from "#lib/components/ui/combobox.svelte";
     import Dialog from "#lib/components/ui/dialog.svelte";
     import Notice from "#lib/components/ui/notice.svelte";
@@ -180,7 +181,7 @@
             <Notice variant="danger" title="Something went wrong">Discord isnt reachable right now.</Notice>
 
             <h3>Text</h3>
-            <p>Body text with a <a href="#top">link</a> and <code>code</code>.</p>
+            <p>Body text with a <a href="#top">link</a> and <Code>/alerts config</Code>.</p>
         </section>
     {/each}
 </main>
