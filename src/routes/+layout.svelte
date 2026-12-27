@@ -1,6 +1,6 @@
 <script lang="ts">
     import "#lib/styles/app.css";
-    import icon from "#lib/assets/icon.svg";
+    import favicon from "#lib/assets/favicon.svg";
     import Toaster from "#lib/components/ui/toaster.svelte";
     import type { LayoutProps } from "./$types";
 
@@ -8,7 +8,7 @@
 </script>
 
 <svelte:head>
-    <link rel="icon" href={icon} />
+    <link rel="icon" href={favicon} />
 </svelte:head>
 
 {@render children()}
