@@ -34,11 +34,6 @@
         display: inline-flex;
         align-items: center;
         min-height: var(--size-hit);
-        color: var(--color-text-muted);
         font-size: var(--font-size-s);
-    }
-
-    a:hover {
-        color: var(--color-text);
     }
 </style>

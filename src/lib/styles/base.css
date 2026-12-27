@@ -49,7 +49,7 @@ p {
 
 a {
     color: var(--color-link);
-    text-decoration-color: var(--color-accent);
+    text-decoration-color: var(--color-link-line);
     text-decoration-thickness: var(--focus-width);
     text-underline-offset: 0.2em;
 }
@@ -65,8 +65,8 @@ kbd {
 }
 
 ::selection {
-    background: var(--color-accent);
-    color: var(--color-accent-text);
+    background: var(--color-accent-alt);
+    color: var(--color-accent-alt-text);
 }
 
 :focus-visible {

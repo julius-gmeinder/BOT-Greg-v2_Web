@@ -11,6 +11,10 @@
     --amber-800: #8a5700;
     --amber-900: #4a3000;
     --amber-950: #2b2008;
+    --sky-300: #93c4e4;
+    --sky-400: #75b1d9;
+    --sky-700: #235f88;
+    --sky-950: #0f2230;
     --stone-0: #ffffff;
     --stone-50: #f8f6f3;
     --stone-100: #f1eee9;
@@ -135,9 +139,14 @@
     --color-accent-text: var(--amber-950);
     --color-accent-border: light-dark(var(--amber-800), var(--amber-500));
     --color-accent-soft: light-dark(var(--amber-100), var(--amber-900));
-    /* amber is not readable as text on light surfaces */
-    --color-link: light-dark(var(--stone-900), var(--amber-500));
-    --color-focus: light-dark(var(--amber-800), var(--amber-500));
+    /* second accent, for everything that is not the brand or the main action: links, switches, focus */
+    --color-accent-alt: var(--sky-400);
+    --color-accent-alt-text: var(--sky-950);
+    --color-accent-alt-border: light-dark(var(--sky-700), var(--sky-400));
+    --color-link: light-dark(var(--sky-700), var(--sky-300));
+    --color-link-line: light-dark(var(--sky-300), var(--sky-700));
+    --color-focus: light-dark(var(--sky-700), var(--sky-400));
+    --color-note: light-dark(var(--sky-700), var(--sky-300));
 
     --color-success-text: light-dark(var(--green-800), var(--green-300));
     --color-success-bg: light-dark(var(--green-100), var(--green-950));
