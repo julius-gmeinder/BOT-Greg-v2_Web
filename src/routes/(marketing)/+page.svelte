@@ -62,7 +62,7 @@
         <AlertPreview />
     </section>
 
-    <section id="features" aria-labelledby="features-title">
+    <section aria-labelledby="features-title">
         <h2 id="features-title">What he does</h2>
         <dl class="features">
             {#each features as { title, text, commands } (title)}

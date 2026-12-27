@@ -35,7 +35,7 @@
         </div>
         <p class="note">
             Discord only shares your name, your avatar and the list of your servers. The login gives no access to your
-            messages. The details are in the <a href={resolve("/(marketing)/legal/privacy")}>Privacy Policy</a>.
+            messages. The details are in the <a href={resolve("/(marketing)/(legal)/privacy")}>Privacy Policy</a>.
         </p>
     </div>
 </Island>
