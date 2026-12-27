@@ -59,8 +59,8 @@
 
 <style>
     .trigger {
-        --guild-menu-bg: var(--color-surface-hover);
-        --guild-menu-bg-hover: var(--color-surface-active);
+        --guild-menu-bg: var(--color-frame-control);
+        --guild-menu-bg-hover: var(--color-frame-control-hover);
         --guild-menu-border: var(--color-frame-border);
         --guild-menu-radius: var(--radius-l);
         --guild-menu-height: calc(var(--size-control-m) + var(--space-2));
@@ -112,6 +112,11 @@
         background: var(--guild-menu-icon-bg);
         font-size: var(--font-size-xs);
         font-weight: var(--font-weight-bold);
+    }
+
+    /* the normal color is the one of the button in the light theme */
+    .trigger .icon {
+        --guild-menu-icon-bg: var(--color-frame-border);
     }
 
     .name {

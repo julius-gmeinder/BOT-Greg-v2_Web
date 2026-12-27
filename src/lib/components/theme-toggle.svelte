@@ -49,16 +49,14 @@
 
 <style>
     .theme-toggle {
-        --theme-toggle-bg: var(--color-surface-subtle);
+        --theme-toggle-bg: var(--color-frame-control);
         --theme-toggle-border: var(--color-frame-border);
-        /* closer to the background than the border */
-        --theme-toggle-line: var(--color-frame-hover);
         --theme-toggle-radius: var(--radius-m);
         --theme-toggle-option-size: var(--size-control-s);
         --theme-toggle-option-text: var(--color-text-muted);
         --theme-toggle-option-text-hover: var(--color-text);
         /* lighter than the toggle in both themes */
-        --theme-toggle-option-bg-checked: light-dark(var(--color-surface), var(--color-surface-hover));
+        --theme-toggle-option-bg-checked: light-dark(var(--color-bg), var(--color-surface-active));
         --theme-toggle-icon-size: var(--size-icon-m);
 
         display: inline-flex;
@@ -83,7 +81,7 @@
     }
 
     .option + .option {
-        border-left: var(--border-width) solid var(--theme-toggle-line);
+        border-left: var(--border-width) solid var(--theme-toggle-border);
     }
 
     .option:first-of-type {

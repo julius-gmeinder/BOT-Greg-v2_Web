@@ -16,19 +16,20 @@
     --sky-700: #235f88;
     --sky-950: #0f2230;
     --stone-0: #ffffff;
-    --stone-50: #f8f6f3;
-    --stone-100: #f1eee9;
-    --stone-200: #e4dfd7;
-    --stone-300: #d3ccc2;
-    --stone-400: #b0a89d;
-    --stone-500: #857d73;
-    --stone-600: #625b53;
-    --stone-700: #48433d;
-    --stone-750: #37332e;
-    --stone-800: #2a2723;
-    --stone-850: #221f1c;
-    --stone-900: #1b1916;
-    --stone-950: #131110;
+    --stone-50: #f6f6f5;
+    --stone-100: #efeeed;
+    --stone-200: #e3e2e0;
+    --stone-250: #d9d7d4;
+    --stone-300: #c6c4c1;
+    --stone-400: #adaba8;
+    --stone-500: #807e7b;
+    --stone-600: #5e5c59;
+    --stone-700: #454442;
+    --stone-750: #383735;
+    --stone-800: #2e2d2c;
+    --stone-850: #232221;
+    --stone-900: #1a1a19;
+    --stone-950: #151514;
     --green-100: #e2f2e7;
     --green-300: #85d6a1;
     --green-800: #17602f;
@@ -39,9 +40,9 @@
     --red-500: #fb5050;
     --red-700: #b32020;
     --red-950: #2b1212;
-    --black-alpha-50: rgb(19 17 16 / 50%);
+    --black-alpha-50: rgb(16 16 16 / 50%);
     --black-alpha-70: rgb(0 0 0 / 68%);
-    --black-alpha-12: rgb(19 17 16 / 12%);
+    --black-alpha-12: rgb(16 16 16 / 12%);
 
     /* spacing */
     --space-1: 0.25rem;
@@ -117,13 +118,17 @@
     --layer-toast: 60;
 
     /* 2. meanings */
-    /* behind the island, holds the navigation */
-    --color-frame: light-dark(var(--stone-200), var(--stone-850));
-    --color-frame-border: light-dark(var(--stone-400), var(--stone-700));
-    --color-frame-hover: light-dark(var(--stone-300), var(--stone-750));
-    --color-bg: light-dark(var(--stone-50), var(--stone-950));
-    --color-surface: light-dark(var(--stone-0), var(--stone-900));
-    --color-surface-subtle: light-dark(var(--stone-100), var(--stone-850));
+    /* layers, every step up is lighter in both themes: frame (behind the island, holds the navigation), bg, surface */
+    --color-frame: light-dark(var(--stone-250), var(--stone-950));
+    --color-frame-border: light-dark(var(--stone-300), var(--stone-750));
+    --color-frame-hover: light-dark(var(--stone-300), var(--stone-850));
+    /* controls on the frame, only a small step lighter than it */
+    --color-frame-control: light-dark(var(--stone-200), var(--stone-850));
+    --color-frame-control-hover: light-dark(var(--stone-100), var(--stone-800));
+    --color-bg: light-dark(var(--stone-50), var(--stone-900));
+    --color-surface: light-dark(var(--stone-0), var(--stone-850));
+    /* areas inside of a surface */
+    --color-surface-subtle: light-dark(var(--stone-100), var(--stone-800));
     --color-surface-hover: light-dark(var(--stone-100), var(--stone-800));
     --color-surface-active: light-dark(var(--stone-200), var(--stone-750));
     --color-border: light-dark(var(--stone-200), var(--stone-750));

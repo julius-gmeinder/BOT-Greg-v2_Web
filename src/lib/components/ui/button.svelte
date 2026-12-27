@@ -76,7 +76,8 @@
         --button-bg-hover: var(--color-surface-hover);
         --button-bg-active: var(--color-surface-active);
         --button-text: var(--color-text);
-        --button-border: var(--color-border);
+        /* stronger than the border of a card, buttons also sit on cards */
+        --button-border: light-dark(var(--stone-300), var(--stone-700));
         --button-border-hover: var(--color-border-hover);
         --button-height: var(--size-control-m);
         --button-padding: var(--space-4);
