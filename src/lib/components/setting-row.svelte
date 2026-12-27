@@ -23,14 +23,12 @@
 
 <style>
     .setting-row {
-        --setting-row-padding: var(--space-4);
         --setting-row-note-text: var(--color-warning-text);
         --setting-row-note-size: var(--font-size-s);
 
         display: grid;
         gap: var(--space-1);
         min-width: 0;
-        padding: var(--setting-row-padding) 0;
     }
 
     .note {

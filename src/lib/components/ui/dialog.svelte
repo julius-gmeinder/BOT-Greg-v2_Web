@@ -184,7 +184,6 @@
         flex-wrap: wrap;
         justify-content: flex-end;
         gap: var(--space-2);
-        padding: var(--dialog-gap) var(--dialog-padding);
-        border-top: var(--border-width) solid var(--dialog-border);
+        padding: var(--space-2) var(--dialog-padding) var(--dialog-padding);
     }
 </style>

@@ -39,7 +39,6 @@
         flex-wrap: wrap;
         column-gap: var(--space-5);
         margin-bottom: var(--space-6);
-        border-bottom: var(--border-width) solid var(--color-border);
     }
 
     nav a {

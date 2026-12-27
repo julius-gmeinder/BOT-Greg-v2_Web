@@ -136,14 +136,17 @@
     }
 
     h2 {
-        margin-bottom: var(--space-4);
+        margin-bottom: var(--space-5);
+    }
+
+    .features {
+        display: grid;
+        gap: var(--space-6);
     }
 
     .feature {
         display: grid;
         gap: var(--space-1);
-        padding: var(--space-4) 0;
-        border-top: var(--border-width) solid var(--color-border);
     }
 
     dt {
@@ -169,7 +172,7 @@
     .steps {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        gap: var(--space-5);
+        gap: var(--space-6);
         padding: 0;
         counter-reset: step;
         list-style: none;
@@ -179,8 +182,6 @@
         display: grid;
         align-content: start;
         gap: var(--space-2);
-        padding-top: var(--space-3);
-        border-top: var(--focus-width) solid var(--color-accent);
         counter-increment: step;
     }
 
