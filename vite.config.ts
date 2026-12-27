@@ -10,6 +10,8 @@ export default defineConfig({
                 runes: ({ filename }) => (filename.split(/[/\\]/).includes("node_modules") ? undefined : true),
             },
             adapter: adapter(),
+            // resolve() has to give the same path on the server as in the browser, it is compared with the current url
+            paths: { relative: false },
         }),
     ],
     test: {
