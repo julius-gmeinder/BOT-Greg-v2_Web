@@ -199,6 +199,7 @@
         border-radius: var(--sidebar-item-radius);
         color: var(--sidebar-item-text);
         font-weight: var(--font-weight-medium);
+        letter-spacing: var(--letter-spacing-wide);
         /* the normal one is a fraction of a px high here, which moves the text 1px above the icon */
         line-height: var(--line-height-tight);
         text-decoration: none;

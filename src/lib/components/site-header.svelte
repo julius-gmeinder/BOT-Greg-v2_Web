@@ -81,6 +81,7 @@
         --site-header-link-text-hover: var(--color-text);
         --site-header-link-bg-current: var(--color-bg);
         --site-header-link-corner: var(--radius-xl);
+        --site-header-link-letter-spacing: var(--letter-spacing-wide);
 
         /* no space at the bottom, the current link reaches the island */
         padding: 0 var(--site-header-padding);
@@ -117,6 +118,7 @@
         border-radius: var(--site-header-link-corner) var(--site-header-link-corner) 0 0;
         color: var(--site-header-link-text);
         font-weight: var(--font-weight-medium);
+        letter-spacing: var(--site-header-link-letter-spacing);
         text-decoration: none;
         outline-offset: calc(var(--focus-width) * -1);
     }
@@ -183,6 +185,8 @@
     @media (width < 52rem) {
         .site-header {
             --site-header-link-padding: var(--space-2);
+            --site-header-link-letter-spacing: normal;
+            --site-header-link-corner: var(--radius-l);
         }
 
         .inner {
