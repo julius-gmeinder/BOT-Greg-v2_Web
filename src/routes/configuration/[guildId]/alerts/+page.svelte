@@ -50,7 +50,7 @@
 </script>
 
 <div class="alerts">
-    <PageHeader title="Alerts" description="Choose where Greg posts his alerts." />
+    <PageHeader title="Alerts" />
 
     <ChannelSetting
         title="Match alerts"

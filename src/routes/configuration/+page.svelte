@@ -17,7 +17,7 @@
 <SiteHeader profile={data.profile} theme={data.theme} />
 <Island>
     <div class="overview">
-        <PageHeader title="Your servers" description="Choose the server you want to set up.">
+        <PageHeader title="Your servers">
             {#snippet actions()}
                 {#if missing}
                     <Button onclick={() => refreshAll()}>

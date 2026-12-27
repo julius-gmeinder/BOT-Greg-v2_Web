@@ -48,7 +48,7 @@
 </script>
 
 <div class="settings">
-    <PageHeader title="Settings" description="How Greg behaves on this server." />
+    <PageHeader title="Settings" />
 
     <Card>
         <div class="rows">
