@@ -3,6 +3,7 @@
     import CircleCheck from "@lucide/svelte/icons/circle-check";
     import TriangleAlert from "@lucide/svelte/icons/triangle-alert";
     import PageHeader from "#lib/components/page-header.svelte";
+    import Placeholder from "#lib/components/placeholder.svelte";
     import StatusItem from "#lib/components/status-item.svelte";
     import type { PageProps } from "./$types";
 
@@ -18,6 +19,7 @@
 
 <div class="dashboard">
     <PageHeader title="Dashboard" />
+    <Placeholder />
     <p class={["summary", { fine }]}>
         <span class="icon" aria-hidden="true">
             {#if fine}<CircleCheck />{:else}<TriangleAlert />{/if}
@@ -34,6 +36,7 @@
 <style>
     .dashboard {
         --dashboard-gap: var(--space-4);
+        --placeholder-height: 14rem;
         /* blue = the user has to act, like in the rows below */
         --summary-text: var(--color-note);
         --summary-size: var(--font-size-l);

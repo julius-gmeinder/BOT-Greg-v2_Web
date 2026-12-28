@@ -5,6 +5,7 @@
     import { resolve } from "$app/paths";
     import AlertPreview from "#lib/components/alert-preview.svelte";
     import PageMeta from "#lib/components/page-meta.svelte";
+    import Placeholder from "#lib/components/placeholder.svelte";
     import { createSlideshow } from "#lib/components/slideshow.svelte.ts";
     import Button from "#lib/components/ui/button.svelte";
     import type { PageProps } from "./$types";
@@ -62,11 +63,7 @@
         </a>
     </section>
 
-    <!-- TODO: content -->
-    <section id="more" class="placeholder" aria-labelledby="placeholder-title">
-        <h2 id="placeholder-title">Placeholder</h2>
-        <p>Nothing here yet.</p>
-    </section>
+    <Placeholder id="more" />
 </div>
 
 <style>
@@ -84,7 +81,7 @@
         --landing-line-track: color-mix(in srgb, currentColor 25%, transparent);
         /* below 52rem the header has two rows */
         --landing-header: calc(var(--space-2) * 2 + var(--size-control-s) + var(--size-control-m));
-        --landing-placeholder-height: 24rem;
+        --placeholder-height: 24rem;
         --landing-cue-size: var(--space-6);
         --landing-cue-overlap: calc(var(--space-5) * -1);
         --landing-cue-duration: 2s;
@@ -287,18 +284,6 @@
         display: flex;
         flex-wrap: wrap;
         gap: var(--space-3);
-    }
-
-    .placeholder {
-        display: grid;
-        place-content: center;
-        justify-items: center;
-        gap: var(--space-2);
-        min-height: var(--landing-placeholder-height);
-        padding: var(--space-5);
-        border: var(--focus-width) dashed var(--color-border-hover);
-        border-radius: var(--radius-xl);
-        color: var(--color-text-muted);
     }
 
     @media (min-width: 52rem) {
