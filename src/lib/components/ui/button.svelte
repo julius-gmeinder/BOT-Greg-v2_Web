@@ -13,11 +13,11 @@
         children: Snippet;
     } & (
             | { variant: "primary"; icon: LucideIcon } // every primary button has an icon
-            | { variant?: "secondary" | "ghost" | "danger"; icon?: LucideIcon }
+            | { variant?: "secondary" | "tertiary" | "ghost" | "danger"; icon?: LucideIcon }
         );
 
     let {
-        variant = "secondary",
+        variant = "tertiary",
         icon: Icon,
         size = "m",
         href,
@@ -76,7 +76,8 @@
         --button-bg-hover: var(--color-surface-hover);
         --button-bg-active: var(--color-surface-active);
         --button-text: var(--color-text);
-        --button-border: var(--color-border);
+        /* stronger than the border of a card, buttons also sit on cards */
+        --button-border: light-dark(var(--stone-300), var(--stone-700));
         --button-border-hover: var(--color-border-hover);
         --button-height: var(--size-control-m);
         --button-padding: var(--space-4);
@@ -84,7 +85,7 @@
         --button-font-style: normal;
         --button-text-transform: none;
         --button-font-size: var(--font-size-m);
-        --button-font-weight: var(--font-weight-medium);
+        --button-font-weight: var(--font-weight-regular);
         --button-radius: var(--radius-m);
         --button-border-width: var(--border-width);
         --button-gap: var(--space-2);
@@ -150,6 +151,17 @@
         --button-font-weight: var(--font-weight-semibold);
     }
 
+    .secondary {
+        --button-bg: var(--color-accent-alt);
+        --button-bg-hover: var(--color-accent-alt-hover);
+        --button-bg-active: var(--color-accent-alt-hover);
+        --button-text: var(--color-accent-alt-text);
+        --button-border: var(--color-accent-alt-border);
+        --button-border-hover: var(--color-accent-alt-border);
+    }
+
+    /* tertiary is the default above */
+
     .ghost {
         --button-bg: transparent;
         --button-border: transparent;
@@ -169,7 +181,6 @@
         --button-height: var(--size-control-s);
         --button-padding: var(--space-3);
         --button-font-size: var(--font-size-s);
-        --button-gap: var(--space-1);
         --button-icon-size: var(--size-icon-s);
     }
 

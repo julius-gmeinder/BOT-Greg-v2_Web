@@ -1,13 +1,10 @@
 <script lang="ts">
     import ExternalLink from "@lucide/svelte/icons/external-link";
-    import { resolve } from "$app/paths";
     import Button from "#lib/components/ui/button.svelte";
-    import Card from "#lib/components/ui/card.svelte";
 
     type Props = {
-        guild: { id: string; name: string; iconUrl: string | null };
-        // set if greg is not on the server yet
-        inviteUrl?: string;
+        guild: { name: string; iconUrl: string | null };
+        inviteUrl: string;
     };
 
     let { guild, inviteUrl }: Props = $props();
@@ -16,55 +13,43 @@
     const initial = $derived(Array.from(guild.name.trim())[0] ?? "?");
 </script>
 
-{#snippet identity()}
-    <span class="guild">
-        {#if guild.iconUrl}
-            <img class="icon" src={guild.iconUrl} alt="" width="48" height="48" />
-        {:else}
-            <span class="icon" aria-hidden="true">{initial}</span>
-        {/if}
-        <span class="name">{guild.name}</span>
-    </span>
-{/snippet}
-
-{#if inviteUrl}
-    <Card>
-        <div class="stack">
-            {@render identity()}
-            <Button href={inviteUrl} target="_blank" rel="noreferrer" aria-label="Invite Greg to {guild.name}">
-                <ExternalLink aria-hidden="true" />
-                Invite Greg
-            </Button>
-        </div>
-    </Card>
-{:else}
-    <Card href={resolve("/configuration/[guildId]", { guildId: guild.id })}>
-        <div class="stack">
-            {@render identity()}
-            <span class="open">Configure</span>
-        </div>
-    </Card>
-{/if}
+<!-- a server without greg, quieter than the rows of the others. title, because long names get cut off -->
+<div class="guild-card" title={guild.name}>
+    {#if guild.iconUrl}
+        <img class="icon" src={guild.iconUrl} alt="" width="48" height="48" />
+    {:else}
+        <span class="icon" aria-hidden="true">{initial}</span>
+    {/if}
+    <span class="name">{guild.name}</span>
+    <Button
+        variant="ghost"
+        icon={ExternalLink}
+        size="s"
+        href={inviteUrl}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Invite Greg to {guild.name}"
+    >
+        Invite
+    </Button>
+</div>
 
 <style>
-    .stack {
-        display: grid;
-        justify-items: start;
-        align-content: space-between;
-        flex: 1;
-        gap: var(--space-3);
-    }
-
-    .guild {
-        --guild-card-icon-size: var(--size-control-m);
-        --guild-card-icon-bg: var(--color-surface-active);
+    .guild-card {
+        --guild-card-border: var(--color-border);
+        --guild-card-radius: var(--radius-l);
+        --guild-card-padding: var(--space-3);
         --guild-card-gap: var(--space-3);
+        --guild-card-icon-size: var(--size-control-s);
+        --guild-card-icon-bg: var(--color-surface-active);
 
         display: flex;
-        flex: 1;
         align-items: center;
         gap: var(--guild-card-gap);
         min-width: 0;
+        padding: var(--guild-card-padding);
+        border: var(--border-width) solid var(--guild-card-border);
+        border-radius: var(--guild-card-radius);
     }
 
     .icon {
@@ -76,19 +61,15 @@
         height: var(--guild-card-icon-size);
         border-radius: var(--radius-round);
         background: var(--guild-card-icon-bg);
+        font-size: var(--font-size-s);
         font-weight: var(--font-weight-bold);
     }
 
     .name {
+        flex: 1;
         min-width: 0;
-        font-weight: var(--font-weight-bold);
-        overflow-wrap: anywhere;
-    }
-
-    .open {
-        --guild-card-open-text: var(--color-text-muted);
-
-        color: var(--guild-card-open-text);
-        font-size: var(--font-size-s);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 </style>

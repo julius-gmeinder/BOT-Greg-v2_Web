@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import type { FilterProps } from "#lib/models/index.ts";
-import { buildFilterName, buildFilterRoleName, getTierName, isDefaultFilter, maxFilters } from "./filter.ts";
+import {
+    buildFilterName,
+    buildFilterTitle,
+    buildFilterRoleName,
+    getTierName,
+    isDefaultFilter,
+    maxFilters,
+} from "./filter.ts";
 
 const empty: FilterProps = { team: null, event: null, eventTier: null, vrsRank: null, hltvCoverage: null };
 
@@ -34,5 +41,17 @@ describe("filter utils", () => {
         expect(isDefaultFilter({ ...empty, hltvCoverage: true })).toBe(true);
         expect(isDefaultFilter({ ...empty, hltvCoverage: true, eventTier: 0 })).toBe(false);
         expect(maxFilters).toBe(20);
+    });
+});
+
+describe("buildFilterTitle", () => {
+    it.each([
+        [0, "Major"],
+        [1, "S-Tier or higher"],
+        [null, "All matches"],
+    ])("says that better tiers fit too (tier %s)", (eventTier, title) => {
+        const filter = { team: null, event: null, eventTier, vrsRank: null, hltvCoverage: null };
+
+        expect(buildFilterTitle(filter)).toBe(title);
     });
 });

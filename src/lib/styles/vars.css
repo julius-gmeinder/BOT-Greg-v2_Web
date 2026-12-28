@@ -11,32 +11,39 @@
     --amber-800: #8a5700;
     --amber-900: #4a3000;
     --amber-950: #2b2008;
+    --sky-300: #93c4e4;
+    --sky-400: #75b1d9;
+    --sky-500: #5a9dc9;
+    --sky-700: #235f88;
+    --sky-950: #0f2230;
     --stone-0: #ffffff;
-    --stone-50: #f8f6f3;
-    --stone-100: #f1eee9;
-    --stone-200: #e4dfd7;
-    --stone-300: #d3ccc2;
-    --stone-400: #b0a89d;
-    --stone-500: #857d73;
-    --stone-600: #625b53;
-    --stone-700: #48433d;
-    --stone-750: #37332e;
-    --stone-800: #2a2723;
-    --stone-850: #221f1c;
-    --stone-900: #1b1916;
-    --stone-950: #131110;
+    --stone-50: #f6f6f5;
+    --stone-100: #efeeed;
+    --stone-200: #e3e2e0;
+    --stone-250: #d9d7d4;
+    --stone-300: #c6c4c1;
+    --stone-400: #adaba8;
+    --stone-500: #807e7b;
+    --stone-600: #5e5c59;
+    --stone-700: #454442;
+    --stone-750: #383735;
+    --stone-800: #2e2d2c;
+    --stone-850: #232221;
+    --stone-900: #1a1a19;
+    --stone-950: #151514;
     --green-100: #e2f2e7;
     --green-300: #85d6a1;
     --green-800: #17602f;
     --green-950: #14291b;
-    --red-100: #fbe7e4;
-    --red-300: #ff9c90;
-    --red-700: #b02a1f;
-    --red-800: #8f1f16;
-    --red-950: #311a16;
-    --black-alpha-50: rgb(19 17 16 / 50%);
+    --red-100: #fde8e8;
+    --red-400: #ff7a7a;
+    /* the error color of the bot, see its colorUtils */
+    --red-500: #fb5050;
+    --red-700: #b32020;
+    --red-950: #2b1212;
+    --black-alpha-50: rgb(16 16 16 / 50%);
     --black-alpha-70: rgb(0 0 0 / 68%);
-    --black-alpha-12: rgb(19 17 16 / 12%);
+    --black-alpha-12: rgb(16 16 16 / 12%);
 
     /* spacing */
     --space-1: 0.25rem;
@@ -52,13 +59,13 @@
 
     /* type */
     --font-sans:
-        "Inter Variable", system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue",
+        "Rubik Variable", system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue",
         Arial, sans-serif;
     /* headings and primary buttons, only loaded as italic in 600 and 700: always use all three vars */
     --font-style-display: italic;
     --text-transform-display: uppercase;
     --font-display: "Chakra Petch", var(--font-sans);
-    --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+    --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
     --font-size-xs: 0.75rem;
     --font-size-s: 0.8125rem;
     --font-size-m: 0.9375rem;
@@ -75,6 +82,8 @@
     --line-height-tight: 1.2;
     --line-height-normal: 1.5;
     --letter-spacing-tight: -0.015em;
+    /* nav items */
+    --letter-spacing-wide: 0.02em;
 
     /* sizes */
     --size-icon-s: 0.875rem;
@@ -88,6 +97,7 @@
     --size-tooltip-max: 16rem;
     --size-toast: 22rem;
     --size-content: 60rem;
+    --size-config: 48rem;
     --size-site-header: 3.5rem;
     --radius-s: 4px;
     --radius-m: 6px;
@@ -102,6 +112,9 @@
     --duration-fast: 120ms;
     --duration-normal: 180ms;
     --duration-spin: 700ms;
+    --duration-swoosh: 450ms;
+    /* how long a slide stays */
+    --duration-slide: 6s;
     --easing: cubic-bezier(0.2, 0, 0, 1);
 
     /* layers */
@@ -112,13 +125,17 @@
     --layer-toast: 60;
 
     /* 2. meanings */
-    /* behind the island, holds the navigation */
-    --color-frame: light-dark(var(--stone-200), var(--stone-850));
-    --color-frame-border: light-dark(var(--stone-400), var(--stone-700));
-    --color-frame-hover: light-dark(var(--stone-300), var(--stone-750));
-    --color-bg: light-dark(var(--stone-50), var(--stone-950));
-    --color-surface: light-dark(var(--stone-0), var(--stone-900));
-    --color-surface-subtle: light-dark(var(--stone-100), var(--stone-850));
+    /* layers, every step up is lighter in both themes: frame (behind the island, holds the navigation), bg, surface */
+    --color-frame: light-dark(var(--stone-250), var(--stone-950));
+    --color-frame-border: light-dark(var(--stone-300), var(--stone-750));
+    --color-frame-hover: light-dark(var(--stone-300), var(--stone-850));
+    /* controls on the frame, only a small step lighter than it */
+    --color-frame-control: light-dark(var(--stone-200), var(--stone-850));
+    --color-frame-control-hover: light-dark(var(--stone-100), var(--stone-800));
+    --color-bg: light-dark(var(--stone-50), var(--stone-900));
+    --color-surface: light-dark(var(--stone-0), var(--stone-850));
+    /* areas inside of a surface */
+    --color-surface-subtle: light-dark(var(--stone-100), var(--stone-800));
     --color-surface-hover: light-dark(var(--stone-100), var(--stone-800));
     --color-surface-active: light-dark(var(--stone-200), var(--stone-750));
     --color-border: light-dark(var(--stone-200), var(--stone-750));
@@ -135,19 +152,33 @@
     --color-accent-text: var(--amber-950);
     --color-accent-border: light-dark(var(--amber-800), var(--amber-500));
     --color-accent-soft: light-dark(var(--amber-100), var(--amber-900));
-    /* amber is not readable as text on light surfaces */
-    --color-link: light-dark(var(--stone-900), var(--amber-500));
-    --color-focus: light-dark(var(--amber-800), var(--amber-500));
+    /* second accent, for everything that is not the brand or the main action: secondary buttons, links, switches, focus */
+    --color-accent-alt: var(--sky-400);
+    --color-accent-alt-hover: light-dark(var(--sky-500), var(--sky-300));
+    --color-accent-alt-text: var(--sky-950);
+    --color-accent-alt-border: light-dark(var(--sky-700), var(--sky-400));
+    --color-link: light-dark(var(--sky-700), var(--sky-300));
+    --color-focus: light-dark(var(--sky-700), var(--sky-400));
+    --color-note: light-dark(var(--sky-700), var(--sky-300));
 
     --color-success-text: light-dark(var(--green-800), var(--green-300));
     --color-success-bg: light-dark(var(--green-100), var(--green-950));
     --color-warning-text: light-dark(var(--amber-900), var(--amber-300));
     --color-warning-bg: light-dark(var(--amber-100), var(--amber-950));
-    --color-danger-text: light-dark(var(--red-700), var(--red-300));
+    --color-danger-text: light-dark(var(--red-700), var(--red-500));
     --color-danger-bg: light-dark(var(--red-100), var(--red-950));
-    --color-danger: light-dark(var(--red-700), var(--red-300));
-    --color-danger-hover: light-dark(var(--red-800), var(--red-100));
-    --color-on-danger: light-dark(var(--stone-0), var(--red-950));
+    --color-danger: var(--red-500);
+    --color-danger-hover: var(--red-400);
+    --color-on-danger: var(--red-950);
+
+    /* the embeds of the bot, see its colorUtils */
+    --color-alert-start: var(--amber-500);
+    --color-alert-delay: #fb5518;
+    --color-alert-result: #acfb18;
+    /* the same as text, they are too bright for a light background */
+    --color-alert-start-text: light-dark(var(--amber-800), var(--color-alert-start));
+    --color-alert-delay-text: light-dark(#b93405, var(--color-alert-delay));
+    --color-alert-result-text: light-dark(#4b7300, var(--color-alert-result));
 
     --color-overlay: light-dark(var(--black-alpha-50), var(--black-alpha-70));
     --shadow-popup: 0 6px 20px var(--black-alpha-12);

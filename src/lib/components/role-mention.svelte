@@ -1,46 +1,62 @@
 <!-- a role the way discord shows a mention. Every role name in the app goes through this -->
 <script lang="ts">
+    import X from "@lucide/svelte/icons/x";
+    import Mention from "#lib/components/ui/mention.svelte";
+
     type Props = {
         name: string;
-        // only for the roles of Greg, all others stay neutral. 0 = no color
+        // only for the roles of Greg, all others look like a channel. 0 = no color
         color?: number;
         // the role does not exist in discord anymore
         missing?: boolean;
+        // adds an x
+        onremove?: () => void;
+        removeLabel?: string;
     };
 
-    let { name, color = 0, missing = false }: Props = $props();
+    let { name, color = 0, missing = false, onremove, removeLabel }: Props = $props();
 
-    const hex = $derived(color && !missing ? `#${color.toString(16).padStart(6, "0")}` : undefined);
+    const hex = $derived(color ? `#${color.toString(16).padStart(6, "0")}` : undefined);
 </script>
 
-<span class={["role-mention", { missing }]} style:--role-mention-color={hex}>@{name}</span>
+<Mention color={hex} {missing}>
+    @{name}{#if onremove}<button
+            type="button"
+            class="remove"
+            aria-label={removeLabel}
+            title={removeLabel}
+            onclick={onremove}
+        >
+            <X aria-hidden="true" />
+        </button>{/if}
+</Mention>
 
 <style>
-    .role-mention {
-        /* like discord: the text has the color of the role, the box is a tint of it */
-        --role-mention-text: var(--role-mention-color, var(--color-text-muted));
-        --role-mention-tint: 18%;
-        --role-mention-bg: color-mix(in srgb, var(--role-mention-text) var(--role-mention-tint), transparent);
-        --role-mention-padding: 0.0625rem var(--space-1);
-        --role-mention-radius: var(--radius-s);
+    .remove {
+        --remove-size: var(--size-icon-m);
+        --remove-hit-offset: calc((1.5rem - var(--remove-size)) / -2);
 
-        padding: var(--role-mention-padding);
-        border-radius: var(--role-mention-radius);
-        background: var(--role-mention-bg);
-        /* every line of a long name gets its own box */
-        box-decoration-break: clone;
-        color: var(--role-mention-text);
-        /* also upright inside of a heading */
-        font-family: var(--font-sans);
-        font-style: normal;
-        font-weight: var(--font-weight-medium);
-        letter-spacing: normal;
-        text-transform: none;
-        overflow-wrap: anywhere;
+        position: relative;
+        display: inline-flex;
+        margin-inline-start: var(--space-1);
+        border-radius: var(--radius-s);
+        color: inherit;
+        vertical-align: text-bottom;
     }
 
-    .missing {
-        --role-mention-bg: var(--color-danger-bg);
-        --role-mention-text: var(--color-danger-text);
+    .remove:hover {
+        color: var(--color-text);
+    }
+
+    /* bigger hit area than the visible icon */
+    .remove::after {
+        content: "";
+        position: absolute;
+        inset: var(--remove-hit-offset);
+    }
+
+    .remove :global(svg) {
+        width: var(--remove-size);
+        height: var(--remove-size);
     }
 </style>

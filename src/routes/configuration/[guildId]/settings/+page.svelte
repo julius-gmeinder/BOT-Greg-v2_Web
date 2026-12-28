@@ -1,6 +1,7 @@
 <script lang="ts">
     import type { PageProps } from "./$types";
     import { enhance } from "$app/forms";
+    import ActionCard from "#lib/components/action-card.svelte";
     import PageHeader from "#lib/components/page-header.svelte";
     import SaveBar from "#lib/components/save-bar.svelte";
     import SettingRow from "#lib/components/setting-row.svelte";
@@ -67,13 +68,12 @@
 
     <SaveBar {diff} action="?/save" {fields} {notes} onreset={discard} />
 
-    <section class="danger-zone" aria-labelledby="reset-title">
-        <div class="danger-text">
-            <h2 id="reset-title">Reset configuration</h2>
-            <p>Puts this server back to how it was when Greg joined. This can not be undone.</p>
-        </div>
-        <Button variant="danger" onclick={() => (resetOpen = true)}>Reset</Button>
-    </section>
+    <ActionCard
+        title="Reset configuration"
+        description="Puts this server back to how it was when Greg joined. This can not be undone."
+    >
+        <Button variant="danger" aria-label="Reset configuration" onclick={() => (resetOpen = true)}>Reset</Button>
+    </ActionCard>
 </div>
 
 <Dialog bind:open={resetOpen} title="Reset configuration?" description="This can not be undone.">
@@ -127,36 +127,6 @@
 
         display: grid;
         gap: var(--settings-row-gap);
-    }
-
-    .danger-zone {
-        --danger-zone-border: var(--color-danger);
-        --danger-zone-title-size: var(--font-size-l);
-        --danger-zone-text: var(--color-text-muted);
-
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: var(--space-4);
-        padding: var(--space-5);
-        border: var(--border-width) solid var(--danger-zone-border);
-        border-radius: var(--radius-l);
-    }
-
-    .danger-text {
-        display: grid;
-        flex: 1 1 14rem;
-        gap: var(--space-1);
-        min-width: 0;
-    }
-
-    .danger-text h2 {
-        font-size: var(--danger-zone-title-size);
-    }
-
-    .danger-text p {
-        color: var(--danger-zone-text);
     }
 
     .reset-list {

@@ -1,4 +1,5 @@
 <script lang="ts">
+    import ChannelMention from "#lib/components/channel-mention.svelte";
     import ChannelSetting from "#lib/components/channel-setting.svelte";
     import PageHeader from "#lib/components/page-header.svelte";
     import SaveBar from "#lib/components/save-bar.svelte";
@@ -13,29 +14,18 @@
     let resultOn = $derived(data.resultChannelId !== null);
     let resultChannel = $derived(data.resultChannelId ?? "");
 
-    function describe(enabled: boolean, channelId: string): string {
-        if (!enabled) return "off";
-        if (!channelId) return "no channel yet";
-
-        const channel = data.channels.find((entry) => entry.id === channelId);
-
-        return channel ? `#${channel.name}` : "Missing channel";
-    }
-
-    function toFields(match: string, result: string) {
+    // compares the ids, two channels can have the same name
+    function toFields(match: string | null, result: string | null) {
         return [
-            { label: "Match alerts", value: match },
-            { label: "Result alerts", value: result },
+            { label: "Match alerts", value: match ?? "off" },
+            { label: "Result alerts", value: result ?? "off" },
         ];
     }
 
     const diff = $derived(
         buildDiff(
-            toFields(
-                describe(data.matchChannelId !== null, data.matchChannelId ?? ""),
-                describe(data.resultChannelId !== null, data.resultChannelId ?? ""),
-            ),
-            toFields(describe(matchOn, matchChannel), describe(resultOn, resultChannel)),
+            toFields(data.matchChannelId, data.resultChannelId),
+            toFields(matchOn ? matchChannel : null, resultOn ? resultChannel : null),
         ),
     );
 
@@ -77,7 +67,15 @@
         }}
         onreset={reset}
         blocked={incomplete ? "Pick a channel before saving" : undefined}
-    />
+    >
+        {#snippet value(channelId: string)}
+            {#if channelId === "off"}
+                off
+            {:else}
+                <ChannelMention name={data.channels.find((entry) => entry.id === channelId)?.name ?? null} />
+            {/if}
+        {/snippet}
+    </SaveBar>
 </div>
 
 <style>

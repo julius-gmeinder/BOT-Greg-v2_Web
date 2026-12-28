@@ -1,6 +1,6 @@
 <script lang="ts">
     import ChevronRight from "@lucide/svelte/icons/chevron-right";
-    import Badge from "#lib/components/ui/badge.svelte";
+    import ChannelMention from "#lib/components/channel-mention.svelte";
     import type { StatusItem } from "#lib/server/setup-status.ts";
 
     type Props = { item: StatusItem; href: string };
@@ -10,15 +10,14 @@
 
 <!-- href comes from the caller, who resolves internal links -->
 <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-<a class={["status-item", item.state]} {href}>
-    <span class="text">
-        <span class="title">
-            {item.title}
-            {#if item.state === "problem"}
-                <Badge variant="warning">Check this</Badge>
-            {/if}
-        </span>
-        <span class="value">{item.value}</span>
+<a class="status-item" {href}>
+    <span class="title">{item.title}</span>
+    <span class="status">
+        {#if typeof item.value === "string"}
+            <span class="value">{item.value}</span>
+        {:else}
+            <span><ChannelMention name={item.value.channel} /></span>
+        {/if}
         {#if item.hint}
             <span class="hint">{item.hint}</span>
         {/if}
@@ -33,16 +32,22 @@
         --status-item-border: var(--color-border);
         --status-item-border-hover: var(--color-border-hover);
         --status-item-radius: var(--radius-l);
-        --status-item-padding: var(--space-4) var(--space-5);
-        --status-item-gap: var(--space-3);
+        --status-item-padding: var(--space-3) var(--space-4);
+        --status-item-gap: var(--space-1) var(--space-4);
+        --status-item-min-height: var(--size-hit);
         --status-item-muted: var(--color-text-muted);
+        /* same as in the server overview: blue = the user has to act */
+        --status-item-act: var(--color-note);
         --status-item-small: var(--font-size-s);
         --status-item-icon-size: var(--size-icon-l);
         --status-item-duration: var(--duration-fast);
 
-        display: flex;
+        display: grid;
+        grid-template-areas:
+            "title chevron"
+            "status chevron";
+        grid-template-columns: minmax(0, 1fr) auto;
         align-items: center;
-        justify-content: space-between;
         gap: var(--status-item-gap);
         padding: var(--status-item-padding);
         border: var(--border-width) solid var(--status-item-border);
@@ -60,42 +65,50 @@
         background: var(--status-item-bg-hover);
     }
 
-    .problem {
-        --status-item-border: var(--color-accent-border);
-        --status-item-border-hover: var(--color-accent-border);
+    .title {
+        grid-area: title;
+        font-weight: var(--font-weight-semibold);
     }
 
-    .text {
+    .status {
         display: grid;
+        grid-area: status;
+        align-content: center;
         gap: var(--space-1);
         min-width: 0;
+        font-size: var(--status-item-small);
         overflow-wrap: anywhere;
-    }
-
-    .title {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: var(--space-2);
-        font-weight: var(--font-weight-medium);
     }
 
     .value {
         color: var(--status-item-muted);
     }
 
+    /* only problems have one */
     .hint {
-        font-size: var(--status-item-small);
+        color: var(--status-item-act);
+        font-weight: var(--font-weight-medium);
     }
 
     .chevron {
         display: inline-flex;
-        flex-shrink: 0;
+        grid-area: chevron;
         color: var(--status-item-muted);
     }
 
     .chevron :global(svg) {
         width: var(--status-item-icon-size);
         height: var(--status-item-icon-size);
+    }
+
+    @media (min-width: 40rem) {
+        .status-item {
+            grid-template-areas: "title status chevron";
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+        }
+
+        .status {
+            min-height: var(--status-item-min-height);
+        }
     }
 </style>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+  <defs>
+    <filter id="glow" x="-80" y="-80" width="672" height="672" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <!-- moved up so the stripes meet in the exact center, the background can rotate -->
+    <g id="stripes" transform="translate(0 -1.33)">
+      <polygon points="256 257.33 0 55.43 0 1.33 58.65 1.33 256 257.33"/>
+      <polygon points="256 257.33 134.66 1.33 193.25 1.33 256 257.33"/>
+      <path d="M354.79,1.33l-98.78,255.99h-.01S282.09,1.33,282.09,1.33h72.7Z"/>
+      <path d="M512,1.33v53.47l-255.98,202.52h-.01c1.45-1.77,132.33-161.9,209.58-255.99h46.41Z"/>
+      <path d="M512,156.88v69.34l-256,31.11h.01s0-.01.01-.01c1.76-.68,155.54-60.64,255.98-100.44Z"/>
+      <polygon points="512 330.29 512 400.7 256 257.33 512 330.29"/>
+      <polygon points="512 504.17 512 513.33 403.6 513.33 256 257.33 512 504.17"/>
+      <polygon points="295.67 513.33 236.79 513.33 256 257.33 295.67 513.33"/>
+      <polygon points="256 257.33 160.27 513.33 110.36 513.33 256 257.33"/>
+      <polygon points="256 257.33 4.79 513.33 0 513.33 0 424.99 256 257.33"/>
+      <polygon points="256 257.33 0 357.84 0 291 256 257.33"/>
+      <path d="M256,257.33S102.52,222.77,0,199.37v-74.85l256,132.81Z"/>
+    </g>
+  </defs>
+  <rect width="512" height="512" fill="#fbac18"/>
+  <use xlink:href="#stripes" fill="#ffd21e" filter="url(#glow)"/>
+  <use xlink:href="#stripes" fill="#efa016"/>
+</svg>

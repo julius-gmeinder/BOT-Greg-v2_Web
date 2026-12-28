@@ -8,7 +8,8 @@ export type StatusItem = {
     page: "alerts" | "filters" | "settings";
     // neutral = off by choice, not a problem
     state: "ok" | "neutral" | "problem";
-    value: string;
+    // channel null = deleted in discord
+    value: string | { channel: string | null };
     hint?: string;
 };
 
@@ -84,14 +85,14 @@ function getChannelStatus(channelId: string | null, channels: Channel[]): Status
     const channel = channels.find((entry) => entry.id === channelId);
 
     if (!channel) {
-        return { state: "problem", value: "Missing channel", hint: "The channel was deleted, pick another one" };
+        return { state: "problem", value: { channel: null }, hint: "The channel was deleted, pick another one" };
     }
 
     if (!channel.canSend) {
-        return { state: "problem", value: `#${channel.name}`, hint: "Greg cant send messages in this channel" };
+        return { state: "problem", value: { channel: channel.name }, hint: "Greg cant send messages in this channel" };
     }
 
-    return { state: "ok", value: `#${channel.name}` };
+    return { state: "ok", value: { channel: channel.name } };
 }
 
 function getFilterStatus(count: number): Status {

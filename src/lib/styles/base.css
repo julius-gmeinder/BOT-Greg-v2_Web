@@ -9,10 +9,12 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* nothing jumps or gets focused below the sticky header */
 @media (min-width: 52rem) {
     html {
+        /* nothing jumps or gets focused below the sticky header */
         scroll-padding-top: calc(var(--size-site-header) + var(--space-4));
+        /* the bounce at the end of the page would move the island out of its fixed frame, both have a border */
+        overscroll-behavior-y: none;
     }
 }
 
@@ -49,24 +51,17 @@ p {
 
 a {
     color: var(--color-link);
-    text-decoration-color: var(--color-accent);
-    text-decoration-thickness: var(--focus-width);
+    text-decoration-thickness: var(--border-width);
     text-underline-offset: 0.2em;
 }
 
 a:hover {
-    text-decoration-color: currentColor;
-}
-
-code,
-kbd {
-    font-family: var(--font-mono);
-    font-size: 0.9em;
+    text-decoration-thickness: var(--focus-width);
 }
 
 ::selection {
-    background: var(--color-accent);
-    color: var(--color-accent-text);
+    background: var(--color-accent-alt);
+    color: var(--color-accent-alt-text);
 }
 
 :focus-visible {

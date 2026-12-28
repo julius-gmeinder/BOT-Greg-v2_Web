@@ -50,10 +50,10 @@
         --switch-thumb-size: calc(var(--switch-height) - 2 * var(--switch-padding) - 2 * var(--border-width));
         --switch-track-bg: var(--color-surface-active);
         --switch-track-border: var(--color-border-control);
-        --switch-track-bg-checked: var(--color-accent);
-        --switch-track-border-checked: var(--color-accent-border);
+        --switch-track-bg-checked: var(--color-accent-alt);
+        --switch-track-border-checked: var(--color-accent-alt-border);
         --switch-thumb-bg: var(--color-border-control);
-        --switch-thumb-bg-checked: var(--color-accent-text);
+        --switch-thumb-bg-checked: var(--color-accent-alt-text);
         --switch-radius: var(--radius-round);
         --switch-hit-offset: calc((var(--size-hit) - var(--switch-height)) / -2);
         --switch-opacity-disabled: var(--opacity-disabled);

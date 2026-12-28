@@ -2,11 +2,13 @@
     import Link from "@lucide/svelte/icons/link";
     import { enhance } from "$app/forms";
     import { resolve } from "$app/paths";
+    import ActionCard from "#lib/components/action-card.svelte";
     import PageHeader from "#lib/components/page-header.svelte";
-    import RoleLinkCard from "#lib/components/role-link-card.svelte";
+    import RoleLinkRow from "#lib/components/role-link-row.svelte";
     import RoleMention from "#lib/components/role-mention.svelte";
     import { submitAction } from "#lib/components/submit-action.ts";
     import Button from "#lib/components/ui/button.svelte";
+    import Counter from "#lib/components/ui/counter.svelte";
     import Dialog from "#lib/components/ui/dialog.svelte";
     import Notice from "#lib/components/ui/notice.svelte";
     import Select from "#lib/components/ui/select.svelte";
@@ -60,18 +62,24 @@
     <PageHeader
         title="Role links"
         description="A linked role gets mentioned too whenever Greg mentions his role in an alert."
-    />
+    >
+        {#snippet actions()}
+            {#if data.roleManagement}
+                <Counter used={count} max={maxLinks} label="links" />
+            {/if}
+        {/snippet}
+    </PageHeader>
 
     {#if !data.roleManagement}
-        <Notice title="Role management is off">
-            Role links need Gregs own roles. You can turn role management on in the
-            <a href={resolve("/configuration/[guildId]/settings", { guildId: data.guildId })}>settings</a>.
-        </Notice>
+        <ActionCard
+            title="Role management is off"
+            description="Role links need Gregs own roles, turn role management on to use them."
+        >
+            <Button href={resolve("/configuration/[guildId]/settings", { guildId: data.guildId })}>
+                Open settings
+            </Button>
+        </ActionCard>
     {:else}
-        <p class="count">
-            <strong>{count} / {maxLinks}</strong> links used on this server
-        </p>
-
         {#if full}
             <Notice variant="warning">
                 You have reached the maximum of {maxLinks} links. Unlink a role to add a new one.
@@ -86,16 +94,20 @@
             </Notice>
         {/if}
 
-        {#each cards as item, index (item.role.id)}
-            <RoleLinkCard
-                role={item.role}
-                links={item.links}
-                isAlertRole={index === 0}
-                linkDisabled={full}
-                onlink={() => openLink(item.role.id)}
-                onunlink={(x: { id: string }) => openUnlink(item.role.id, x.id)}
-            />
-        {/each}
+        <ul class="rows">
+            {#each cards as item, index (item.role.id)}
+                <li>
+                    <RoleLinkRow
+                        role={item.role}
+                        links={item.links}
+                        isAlertRole={index === 0}
+                        linkDisabled={full}
+                        onlink={() => openLink(item.role.id)}
+                        onunlink={(x: { id: string }) => openUnlink(item.role.id, x.id)}
+                    />
+                </li>
+            {/each}
+        </ul>
     {/if}
 </div>
 
@@ -115,7 +127,14 @@
         {@attach enhance(submit("Roles linked", () => (linkOpen = false)))}
     >
         <input type="hidden" name="botRoleId" value={botRoleId} />
-        <Select label="Role" name="linkedRoleId" placeholder="Choose a role" bind:value={linkedRoleId} {options}>
+        <Select
+            label="Role"
+            name="linkedRoleId"
+            placeholder="Choose a role"
+            bind:value={linkedRoleId}
+            {options}
+            searchable
+        >
             {#snippet text(role: { label: string })}
                 <RoleMention name={role.label} />
             {/snippet}
@@ -168,10 +187,12 @@
         gap: var(--role-links-gap);
     }
 
-    .count {
-        --role-links-count-text: var(--color-text-muted);
-
-        color: var(--role-links-count-text);
+    .rows {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-2);
+        padding: 0;
+        list-style: none;
     }
 
     .confirm {

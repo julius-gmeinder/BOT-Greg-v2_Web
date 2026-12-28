@@ -31,7 +31,7 @@
 
     .content {
         width: 100%;
-        max-width: var(--size-content);
+        max-width: var(--size-config);
         margin: 0 auto;
         padding: var(--config-padding);
     }

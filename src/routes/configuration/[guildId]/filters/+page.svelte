@@ -2,15 +2,17 @@
     import Plus from "@lucide/svelte/icons/plus";
     import type { PageProps } from "./$types";
     import { enhance } from "$app/forms";
-    import FilterCard from "#lib/components/filter-card.svelte";
+    import ActionCard from "#lib/components/action-card.svelte";
+    import FilterRow from "#lib/components/filter-row.svelte";
     import FilterForm from "#lib/components/filter-form.svelte";
     import PageHeader from "#lib/components/page-header.svelte";
     import RoleMention from "#lib/components/role-mention.svelte";
     import { submitAction } from "#lib/components/submit-action.ts";
     import Button from "#lib/components/ui/button.svelte";
+    import Counter from "#lib/components/ui/counter.svelte";
     import Dialog from "#lib/components/ui/dialog.svelte";
     import Notice from "#lib/components/ui/notice.svelte";
-    import { buildFilterName, maxFilters } from "#lib/utils/filter.ts";
+    import { buildFilterTitle, maxFilters } from "#lib/utils/filter.ts";
 
     let { data }: PageProps = $props();
 
@@ -35,9 +37,7 @@
         description="All properties of one filter have to fit. With several filters, one of them has to fit."
     >
         {#snippet actions()}
-            <span class="counter">
-                <span class="visually-hidden">Filters used: </span>{data.filters.length} / {maxFilters}
-            </span>
+            <Counter used={data.filters.length} max={maxFilters} label="filters" />
             <Button variant="primary" icon={Plus} disabled={full} onclick={() => (addOpen = true)}>Add filter</Button>
         {/snippet}
     </PageHeader>
@@ -47,14 +47,14 @@
     {/if}
 
     {#if data.filters.length === 0}
-        <Notice title="No filters">
-            Greg alerts for every match and result, which is a lot more than HLTV covers. Add a filter to narrow it
-            down.
-        </Notice>
+        <ActionCard
+            title="No filters"
+            description="Greg alerts for every match and result, which is a lot more than HLTV covers. Add a filter to narrow it down."
+        />
     {:else}
         <ul class="filters">
             {#each data.filters as filter (filter.id)}
-                <li><FilterCard {filter} ondelete={() => askDelete(filter)} /></li>
+                <li><FilterRow {filter} ondelete={() => askDelete(filter)} /></li>
             {/each}
         </ul>
     {/if}
@@ -66,7 +66,7 @@
 
 <Dialog bind:open={deleteOpen} title="Delete filter?">
     {#if selected}
-        <p class="delete-name">{buildFilterName(selected)}</p>
+        <p class="delete-name">{buildFilterTitle(selected)}</p>
     {/if}
     {#if selectedRole}
         <p class="delete-name">
@@ -109,27 +109,12 @@
         gap: var(--filters-page-gap);
     }
 
-    .counter {
-        --filters-counter-text: var(--color-text-muted);
-
-        align-self: center;
-        color: var(--filters-counter-text);
-        font-variant-numeric: tabular-nums;
-    }
-
     .filters {
-        --filters-card-width: 17rem;
-
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(var(--filters-card-width), 100%), 1fr));
-        gap: var(--space-4);
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-2);
         padding: 0;
         list-style: none;
-    }
-
-    .filters li {
-        display: grid;
-        min-width: 0;
     }
 
     .delete-name {

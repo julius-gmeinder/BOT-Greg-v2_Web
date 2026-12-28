@@ -18,53 +18,54 @@
     let { profile, theme }: Props = $props();
 
     const path = $derived(page.url.pathname);
+    // the way to the configuration goes through it
+    const onLogin = $derived(path === resolve("/login"));
+
+    // the login page knows where the user wanted to go
+    const loginUrl = $derived(`/login/discord${onLogin ? page.url.search : ""}`);
+
+    const home = resolve("/(marketing)");
+    const configuration = resolve("/configuration");
+    const terms = resolve("/(marketing)/(legal)/terms");
+    const privacy = resolve("/(marketing)/(legal)/privacy");
+
+    // the bot, then the legal pages, with space in between
+    const groups = $derived([
+        [
+            { label: "Features", href: home, current: path === home },
+            { label: "Configuration", href: configuration, current: path.startsWith(configuration) || onLogin },
+        ],
+        [
+            { label: "Terms", href: terms, current: path === terms },
+            { label: "Privacy", href: privacy, current: path === privacy },
+        ],
+    ]);
 </script>
 
 <SkipLink />
 <header class="site-header">
     <div class="inner">
         <Brand />
-        <nav aria-label="Main">
-            <ul class="links">
-                <li>
-                    <a
-                        class="link"
-                        href="{resolve('/(marketing)')}#features"
-                        aria-current={path === resolve("/(marketing)") ? "page" : undefined}
-                    >
-                        Features
-                    </a>
-                </li>
-                <li>
-                    <a
-                        class="link"
-                        href={resolve("/(marketing)/legal")}
-                        aria-current={path.startsWith("/legal") ? "page" : undefined}
-                    >
-                        Legal
-                    </a>
-                </li>
-                <li>
-                    <a
-                        class="link"
-                        href={resolve("/configuration")}
-                        aria-current={path.startsWith("/configuration") ? "page" : undefined}
-                    >
-                        Configuration
-                    </a>
-                </li>
-            </ul>
+        <nav class="nav" aria-label="Main">
+            {#each groups as links, index (index)}
+                <ul class="links">
+                    {#each links as { label, href, current } (label)}
+                        <li>
+                            <!-- resolved above -->
+                            <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+                            <a class="link" {href} aria-current={current ? "page" : undefined}>{label}</a>
+                        </li>
+                    {/each}
+                </ul>
+            {/each}
         </nav>
         <div class="account">
             <ThemeToggle theme={currentTheme(theme)} />
             {#if profile}
                 <Profile {profile} />
             {:else}
-                <!-- /login is an endpoint, not a page -->
-                <Button href="/login" data-sveltekit-reload size="s">
-                    <LogIn aria-hidden="true" />
-                    Log in
-                </Button>
+                <!-- an endpoint, not a page. Skips the login page, the button already says what happens -->
+                <Button variant="primary" icon={LogIn} href={loginUrl} data-sveltekit-reload size="s">Log in</Button>
             {/if}
         </div>
     </div>
@@ -76,10 +77,12 @@
         --site-header-padding: var(--space-4);
         --site-header-account-gap: var(--space-2);
         --site-header-link-padding: var(--space-4);
+        --site-header-group-gap: var(--space-4);
         --site-header-link-text: var(--color-text-muted);
         --site-header-link-text-hover: var(--color-text);
         --site-header-link-bg-current: var(--color-bg);
         --site-header-link-corner: var(--radius-xl);
+        --site-header-link-letter-spacing: var(--letter-spacing-wide);
 
         /* no space at the bottom, the current link reaches the island */
         padding: 0 var(--site-header-padding);
@@ -94,13 +97,14 @@
         min-height: var(--size-site-header);
     }
 
-    nav {
+    .nav {
+        display: flex;
         align-self: flex-end;
+        gap: var(--site-header-group-gap);
     }
 
     .links {
         display: flex;
-        flex-wrap: wrap;
     }
 
     .link {
@@ -115,6 +119,7 @@
         border-radius: var(--site-header-link-corner) var(--site-header-link-corner) 0 0;
         color: var(--site-header-link-text);
         font-weight: var(--font-weight-medium);
+        letter-spacing: var(--site-header-link-letter-spacing);
         text-decoration: none;
         outline-offset: calc(var(--focus-width) * -1);
     }
@@ -169,15 +174,29 @@
         justify-self: end;
     }
 
+    /* the log in button is as high as the theme toggle, and a little wider than other small ones */
+    .account > :global(.button) {
+        --button-padding: calc(var(--space-3) + 1px);
+        --button-gap: calc(var(--space-2) + 1px);
+
+        align-self: stretch;
+    }
+
     /* two rows: the links get the second one */
     @media (width < 52rem) {
+        .site-header {
+            --site-header-link-padding: var(--space-2);
+            --site-header-link-letter-spacing: normal;
+            --site-header-link-corner: var(--radius-l);
+        }
+
         .inner {
             grid-template-columns: 1fr auto;
             column-gap: var(--space-2);
             padding-top: var(--space-2);
         }
 
-        nav {
+        .nav {
             order: 1;
             grid-column: 1 / -1;
             justify-self: center;
@@ -190,15 +209,31 @@
         }
     }
 
+    /* very small phones: the log in button needs the space */
+    @media (width < 23rem) {
+        .site-header {
+            --site-header-padding: var(--space-2);
+            --site-header-account-gap: var(--space-1);
+            --site-header-link-padding: var(--space-1);
+            --site-header-group-gap: var(--space-2);
+            --site-header-link-corner: var(--radius-m);
+        }
+    }
+
     @media (min-width: 52rem) {
         .site-header {
-            --site-header-padding: var(--space-5);
-            --site-header-account-gap: var(--space-4);
-            --site-header-link-padding: var(--space-5);
-
             position: sticky;
             top: 0;
             z-index: var(--layer-nav);
+        }
+    }
+
+    /* below that everything only fits into one row with the small gaps */
+    @media (min-width: 64rem) {
+        .site-header {
+            --site-header-padding: var(--space-5);
+            --site-header-account-gap: var(--space-4);
+            --site-header-group-gap: var(--space-7);
         }
     }
 

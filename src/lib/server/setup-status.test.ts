@@ -69,8 +69,8 @@ describe("getSetupStatus", () => {
     it("marks missing channels, channels without permission and paused alerts", () => {
         const data = input({ ...channels("999", "2"), settings: { ...input().settings, alertsPaused: true } });
 
-        expect(item(data, "matchAlerts")?.value).toBe("Missing channel");
-        expect(item(data, "resultAlerts")).toMatchObject({ state: "problem", value: "#locked" });
+        expect(item(data, "matchAlerts")?.value).toEqual({ channel: null });
+        expect(item(data, "resultAlerts")).toMatchObject({ state: "problem", value: { channel: "locked" } });
         expect(getSetupStatus(data).summary).toBe("3 things need your attention");
     });
 

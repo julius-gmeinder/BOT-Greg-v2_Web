@@ -132,12 +132,17 @@
     }
 
     .sidebar {
+        /* in one line with the server button and the nav items */
+        --brand-logo-block: 0px;
+        --brand-logo-start: 0px;
+
         position: sticky;
         top: 0;
         z-index: var(--layer-nav);
         display: none;
         flex-direction: column;
-        gap: var(--space-4);
+        /* same as in the panel */
+        gap: var(--space-5);
         height: 100vh;
         height: 100dvh;
         min-width: 0;
@@ -184,15 +189,17 @@
         --sidebar-item-bg-current: var(--color-surface-active);
         --sidebar-item-radius: var(--radius-m);
         --sidebar-item-icon-size: var(--size-icon-m);
+        --sidebar-item-indent: var(--space-4);
 
         display: flex;
         align-items: center;
         gap: var(--space-3);
         min-height: var(--size-control-m);
-        padding: 0 var(--space-3);
+        padding: 0 var(--space-3) 0 var(--sidebar-item-indent);
         border-radius: var(--sidebar-item-radius);
         color: var(--sidebar-item-text);
         font-weight: var(--font-weight-medium);
+        letter-spacing: var(--letter-spacing-wide);
         /* the normal one is a fraction of a px high here, which moves the text 1px above the icon */
         line-height: var(--line-height-tight);
         text-decoration: none;
@@ -215,7 +222,7 @@
     }
 
     /* same height as the server button */
-    .sidebar .nav .item {
+    .sidebar .item {
         min-height: calc(var(--size-control-m) + var(--space-2));
     }
 
@@ -233,7 +240,7 @@
         border: var(--border-width) solid var(--color-frame-border);
         border-right: none;
         /* the border must not move the text */
-        padding-left: calc(var(--space-3) - var(--border-width));
+        padding-left: calc(var(--sidebar-item-indent) - var(--border-width));
         border-radius: var(--sidebar-item-corner) 0 0 var(--sidebar-item-corner);
         background: var(--sidebar-item-bg-current);
         outline-offset: calc(var(--focus-width) * -1);
@@ -280,7 +287,8 @@
     .footer {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        gap: var(--space-3);
+        /* same as in the panel */
+        gap: var(--space-5);
         margin-top: auto;
     }
 

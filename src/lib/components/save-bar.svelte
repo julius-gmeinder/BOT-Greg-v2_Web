@@ -1,11 +1,12 @@
 <script lang="ts">
-    import { beforeNavigate } from "$app/navigation";
+    import { beforeNavigate, goto } from "$app/navigation";
     import { enhance } from "$app/forms";
     import ArrowRight from "@lucide/svelte/icons/arrow-right";
     import Save from "@lucide/svelte/icons/save";
     import { submitAction } from "#lib/components/submit-action.ts";
     import Button from "#lib/components/ui/button.svelte";
     import Dialog from "#lib/components/ui/dialog.svelte";
+    import type { Snippet } from "svelte";
     import type { DiffEntry } from "#lib/models/index.ts";
 
     type Props = {
@@ -16,22 +17,41 @@
         notes?: string[];
         // why saving is not possible right now, shown in the bar
         blocked?: string;
+        // how a value of the diff looks, default = its text
+        value?: Snippet<[string]>;
     };
 
-    let { diff, action, fields, onreset, notes = [], blocked }: Props = $props();
+    let { diff, action, fields, onreset, notes = [], blocked, value: valueOf }: Props = $props();
 
     let open = $state(false);
     let saving = $state(false);
-    let redirecting = false;
+    let leaveOpen = $state(false);
+    // continues the navigation the dialog stopped
+    let leave = () => {};
+    let leaving = false;
 
     const count = $derived(diff.length);
 
     beforeNavigate((navigation) => {
-        if (count === 0 || redirecting) return;
+        if (count === 0 || leaving) return;
 
-        // closing the tab or leaving the site: cancel() makes the browser ask
-        if (navigation.type === "leave") navigation.cancel();
-        else if (!window.confirm("You have unsaved changes. Leave without saving?")) navigation.cancel();
+        // closing the tab or leaving the site: cancel() makes the browser ask, a page can not show its own dialog there
+        navigation.cancel();
+        if (navigation.type === "leave" || !navigation.to) return;
+
+        const { url } = navigation.to;
+
+        leave = () => {
+            leaving = true;
+            leaveOpen = false;
+
+            if (navigation.type === "popstate") history.go(navigation.delta);
+            else if (navigation.willUnload) window.location.href = url.href;
+            // the url comes from a link that is already resolved
+            // eslint-disable-next-line svelte/no-navigation-without-resolve
+            else void goto(url);
+        };
+        leaveOpen = true;
     });
 </script>
 
@@ -44,7 +64,7 @@
             {/if}
         </div>
         <div class="buttons">
-            <Button variant="ghost" disabled={saving} onclick={onreset}>Discard</Button>
+            <Button disabled={saving} onclick={onreset}>Discard</Button>
             <Button
                 variant="primary"
                 icon={Save}
@@ -58,16 +78,20 @@
     </div>
 {/if}
 
+{#snippet show(text: string)}
+    {#if valueOf}{@render valueOf(text)}{:else}{text}{/if}
+{/snippet}
+
 <Dialog bind:open title="Save changes?">
     <dl class="diff">
         {#each diff as entry (entry.label)}
             <div class="entry">
                 <dt>{entry.label}</dt>
                 <dd>
-                    <span class="before">{entry.before}</span>
+                    <span class="before">{@render show(entry.before)}</span>
                     <span class="arrow" aria-hidden="true"><ArrowRight /></span>
                     <span class="visually-hidden">changes to</span>
-                    <span class="after">{entry.after}</span>
+                    <span class="after">{@render show(entry.after)}</span>
                 </dd>
             </div>
         {/each}
@@ -90,7 +114,7 @@
                     onstart: () => (saving = true),
                     onend: () => (saving = false),
                     ondone: () => (open = false),
-                    onredirect: () => (redirecting = true),
+                    onredirect: () => (leaving = true),
                 }),
             )}
         >
@@ -103,10 +127,19 @@
     {/snippet}
 </Dialog>
 
+<Dialog bind:open={leaveOpen} title="Leave without saving?">
+    <p>{count === 1 ? "Your unsaved change gets" : `Your ${count} unsaved changes get`} lost.</p>
+    {#snippet footer()}
+        <Button onclick={() => (leaveOpen = false)}>Keep editing</Button>
+        <Button variant="danger" onclick={() => leave()}>Leave</Button>
+    {/snippet}
+</Dialog>
+
 <style>
     .save-bar {
-        --save-bar-bg: var(--color-surface);
-        --save-bar-border: var(--color-accent-border);
+        /* one layer above the cards it floats over */
+        --save-bar-bg: var(--color-surface-subtle);
+        --save-bar-border: var(--color-border-hover);
         --save-bar-radius: var(--radius-l);
         --save-bar-shadow: var(--shadow-popup);
         --save-bar-padding: var(--space-3) var(--space-4);

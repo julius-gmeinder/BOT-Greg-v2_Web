@@ -3,12 +3,16 @@
     import Save from "@lucide/svelte/icons/save";
     import Trash from "@lucide/svelte/icons/trash-2";
     import { page } from "$app/state";
+    import ActionCard from "#lib/components/action-card.svelte";
+    import ChannelMention from "#lib/components/channel-mention.svelte";
     import RoleMention from "#lib/components/role-mention.svelte";
     import ThemeToggle from "#lib/components/theme-toggle.svelte";
     import Badge from "#lib/components/ui/badge.svelte";
     import Button from "#lib/components/ui/button.svelte";
     import Card from "#lib/components/ui/card.svelte";
+    import Code from "#lib/components/ui/code.svelte";
     import Combobox from "#lib/components/ui/combobox.svelte";
+    import Counter from "#lib/components/ui/counter.svelte";
     import Dialog from "#lib/components/ui/dialog.svelte";
     import Notice from "#lib/components/ui/notice.svelte";
     import Select from "#lib/components/ui/select.svelte";
@@ -17,7 +21,7 @@
     import Tooltip from "#lib/components/ui/tooltip.svelte";
 
     const themes = ["light", "dark"] as const;
-    const variants = ["primary", "secondary", "ghost", "danger"] as const;
+    const variants = ["primary", "secondary", "tertiary", "ghost", "danger"] as const;
     const teams = ["Natus Vincere", "FaZe Clan", "Team Vitality", "G2 Esports", "MOUZ", "Team Spirit"];
 
     const channels = [
@@ -31,10 +35,17 @@
         { value: "b", label: "Moderators" },
     ];
 
+    const manyChannels = Array.from({ length: 200 }, (_, index) => ({
+        value: `many-${index}`,
+        label: `cs2-channel-${index + 1}`,
+        hint: index % 7 === 0 ? "Greg cant write here" : undefined,
+    }));
+
     let checked = $state(true);
     let unchecked = $state(false);
     let channel = $state("1");
     let empty = $state("");
+    let many = $state("many-120");
     let role = $state("a");
     let team = $state("");
     let other = $state("");
@@ -101,6 +112,11 @@
                     <RoleMention name={option.label} />
                 {/snippet}
             </Select>
+            <Select bind:value={many} options={manyChannels} label="Searchable" searchable>
+                {#snippet text(option: { label: string })}
+                    <ChannelMention name={option.label} />
+                {/snippet}
+            </Select>
             <Select bind:value={empty} options={roles} label="Placeholder" placeholder="Pick a role" />
             <Select bind:value={empty} options={[]} label="No options" />
             <Select value="1" options={channels} label="Error" error="This channel is missing." />
@@ -143,9 +159,16 @@
             <h3>Badge</h3>
             <div class="row">
                 <Badge>neutral</Badge>
+                <Badge variant="accent">accent</Badge>
                 <Badge variant="success">success</Badge>
                 <Badge variant="warning">warning</Badge>
                 <Badge variant="danger">danger</Badge>
+            </div>
+
+            <h3>Counter</h3>
+            <div class="row">
+                <Counter used={3} max={20} label="filters" />
+                <Button variant="primary" icon={Plus}>Add filter</Button>
             </div>
 
             <h3>Role mention</h3>
@@ -153,6 +176,12 @@
                 <RoleMention name="Role of Greg" color={0xfbac18} />
                 <RoleMention name="Other role" />
                 <RoleMention name="Deleted role" missing />
+            </div>
+
+            <h3>Channel mention</h3>
+            <div class="row">
+                <ChannelMention name="cs2-matches" />
+                <ChannelMention name={null} />
             </div>
 
             <h3>Card</h3>
@@ -169,6 +198,10 @@
                 <p>Link card without a title.</p>
             </Card>
 
+            <ActionCard title="Role management is off" description="Role links need Gregs own roles.">
+                <Button>Open settings</Button>
+            </ActionCard>
+
             <h3>Notice</h3>
             <Notice>Without filters Greg alerts for every match.</Notice>
             <Notice variant="warning" title="Greg cant write here">
@@ -180,13 +213,14 @@
             <Notice variant="danger" title="Something went wrong">Discord isnt reachable right now.</Notice>
 
             <h3>Text</h3>
-            <p>Body text with a <a href="#top">link</a> and <code>code</code>.</p>
+            <p>Body text with a <a href="#top">link</a> and <Code>/alerts config</Code>.</p>
         </section>
     {/each}
 </main>
 
 <Dialog bind:open={dialogOpen} title="Save changes?" description="This is what will change.">
     <Select bind:value={channel} options={channels} label="Select inside a dialog" />
+    <Select bind:value={many} options={manyChannels} label="Searchable inside a dialog" searchable />
     <Combobox bind:value={team} load={search} label="Combobox inside a dialog" />
     {#each { length: 12 }, index (index)}
         <p>result alerts: off → #cs2-results ({index + 1})</p>
