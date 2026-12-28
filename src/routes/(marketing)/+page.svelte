@@ -1,4 +1,5 @@
 <script lang="ts">
+    import ChevronDown from "@lucide/svelte/icons/chevron-down";
     import ExternalLink from "@lucide/svelte/icons/external-link";
     import SlidersHorizontal from "@lucide/svelte/icons/sliders-horizontal";
     import { resolve } from "$app/paths";
@@ -84,9 +85,14 @@
             </div>
         </div>
         <AlertPreview {slideshow} />
+        <a class="scroll-cue" href="#more" aria-label="Scroll down">
+            <ChevronDown aria-hidden="true" />
+            <ChevronDown aria-hidden="true" />
+            <ChevronDown aria-hidden="true" />
+        </a>
     </section>
 
-    <section aria-labelledby="features-title">
+    <section id="more" aria-labelledby="features-title">
         <h2 id="features-title">What he does</h2>
         <dl class="features">
             {#each features as { title, text, commands } (title)}
@@ -141,21 +147,86 @@
         --landing-line-start: -0.03em;
         --landing-line-end: 0.12em;
         --landing-line-track: color-mix(in srgb, currentColor 25%, transparent);
+        /* below 52rem the header has two rows */
+        --landing-header: calc(var(--space-2) * 2 + var(--size-control-s) + var(--size-control-m));
+        --landing-cue-size: var(--space-6);
+        --landing-cue-overlap: calc(var(--space-5) * -1);
+        --landing-cue-duration: 2s;
+        --landing-cue-delay: 160ms;
+        --landing-cue-opacity: 0.2;
 
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         gap: var(--landing-gap);
         width: 100%;
         /* padding and not a max-width, the messages move out to the edge of the island and not further */
-        padding: var(--space-7) max(var(--space-4), calc((100% - var(--landing-width)) / 2)) 0;
+        padding: 0 max(var(--space-4), calc((100% - var(--landing-width)) / 2));
         overflow-x: clip;
     }
 
+    /* the whole island, everything else starts below the window */
     .intro {
         display: grid;
+        grid-template-rows: auto 1fr auto;
         grid-template-columns: minmax(0, 1fr);
         align-items: center;
-        gap: var(--space-7);
+        gap: var(--space-5);
+        min-height: calc(100svh - var(--landing-header) - var(--space-frame));
+        padding: var(--space-5) 0 var(--space-2);
+    }
+
+    .scroll-cue {
+        display: grid;
+        grid-column: 1 / -1;
+        justify-self: center;
+        padding: var(--space-2) var(--space-4);
+        border-radius: var(--radius-l);
+        color: var(--color-text-muted);
+    }
+
+    .scroll-cue:hover {
+        color: var(--color-text);
+    }
+
+    .scroll-cue :global(svg) {
+        width: var(--landing-cue-size);
+        height: var(--landing-cue-size);
+        animation: cue var(--landing-cue-duration) var(--easing) infinite;
+    }
+
+    .scroll-cue :global(svg + svg) {
+        margin-top: var(--landing-cue-overlap);
+        animation-delay: var(--landing-cue-delay);
+    }
+
+    .scroll-cue :global(svg + svg + svg) {
+        animation-delay: calc(var(--landing-cue-delay) * 2);
+    }
+
+    /* a light that runs down the arrows, then a break */
+    @keyframes cue {
+        0%,
+        60%,
+        100% {
+            opacity: var(--landing-cue-opacity);
+        }
+
+        20% {
+            opacity: 1;
+            translate: 0 var(--space-1);
+        }
+    }
+
+    /* only for the arrow, going to another page must not scroll smoothly. base.css turns it off for reduced motion */
+    :global(html:has(.scroll-cue:focus)) {
+        scroll-behavior: smooth;
+    }
+
+    /* without the animation all of them would stay dim */
+    @media (prefers-reduced-motion: reduce) {
+        .scroll-cue :global(svg) {
+            animation: none;
+        }
     }
 
     .pitch {
@@ -346,8 +417,16 @@
         }
     }
 
+    @media (min-width: 52rem) {
+        .landing {
+            --landing-header: var(--size-site-header);
+        }
+    }
+
     @media (min-width: 64rem) {
         .intro {
+            grid-template-rows: 1fr auto;
+            column-gap: var(--space-7);
             grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
         }
     }
