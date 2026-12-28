@@ -112,8 +112,9 @@
 
 <style>
     .save-bar {
-        --save-bar-bg: var(--color-surface);
-        --save-bar-border: var(--color-accent-border);
+        /* one layer above the cards it floats over */
+        --save-bar-bg: var(--color-surface-subtle);
+        --save-bar-border: var(--color-border-hover);
         --save-bar-radius: var(--radius-l);
         --save-bar-shadow: var(--shadow-popup);
         --save-bar-padding: var(--space-3) var(--space-4);
