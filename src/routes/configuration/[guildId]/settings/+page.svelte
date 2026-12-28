@@ -1,6 +1,7 @@
 <script lang="ts">
     import type { PageProps } from "./$types";
     import { enhance } from "$app/forms";
+    import ActionCard from "#lib/components/action-card.svelte";
     import PageHeader from "#lib/components/page-header.svelte";
     import SaveBar from "#lib/components/save-bar.svelte";
     import SettingRow from "#lib/components/setting-row.svelte";
@@ -67,17 +68,12 @@
 
     <SaveBar {diff} action="?/save" {fields} {notes} onreset={discard} />
 
-    <Card>
-        <div class="reset">
-            <div class="reset-text">
-                <p class="reset-title">Reset configuration</p>
-                <p class="reset-description">
-                    Puts this server back to how it was when Greg joined. This can not be undone.
-                </p>
-            </div>
-            <Button variant="danger" aria-label="Reset configuration" onclick={() => (resetOpen = true)}>Reset</Button>
-        </div>
-    </Card>
+    <ActionCard
+        title="Reset configuration"
+        description="Puts this server back to how it was when Greg joined. This can not be undone."
+    >
+        <Button variant="danger" aria-label="Reset configuration" onclick={() => (resetOpen = true)}>Reset</Button>
+    </ActionCard>
 </div>
 
 <Dialog bind:open={resetOpen} title="Reset configuration?" description="This can not be undone.">
@@ -131,35 +127,6 @@
 
         display: grid;
         gap: var(--settings-row-gap);
-    }
-
-    /* same look as the settings above */
-    .reset {
-        --reset-title-weight: var(--font-weight-medium);
-        --reset-description-text: var(--color-text-muted);
-        --reset-description-size: var(--font-size-s);
-
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: var(--space-4);
-    }
-
-    .reset-text {
-        display: grid;
-        flex: 1 1 14rem;
-        gap: var(--space-1);
-        min-width: 0;
-    }
-
-    .reset-title {
-        font-weight: var(--reset-title-weight);
-    }
-
-    .reset-description {
-        color: var(--reset-description-text);
-        font-size: var(--reset-description-size);
     }
 
     .reset-list {

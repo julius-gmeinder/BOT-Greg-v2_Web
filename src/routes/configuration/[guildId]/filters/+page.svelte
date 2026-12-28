@@ -2,6 +2,7 @@
     import Plus from "@lucide/svelte/icons/plus";
     import type { PageProps } from "./$types";
     import { enhance } from "$app/forms";
+    import ActionCard from "#lib/components/action-card.svelte";
     import FilterCard from "#lib/components/filter-card.svelte";
     import FilterForm from "#lib/components/filter-form.svelte";
     import PageHeader from "#lib/components/page-header.svelte";
@@ -47,10 +48,10 @@
     {/if}
 
     {#if data.filters.length === 0}
-        <Notice title="No filters">
-            Greg alerts for every match and result, which is a lot more than HLTV covers. Add a filter to narrow it
-            down.
-        </Notice>
+        <ActionCard
+            title="No filters"
+            description="Greg alerts for every match and result, which is a lot more than HLTV covers. Add a filter to narrow it down."
+        />
     {:else}
         <ul class="filters">
             {#each data.filters as filter (filter.id)}

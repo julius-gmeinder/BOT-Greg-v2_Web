@@ -2,6 +2,7 @@
     import Link from "@lucide/svelte/icons/link";
     import { enhance } from "$app/forms";
     import { resolve } from "$app/paths";
+    import ActionCard from "#lib/components/action-card.svelte";
     import PageHeader from "#lib/components/page-header.svelte";
     import RoleLinkCard from "#lib/components/role-link-card.svelte";
     import RoleMention from "#lib/components/role-mention.svelte";
@@ -63,10 +64,14 @@
     />
 
     {#if !data.roleManagement}
-        <Notice title="Role management is off">
-            Role links need Gregs own roles. You can turn role management on in the
-            <a href={resolve("/configuration/[guildId]/settings", { guildId: data.guildId })}>settings</a>.
-        </Notice>
+        <ActionCard
+            title="Role management is off"
+            description="Role links need Gregs own roles, turn role management on to use them."
+        >
+            <Button href={resolve("/configuration/[guildId]/settings", { guildId: data.guildId })}>
+                Open settings
+            </Button>
+        </ActionCard>
     {:else}
         <p class="count">
             <strong>{count} / {maxLinks}</strong> links used on this server

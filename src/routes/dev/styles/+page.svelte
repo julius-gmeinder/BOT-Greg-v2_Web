@@ -3,6 +3,7 @@
     import Save from "@lucide/svelte/icons/save";
     import Trash from "@lucide/svelte/icons/trash-2";
     import { page } from "$app/state";
+    import ActionCard from "#lib/components/action-card.svelte";
     import ChannelMention from "#lib/components/channel-mention.svelte";
     import RoleMention from "#lib/components/role-mention.svelte";
     import ThemeToggle from "#lib/components/theme-toggle.svelte";
@@ -176,6 +177,10 @@
             <Card href="#top">
                 <p>Link card without a title.</p>
             </Card>
+
+            <ActionCard title="Role management is off" description="Role links need Gregs own roles.">
+                <Button>Open settings</Button>
+            </ActionCard>
 
             <h3>Notice</h3>
             <Notice>Without filters Greg alerts for every match.</Notice>
