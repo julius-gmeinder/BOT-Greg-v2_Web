@@ -85,7 +85,7 @@
         --button-font-style: normal;
         --button-text-transform: none;
         --button-font-size: var(--font-size-m);
-        --button-font-weight: var(--font-weight-medium);
+        --button-font-weight: var(--font-weight-regular);
         --button-radius: var(--radius-m);
         --button-border-width: var(--border-width);
         --button-gap: var(--space-2);

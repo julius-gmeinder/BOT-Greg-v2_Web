@@ -59,7 +59,7 @@
 
     /* type */
     --font-sans:
-        "Inter Variable", system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue",
+        "Rubik Variable", system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue",
         Arial, sans-serif;
     /* headings and primary buttons, only loaded as italic in 600 and 700: always use all three vars */
     --font-style-display: italic;
