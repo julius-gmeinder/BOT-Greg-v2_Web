@@ -34,7 +34,8 @@
 <style>
     .dashboard {
         --dashboard-gap: var(--space-4);
-        --summary-text: var(--color-warning-text);
+        /* blue = the user has to act, like in the rows below */
+        --summary-text: var(--color-note);
         --summary-size: var(--font-size-l);
         --summary-icon-size: var(--size-icon-l);
         --items-gap: var(--space-2);
