@@ -3,7 +3,7 @@
     import type { PageProps } from "./$types";
     import { enhance } from "$app/forms";
     import ActionCard from "#lib/components/action-card.svelte";
-    import FilterCard from "#lib/components/filter-card.svelte";
+    import FilterRow from "#lib/components/filter-row.svelte";
     import FilterForm from "#lib/components/filter-form.svelte";
     import PageHeader from "#lib/components/page-header.svelte";
     import RoleMention from "#lib/components/role-mention.svelte";
@@ -12,7 +12,7 @@
     import Counter from "#lib/components/ui/counter.svelte";
     import Dialog from "#lib/components/ui/dialog.svelte";
     import Notice from "#lib/components/ui/notice.svelte";
-    import { buildFilterName, maxFilters } from "#lib/utils/filter.ts";
+    import { buildFilterTitle, maxFilters } from "#lib/utils/filter.ts";
 
     let { data }: PageProps = $props();
 
@@ -54,7 +54,7 @@
     {:else}
         <ul class="filters">
             {#each data.filters as filter (filter.id)}
-                <li><FilterCard {filter} ondelete={() => askDelete(filter)} /></li>
+                <li><FilterRow {filter} ondelete={() => askDelete(filter)} /></li>
             {/each}
         </ul>
     {/if}
@@ -66,7 +66,7 @@
 
 <Dialog bind:open={deleteOpen} title="Delete filter?">
     {#if selected}
-        <p class="delete-name">{buildFilterName(selected)}</p>
+        <p class="delete-name">{buildFilterTitle(selected)}</p>
     {/if}
     {#if selectedRole}
         <p class="delete-name">
@@ -110,18 +110,11 @@
     }
 
     .filters {
-        --filters-card-width: 17rem;
-
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(var(--filters-card-width), 100%), 1fr));
-        gap: var(--space-4);
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-2);
         padding: 0;
         list-style: none;
-    }
-
-    .filters li {
-        display: grid;
-        min-width: 0;
     }
 
     .delete-name {

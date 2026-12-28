@@ -2,7 +2,7 @@
     import type { Snippet } from "svelte";
 
     type Props = {
-        variant?: "neutral" | "success" | "warning" | "danger";
+        variant?: "neutral" | "accent" | "success" | "warning" | "danger";
         children: Snippet;
     };
 
@@ -43,6 +43,13 @@
     .badge :global(svg) {
         width: var(--badge-icon-size);
         height: var(--badge-icon-size);
+    }
+
+    /* same blue as a mention */
+    .accent {
+        --badge-bg: color-mix(in srgb, var(--badge-text) 18%, transparent);
+        --badge-text: var(--color-link);
+        --badge-border: transparent;
     }
 
     .success {

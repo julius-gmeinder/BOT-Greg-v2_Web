@@ -27,12 +27,28 @@ export function isDefaultFilter(filter: FilterProps): boolean {
 
 // short name of a filter, e. g. "Vitality, S-Tier, Top 20", same as in the bot
 export function buildFilterName(filter: FilterProps): string {
+    // tier 0 is Major
+    return joinProps(filter, filter.eventTier === null ? null : nameTier(filter.eventTier));
+}
+
+// the name for the website, says that better tiers fit too: "Vitality, S-Tier or higher, Top 20"
+export function buildFilterTitle(filter: FilterProps): string {
+    const { eventTier } = filter;
+
+    // nothing is higher than a Major
+    return joinProps(filter, eventTier ? `${nameTier(eventTier)} or higher` : eventTier === 0 ? nameTier(0) : null);
+}
+
+function nameTier(tier: number): string {
+    return getTierName(tier) ?? `Tier ${tier}`;
+}
+
+function joinProps(filter: FilterProps, tier: string | null): string {
     const parts: string[] = [];
 
     if (filter.team) parts.push(filter.team);
     if (filter.event) parts.push(filter.event);
-    // tier 0 is Major
-    if (filter.eventTier !== null) parts.push(getTierName(filter.eventTier) ?? `Tier ${filter.eventTier}`);
+    if (tier !== null) parts.push(tier);
     if (filter.vrsRank !== null) parts.push(`Top ${filter.vrsRank}`);
     if (filter.hltvCoverage !== null) parts.push(filter.hltvCoverage ? "HLTV covered" : "Not HLTV covered");
 
