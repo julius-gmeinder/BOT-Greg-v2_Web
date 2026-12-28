@@ -12,6 +12,7 @@
     import Card from "#lib/components/ui/card.svelte";
     import Code from "#lib/components/ui/code.svelte";
     import Combobox from "#lib/components/ui/combobox.svelte";
+    import Counter from "#lib/components/ui/counter.svelte";
     import Dialog from "#lib/components/ui/dialog.svelte";
     import Notice from "#lib/components/ui/notice.svelte";
     import Select from "#lib/components/ui/select.svelte";
@@ -149,6 +150,12 @@
                 <Badge variant="success">success</Badge>
                 <Badge variant="warning">warning</Badge>
                 <Badge variant="danger">danger</Badge>
+            </div>
+
+            <h3>Counter</h3>
+            <div class="row">
+                <Counter used={3} max={20} label="filters" />
+                <Button variant="primary" icon={Plus}>Add filter</Button>
             </div>
 
             <h3>Role mention</h3>

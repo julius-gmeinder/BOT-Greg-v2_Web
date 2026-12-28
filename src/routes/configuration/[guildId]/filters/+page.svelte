@@ -9,6 +9,7 @@
     import RoleMention from "#lib/components/role-mention.svelte";
     import { submitAction } from "#lib/components/submit-action.ts";
     import Button from "#lib/components/ui/button.svelte";
+    import Counter from "#lib/components/ui/counter.svelte";
     import Dialog from "#lib/components/ui/dialog.svelte";
     import Notice from "#lib/components/ui/notice.svelte";
     import { buildFilterName, maxFilters } from "#lib/utils/filter.ts";
@@ -36,9 +37,7 @@
         description="All properties of one filter have to fit. With several filters, one of them has to fit."
     >
         {#snippet actions()}
-            <span class="counter">
-                <span class="visually-hidden">Filters used: </span>{data.filters.length} / {maxFilters}
-            </span>
+            <Counter used={data.filters.length} max={maxFilters} label="filters" />
             <Button variant="primary" icon={Plus} disabled={full} onclick={() => (addOpen = true)}>Add filter</Button>
         {/snippet}
     </PageHeader>
@@ -108,14 +107,6 @@
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         gap: var(--filters-page-gap);
-    }
-
-    .counter {
-        --filters-counter-text: var(--color-text-muted);
-
-        align-self: center;
-        color: var(--filters-counter-text);
-        font-variant-numeric: tabular-nums;
     }
 
     .filters {

@@ -8,6 +8,7 @@
     import RoleMention from "#lib/components/role-mention.svelte";
     import { submitAction } from "#lib/components/submit-action.ts";
     import Button from "#lib/components/ui/button.svelte";
+    import Counter from "#lib/components/ui/counter.svelte";
     import Dialog from "#lib/components/ui/dialog.svelte";
     import Notice from "#lib/components/ui/notice.svelte";
     import Select from "#lib/components/ui/select.svelte";
@@ -61,7 +62,13 @@
     <PageHeader
         title="Role links"
         description="A linked role gets mentioned too whenever Greg mentions his role in an alert."
-    />
+    >
+        {#snippet actions()}
+            {#if data.roleManagement}
+                <Counter used={count} max={maxLinks} label="links" />
+            {/if}
+        {/snippet}
+    </PageHeader>
 
     {#if !data.roleManagement}
         <ActionCard
@@ -73,10 +80,6 @@
             </Button>
         </ActionCard>
     {:else}
-        <p class="count">
-            <strong>{count} / {maxLinks}</strong> links used on this server
-        </p>
-
         {#if full}
             <Notice variant="warning">
                 You have reached the maximum of {maxLinks} links. Unlink a role to add a new one.
@@ -171,12 +174,6 @@
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         gap: var(--role-links-gap);
-    }
-
-    .count {
-        --role-links-count-text: var(--color-text-muted);
-
-        color: var(--role-links-count-text);
     }
 
     .confirm {
