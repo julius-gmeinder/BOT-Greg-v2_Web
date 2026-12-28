@@ -4,7 +4,7 @@
     import { resolve } from "$app/paths";
     import ActionCard from "#lib/components/action-card.svelte";
     import PageHeader from "#lib/components/page-header.svelte";
-    import RoleLinkCard from "#lib/components/role-link-card.svelte";
+    import RoleLinkRow from "#lib/components/role-link-row.svelte";
     import RoleMention from "#lib/components/role-mention.svelte";
     import { submitAction } from "#lib/components/submit-action.ts";
     import Button from "#lib/components/ui/button.svelte";
@@ -94,16 +94,20 @@
             </Notice>
         {/if}
 
-        {#each cards as item, index (item.role.id)}
-            <RoleLinkCard
-                role={item.role}
-                links={item.links}
-                isAlertRole={index === 0}
-                linkDisabled={full}
-                onlink={() => openLink(item.role.id)}
-                onunlink={(x: { id: string }) => openUnlink(item.role.id, x.id)}
-            />
-        {/each}
+        <ul class="rows">
+            {#each cards as item, index (item.role.id)}
+                <li>
+                    <RoleLinkRow
+                        role={item.role}
+                        links={item.links}
+                        isAlertRole={index === 0}
+                        linkDisabled={full}
+                        onlink={() => openLink(item.role.id)}
+                        onunlink={(x: { id: string }) => openUnlink(item.role.id, x.id)}
+                    />
+                </li>
+            {/each}
+        </ul>
     {/if}
 </div>
 
@@ -174,6 +178,14 @@
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         gap: var(--role-links-gap);
+    }
+
+    .rows {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-2);
+        padding: 0;
+        list-style: none;
     }
 
     .confirm {
