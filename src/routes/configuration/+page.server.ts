@@ -4,6 +4,7 @@ import { DISCORD_CLIENT_ID } from "$app/env/private";
 import { requireSession } from "#lib/server/access.ts";
 import { getKnownGuildIds } from "#lib/server/api/guilds.ts";
 import { forgetUserGuilds, getUserGuilds } from "#lib/server/discord/guilds.ts";
+import { getGuildSummary } from "#lib/server/guild-summary.ts";
 import { deleteSessionCookie } from "#lib/server/session.ts";
 import { buildGuildIconUrl, buildInviteUrl } from "#lib/utils/links.ts";
 
@@ -36,5 +37,12 @@ export const load: PageServerLoad = async (event) => {
     // ?all = the user wants to pick a server
     if (known.size === 1 && !event.url.searchParams.has("all")) redirect(303, `/configuration/${guilds[0].id}`);
 
-    return { guilds };
+    return {
+        guilds: await Promise.all(
+            guilds.map(async (guild) => ({
+                ...guild,
+                summary: known.has(guild.id) ? await getGuildSummary(guild.id) : undefined,
+            })),
+        ),
+    };
 };
