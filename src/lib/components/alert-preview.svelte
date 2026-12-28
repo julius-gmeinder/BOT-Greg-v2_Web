@@ -19,6 +19,7 @@
     import youtube from "#lib/assets/streams/youtube.png";
     import versus from "#lib/assets/versus.png";
     import RoleMention from "#lib/components/role-mention.svelte";
+    import type { Slideshow } from "#lib/components/slideshow.svelte.ts";
 
     // the color Greg gives his roles
     const roleColor = 0xfbac18;
@@ -44,23 +45,10 @@
         { name: "Cache", icon: cache, score: "13 - 4" },
     ];
 
-    let current = $state(0);
-    let playing = $state(false);
+    let { slideshow }: { slideshow: Slideshow } = $props();
 
     // not before, the end of the first bar would be missed without javascript
-    onMount(() => {
-        playing = true;
-    });
-
-    function pick(index: number) {
-        current = index;
-        playing = false;
-    }
-
-    // the bar is the timer, so pausing it in css pauses the slideshow too
-    function next() {
-        current = (current + 1) % alerts.length;
-    }
+    onMount(() => slideshow.play());
 </script>
 
 {#snippet emoji(src: string, alt = "")}
@@ -74,18 +62,21 @@
             <p class="author">
                 <span class="name">BOT Greg</span>
                 <span class="tag"><Check aria-hidden="true" />APP</span>
-                <span class="sent">13/12/2026 {alerts[current].time}</span>
+                <span class="sent">13/12/2026 {alerts[slideshow.current].time}</span>
             </p>
             <div class="picker" role="group" aria-label="Type of message">
                 {#each alerts as { type, label }, index (type)}
                     <button
                         type="button"
                         aria-label={label}
-                        aria-pressed={index === current}
-                        onclick={() => pick(index)}
+                        aria-pressed={index === slideshow.current}
+                        onclick={() => slideshow.pick(index)}
                     >
                         <span class="track">
-                            <span class={["bar", { playing: playing && index === current }]} onanimationend={next}
+                            <!-- the bar is the timer, so pausing it in css pauses the slideshow too -->
+                            <span
+                                class={["bar", { playing: slideshow.playing && index === slideshow.current }]}
+                                onanimationend={() => slideshow.next()}
                             ></span>
                         </span>
                     </button>
@@ -93,9 +84,19 @@
             </div>
         </div>
         <!-- all in the same cell, so the page below does not move when the height changes -->
-        <div class="slides">
+        <div class={["slides", { backwards: slideshow.backwards }]}>
             {#each alerts as { type, time, roles }, index (type)}
-                <div class={["container", type, { current: index === current }]}>
+                <div
+                    class={[
+                        "container",
+                        type,
+                        {
+                            current: index === slideshow.current,
+                            entering: slideshow.previous !== null && index === slideshow.current,
+                            leaving: index === slideshow.previous,
+                        },
+                    ]}
+                >
                     <div>
                         {#if roles.length}
                             <p class="roles">
@@ -161,16 +162,13 @@
         --alert-preview-tag-text: #ffffff;
         /* amber is not readable on white */
         --alert-preview-name: light-dark(var(--amber-800), var(--amber-500));
-        /* the colors of the bot, see its colorUtils */
-        --alert-preview-accent-start: var(--amber-500);
-        --alert-preview-accent-delay: #fb5518;
-        --alert-preview-accent-result: #acfb18;
         --alert-preview-avatar-size: 2.5rem;
         --alert-preview-emoji-size: 1.375em;
         --alert-preview-chip-padding: 0.125rem;
         --alert-preview-check-width: 4;
         --alert-preview-line-height: 1.375;
-        --alert-preview-duration: 6s;
+        --alert-preview-swoosh: var(--space-8);
+        --alert-preview-sender-opacity: 0.55;
         --alert-preview-dot-size: 0.375rem;
         --alert-preview-dot-space: var(--space-1);
         --alert-preview-pill-width: var(--space-5);
@@ -239,7 +237,9 @@
     }
 
     .bar.playing {
-        animation: fill var(--alert-preview-duration) linear;
+        animation: fill var(--duration-slide) linear;
+        /* whoever uses the slideshow decides when it waits */
+        animation-play-state: var(--slideshow-state, running);
     }
 
     @keyframes fill {
@@ -248,22 +248,23 @@
         }
     }
 
-    /* time to read. Not on touch, there the hover stays after a tap */
-    @media (hover: hover) {
-        .preview:hover .bar {
-            animation-play-state: paused;
-        }
-    }
-
-    .preview:has(:focus-visible) .bar {
-        animation-play-state: paused;
-    }
-
     /* base.css only shortens animations, this one would rush through the messages */
     @media (prefers-reduced-motion: reduce) {
         .bar.playing {
             animation: none;
         }
+    }
+
+    /* the message is what counts, not who sent it */
+    .avatar,
+    .name,
+    .tag {
+        filter: grayscale(1) opacity(var(--alert-preview-sender-opacity));
+        transition: filter var(--duration-normal) var(--easing);
+    }
+
+    .preview:hover :is(.avatar, .name, .tag) {
+        filter: none;
     }
 
     .avatar {
@@ -346,27 +347,55 @@
 
     .container:not(.current) {
         visibility: hidden;
-        opacity: 0;
-        translate: 0 var(--space-2);
     }
 
-    /* only the new one moves, like a message that just came in */
-    .current {
-        transition:
-            opacity var(--duration-normal) var(--easing),
-            translate var(--duration-normal) var(--easing);
+    .slides {
+        --alert-preview-from: var(--alert-preview-swoosh);
+        --alert-preview-to: calc(var(--alert-preview-swoosh) * -1);
+    }
+
+    .backwards {
+        --alert-preview-from: calc(var(--alert-preview-swoosh) * -1);
+        --alert-preview-to: var(--alert-preview-swoosh);
+    }
+
+    .entering {
+        animation: enter var(--duration-swoosh) var(--easing);
+    }
+
+    .leaving {
+        animation: leave var(--duration-swoosh) var(--easing);
+    }
+
+    @keyframes enter {
+        from {
+            opacity: 0;
+            translate: var(--alert-preview-from) 0;
+        }
+    }
+
+    @keyframes leave {
+        from {
+            visibility: visible;
+        }
+
+        to {
+            visibility: visible;
+            opacity: 0;
+            translate: var(--alert-preview-to) 0;
+        }
     }
 
     .start {
-        --alert-preview-accent: var(--alert-preview-accent-start);
+        --alert-preview-accent: var(--color-alert-start);
     }
 
     .delay {
-        --alert-preview-accent: var(--alert-preview-accent-delay);
+        --alert-preview-accent: var(--color-alert-delay);
     }
 
     .result {
-        --alert-preview-accent: var(--alert-preview-accent-result);
+        --alert-preview-accent: var(--color-alert-result);
     }
 
     .roles {

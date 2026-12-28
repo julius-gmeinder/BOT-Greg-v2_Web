@@ -111,6 +111,9 @@
     --duration-fast: 120ms;
     --duration-normal: 180ms;
     --duration-spin: 700ms;
+    --duration-swoosh: 450ms;
+    /* how long a slide stays */
+    --duration-slide: 6s;
     --easing: cubic-bezier(0.2, 0, 0, 1);
 
     /* layers */
@@ -166,6 +169,15 @@
     --color-danger: var(--red-500);
     --color-danger-hover: var(--red-400);
     --color-on-danger: var(--red-950);
+
+    /* the embeds of the bot, see its colorUtils */
+    --color-alert-start: var(--amber-500);
+    --color-alert-delay: #fb5518;
+    --color-alert-result: #acfb18;
+    /* the same as text, they are too bright for a light background */
+    --color-alert-start-text: light-dark(var(--amber-800), var(--color-alert-start));
+    --color-alert-delay-text: light-dark(#b93405, var(--color-alert-delay));
+    --color-alert-result-text: light-dark(#4b7300, var(--color-alert-result));
 
     --color-overlay: light-dark(var(--black-alpha-50), var(--black-alpha-70));
     --shadow-popup: 0 6px 20px var(--black-alpha-12);

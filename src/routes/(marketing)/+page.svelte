@@ -4,11 +4,20 @@
     import { resolve } from "$app/paths";
     import AlertPreview from "#lib/components/alert-preview.svelte";
     import PageMeta from "#lib/components/page-meta.svelte";
+    import { createSlideshow } from "#lib/components/slideshow.svelte.ts";
     import Button from "#lib/components/ui/button.svelte";
     import Code from "#lib/components/ui/code.svelte";
     import type { PageProps } from "./$types";
 
     let { data }: PageProps = $props();
+
+    // same order as the messages in the preview
+    const words = [
+        { type: "start", label: "Matches." },
+        { type: "delay", label: "Delays." },
+        { type: "result", label: "Results." },
+    ];
+    const slideshow = createSlideshow(words.length);
 
     // only what the bot can do, see its commands
     const features = [
@@ -48,7 +57,25 @@
 <div class="landing">
     <section class="intro" aria-labelledby="intro-title">
         <div class="pitch">
-            <h1 id="intro-title">CS2 match alerts. In your Discord.</h1>
+            <h1 id="intro-title">
+                <span class="topic">CS2 esport alerts</span>
+                <span class={["words", { backwards: slideshow.backwards }]}>
+                    {#each words as { type, label }, index (type)}
+                        <button
+                            type="button"
+                            class={["word", type]}
+                            aria-pressed={index === slideshow.current}
+                            onclick={() => slideshow.pick(index)}
+                        >
+                            {label}
+                            <span class="line">
+                                <span class={["fill", { playing: slideshow.playing && index === slideshow.current }]}
+                                ></span>
+                            </span>
+                        </button>
+                    {/each}
+                </span>
+            </h1>
             <p>
                 Greg watches the schedule so you don't have to. He posts when a match starts, when it is late and how it
                 ended. He is not thrilled about it, but he does it.
@@ -60,7 +87,7 @@
                 <Button variant="secondary" icon={SlidersHorizontal} href={resolve("/configuration")}>Configure</Button>
             </div>
         </div>
-        <AlertPreview />
+        <AlertPreview {slideshow} />
     </section>
 
     <section aria-labelledby="features-title">
@@ -108,14 +135,24 @@
 <style>
     .landing {
         --landing-gap: var(--space-8);
+        /* wider than other pages, the headline and the message need the space next to each other */
+        --landing-width: 74rem;
+        --landing-title-size: clamp(var(--font-size-2xl), 7.2cqi, 3.25rem);
+        --landing-word-gap: 0.25em;
+        --landing-line-height: 0.09em;
+        /* the angle of the letters. The ends of the line continue the first letter and the dot down to it */
+        --landing-line-skew: -10deg;
+        --landing-line-start: -0.03em;
+        --landing-line-end: 0.12em;
+        --landing-line-track: color-mix(in srgb, currentColor 25%, transparent);
 
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         gap: var(--landing-gap);
         width: 100%;
-        max-width: var(--size-content);
-        margin: 0 auto;
-        padding: var(--space-7) var(--space-4) 0;
+        /* padding and not a max-width, the messages move out to the edge of the island and not further */
+        padding: var(--space-7) max(var(--space-4), calc((100% - var(--landing-width)) / 2)) 0;
+        overflow-x: clip;
     }
 
     .intro {
@@ -127,16 +164,120 @@
 
     .pitch {
         display: grid;
+        container-type: inline-size;
         gap: var(--space-4);
     }
 
     h1 {
-        font-size: var(--font-size-3xl);
+        font-size: var(--landing-title-size);
+        text-wrap: wrap;
     }
 
-    .pitch p {
-        color: var(--color-text-muted);
-        font-size: var(--font-size-l);
+    .topic {
+        display: block;
+    }
+
+    .words {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: var(--landing-word-gap);
+    }
+
+    .word {
+        position: relative;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        text-transform: inherit;
+        cursor: pointer;
+        transition: color var(--duration-normal) var(--easing);
+    }
+
+    /* not on touch, there the hover stays after a tap */
+    @media (hover: hover) {
+        .word:hover {
+            color: var(--word-hover);
+        }
+    }
+
+    .word:focus-visible {
+        color: var(--word-hover);
+    }
+
+    .start {
+        --word-hover: var(--color-alert-start-text);
+    }
+
+    .delay {
+        --word-hover: var(--color-alert-delay-text);
+    }
+
+    .result {
+        --word-hover: var(--color-alert-result-text);
+    }
+
+    /* leaves its word on one side and comes in at the next one from the other, like one line that moves on */
+    .line {
+        position: absolute;
+        inset: 100% var(--landing-line-end) auto var(--landing-line-start);
+        overflow: hidden;
+        height: var(--landing-line-height);
+        background: var(--landing-line-track);
+        transform: skewX(var(--landing-line-skew));
+        transform-origin: right;
+        scale: 0 1;
+        transition: scale var(--duration-swoosh) var(--easing);
+    }
+
+    .word[aria-pressed="true"] .line {
+        transform-origin: left;
+        scale: 1 1;
+    }
+
+    .backwards .line {
+        transform-origin: left;
+    }
+
+    .backwards .word[aria-pressed="true"] .line {
+        transform-origin: right;
+    }
+
+    /* same timer as the bar in the preview */
+    .fill {
+        display: block;
+        height: 100%;
+        background: currentColor;
+        transform-origin: left;
+    }
+
+    .fill.playing {
+        animation: fill var(--duration-slide) linear;
+        animation-play-state: var(--slideshow-state, running);
+    }
+
+    @keyframes fill {
+        from {
+            scale: 0 1;
+        }
+    }
+
+    /* time to read. Not on touch, there the hover stays after a tap */
+    @media (hover: hover) {
+        .intro:has(:global(.preview:hover), .word:hover) {
+            --slideshow-state: paused;
+        }
+    }
+
+    .intro:has(:global(.preview :focus-visible), .word:focus-visible) {
+        --slideshow-state: paused;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .fill.playing {
+            animation: none;
+        }
     }
 
     .actions {
@@ -209,9 +350,9 @@
         }
     }
 
-    @media (min-width: 52rem) {
+    @media (min-width: 64rem) {
         .intro {
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
         }
     }
 </style>
