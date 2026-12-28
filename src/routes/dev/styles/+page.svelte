@@ -3,6 +3,7 @@
     import Save from "@lucide/svelte/icons/save";
     import Trash from "@lucide/svelte/icons/trash-2";
     import { page } from "$app/state";
+    import ChannelMention from "#lib/components/channel-mention.svelte";
     import RoleMention from "#lib/components/role-mention.svelte";
     import ThemeToggle from "#lib/components/theme-toggle.svelte";
     import Badge from "#lib/components/ui/badge.svelte";
@@ -154,6 +155,12 @@
                 <RoleMention name="Role of Greg" color={0xfbac18} />
                 <RoleMention name="Other role" />
                 <RoleMention name="Deleted role" missing />
+            </div>
+
+            <h3>Channel mention</h3>
+            <div class="row">
+                <ChannelMention name="cs2-matches" />
+                <ChannelMention name={null} />
             </div>
 
             <h3>Card</h3>

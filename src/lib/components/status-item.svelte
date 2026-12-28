@@ -1,5 +1,6 @@
 <script lang="ts">
     import ChevronRight from "@lucide/svelte/icons/chevron-right";
+    import ChannelMention from "#lib/components/channel-mention.svelte";
     import Badge from "#lib/components/ui/badge.svelte";
     import type { StatusItem } from "#lib/server/setup-status.ts";
 
@@ -18,7 +19,9 @@
                 <Badge variant="warning">Check this</Badge>
             {/if}
         </span>
-        <span class="value">{item.value}</span>
+        <span class="value">
+            {#if typeof item.value === "string"}{item.value}{:else}<ChannelMention name={item.value.channel} />{/if}
+        </span>
         {#if item.hint}
             <span class="hint">{item.hint}</span>
         {/if}

@@ -6,6 +6,7 @@
     import { submitAction } from "#lib/components/submit-action.ts";
     import Button from "#lib/components/ui/button.svelte";
     import Dialog from "#lib/components/ui/dialog.svelte";
+    import type { Snippet } from "svelte";
     import type { DiffEntry } from "#lib/models/index.ts";
 
     type Props = {
@@ -16,9 +17,11 @@
         notes?: string[];
         // why saving is not possible right now, shown in the bar
         blocked?: string;
+        // how a value of the diff looks, default = its text
+        value?: Snippet<[string]>;
     };
 
-    let { diff, action, fields, onreset, notes = [], blocked }: Props = $props();
+    let { diff, action, fields, onreset, notes = [], blocked, value: valueOf }: Props = $props();
 
     let open = $state(false);
     let saving = $state(false);
@@ -58,16 +61,20 @@
     </div>
 {/if}
 
+{#snippet show(text: string)}
+    {#if valueOf}{@render valueOf(text)}{:else}{text}{/if}
+{/snippet}
+
 <Dialog bind:open title="Save changes?">
     <dl class="diff">
         {#each diff as entry (entry.label)}
             <div class="entry">
                 <dt>{entry.label}</dt>
                 <dd>
-                    <span class="before">{entry.before}</span>
+                    <span class="before">{@render show(entry.before)}</span>
                     <span class="arrow" aria-hidden="true"><ArrowRight /></span>
                     <span class="visually-hidden">changes to</span>
-                    <span class="after">{entry.after}</span>
+                    <span class="after">{@render show(entry.after)}</span>
                 </dd>
             </div>
         {/each}
