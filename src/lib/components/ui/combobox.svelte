@@ -193,8 +193,9 @@
         --combobox-gap: var(--space-2);
         --combobox-label-weight: var(--font-weight-medium);
         --combobox-label-size: var(--font-size-s);
-        --combobox-input-bg: var(--color-surface);
-        --combobox-input-border: var(--color-border-control);
+        /* same as the select */
+        --combobox-input-bg: var(--color-surface-subtle);
+        --combobox-input-border: var(--color-border);
         --combobox-input-radius: var(--radius-m);
         --combobox-input-height: var(--size-control-m);
         --combobox-input-padding: var(--space-3);

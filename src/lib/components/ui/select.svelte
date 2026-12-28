@@ -121,9 +121,10 @@
         --select-gap: var(--space-2);
         --select-label-weight: var(--font-weight-medium);
         --select-label-size: var(--font-size-s);
-        --select-trigger-bg: var(--color-surface);
-        --select-trigger-bg-hover: var(--color-surface-hover);
-        --select-trigger-border: var(--color-border-control);
+        /* the fill shows that it is a control, so the border can be as quiet as the one of a card */
+        --select-trigger-bg: var(--color-surface-subtle);
+        --select-trigger-bg-hover: var(--color-surface-active);
+        --select-trigger-border: var(--color-border);
         --select-trigger-border-error: var(--color-danger);
         --select-trigger-radius: var(--radius-m);
         --select-trigger-height: var(--size-control-m);
