@@ -1,6 +1,6 @@
 <script lang="ts">
     import { resolve } from "$app/paths";
-    import { communityUrl, topggUrl } from "#lib/utils/links.ts";
+    import { communityUrl, liquipediaUrl, topggUrl } from "#lib/utils/links.ts";
 </script>
 
 <footer class="footer">
@@ -12,10 +12,16 @@
             <li><a href={topggUrl} target="_blank" rel="external noreferrer">top.gg</a></li>
         </ul>
     </nav>
+    <p>Powered by <a href={liquipediaUrl} target="_blank" rel="external noreferrer">Liquipedia</a></p>
 </footer>
 
 <style>
     .footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        column-gap: var(--space-5);
         width: 100%;
         max-width: var(--size-content);
         margin: var(--space-8) auto 0;
@@ -34,6 +40,12 @@
         display: inline-flex;
         align-items: center;
         min-height: var(--size-hit);
+        font-size: var(--font-size-s);
+    }
+
+    p {
+        margin-left: auto;
+        color: var(--color-text-muted);
         font-size: var(--font-size-s);
     }
 </style>
