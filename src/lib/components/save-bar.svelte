@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { beforeNavigate } from "$app/navigation";
+    import { beforeNavigate, goto } from "$app/navigation";
     import { enhance } from "$app/forms";
     import ArrowRight from "@lucide/svelte/icons/arrow-right";
     import Save from "@lucide/svelte/icons/save";
@@ -25,16 +25,33 @@
 
     let open = $state(false);
     let saving = $state(false);
-    let redirecting = false;
+    let leaveOpen = $state(false);
+    // continues the navigation the dialog stopped
+    let leave = () => {};
+    let leaving = false;
 
     const count = $derived(diff.length);
 
     beforeNavigate((navigation) => {
-        if (count === 0 || redirecting) return;
+        if (count === 0 || leaving) return;
 
-        // closing the tab or leaving the site: cancel() makes the browser ask
-        if (navigation.type === "leave") navigation.cancel();
-        else if (!window.confirm("You have unsaved changes. Leave without saving?")) navigation.cancel();
+        // closing the tab or leaving the site: cancel() makes the browser ask, a page can not show its own dialog there
+        navigation.cancel();
+        if (navigation.type === "leave" || !navigation.to) return;
+
+        const { url } = navigation.to;
+
+        leave = () => {
+            leaving = true;
+            leaveOpen = false;
+
+            if (navigation.type === "popstate") history.go(navigation.delta);
+            else if (navigation.willUnload) window.location.href = url.href;
+            // the url comes from a link that is already resolved
+            // eslint-disable-next-line svelte/no-navigation-without-resolve
+            else void goto(url);
+        };
+        leaveOpen = true;
     });
 </script>
 
@@ -97,7 +114,7 @@
                     onstart: () => (saving = true),
                     onend: () => (saving = false),
                     ondone: () => (open = false),
-                    onredirect: () => (redirecting = true),
+                    onredirect: () => (leaving = true),
                 }),
             )}
         >
@@ -107,6 +124,14 @@
             <Button variant="ghost" onclick={() => (open = false)}>Cancel</Button>
             <Button type="submit" variant="primary" icon={Save} loading={saving}>Save</Button>
         </form>
+    {/snippet}
+</Dialog>
+
+<Dialog bind:open={leaveOpen} title="Leave without saving?">
+    <p>{count === 1 ? "Your unsaved change gets" : `Your ${count} unsaved changes get`} lost.</p>
+    {#snippet footer()}
+        <Button onclick={() => (leaveOpen = false)}>Keep editing</Button>
+        <Button variant="danger" onclick={() => leave()}>Leave</Button>
     {/snippet}
 </Dialog>
 
