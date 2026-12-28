@@ -35,10 +35,17 @@
         { value: "b", label: "Moderators" },
     ];
 
+    const manyChannels = Array.from({ length: 200 }, (_, index) => ({
+        value: `many-${index}`,
+        label: `cs2-channel-${index + 1}`,
+        hint: index % 7 === 0 ? "Greg cant write here" : undefined,
+    }));
+
     let checked = $state(true);
     let unchecked = $state(false);
     let channel = $state("1");
     let empty = $state("");
+    let many = $state("many-120");
     let role = $state("a");
     let team = $state("");
     let other = $state("");
@@ -103,6 +110,11 @@
             <Select bind:value={role} options={roles} label="Role">
                 {#snippet text(option: { label: string })}
                     <RoleMention name={option.label} />
+                {/snippet}
+            </Select>
+            <Select bind:value={many} options={manyChannels} label="Searchable" searchable>
+                {#snippet text(option: { label: string })}
+                    <ChannelMention name={option.label} />
                 {/snippet}
             </Select>
             <Select bind:value={empty} options={roles} label="Placeholder" placeholder="Pick a role" />
@@ -208,6 +220,7 @@
 
 <Dialog bind:open={dialogOpen} title="Save changes?" description="This is what will change.">
     <Select bind:value={channel} options={channels} label="Select inside a dialog" />
+    <Select bind:value={many} options={manyChannels} label="Searchable inside a dialog" searchable />
     <Combobox bind:value={team} load={search} label="Combobox inside a dialog" />
     {#each { length: 12 }, index (index)}
         <p>result alerts: off → #cs2-results ({index + 1})</p>

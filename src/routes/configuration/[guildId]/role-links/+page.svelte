@@ -127,7 +127,14 @@
         {@attach enhance(submit("Roles linked", () => (linkOpen = false)))}
     >
         <input type="hidden" name="botRoleId" value={botRoleId} />
-        <Select label="Role" name="linkedRoleId" placeholder="Choose a role" bind:value={linkedRoleId} {options}>
+        <Select
+            label="Role"
+            name="linkedRoleId"
+            placeholder="Choose a role"
+            bind:value={linkedRoleId}
+            {options}
+            searchable
+        >
             {#snippet text(role: { label: string })}
                 <RoleMention name={role.label} />
             {/snippet}

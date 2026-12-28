@@ -54,6 +54,7 @@
                 label="Channel for {title.toLowerCase()}"
                 placeholder="Pick a channel"
                 {options}
+                searchable
                 bind:value={channelId}
                 error={channelId === "" ? "Pick a channel, or switch these alerts off" : undefined}
             >

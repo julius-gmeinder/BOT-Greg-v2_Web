@@ -1,8 +1,10 @@
 <script lang="ts">
-    import { Select } from "bits-ui";
+    import { Command, Popover, Select } from "bits-ui";
     import Check from "@lucide/svelte/icons/check";
     import ChevronDown from "@lucide/svelte/icons/chevron-down";
+    import Search from "@lucide/svelte/icons/search";
     import type { Snippet } from "svelte";
+    import { matchesName } from "#lib/utils/search.ts";
 
     type Option = { value: string; label: string; hint?: string; icon?: Snippet };
 
@@ -14,6 +16,8 @@
         disabled?: boolean;
         name?: string;
         error?: string;
+        // search field above the list, for lists that can get long
+        searchable?: boolean;
         // replaces the plain label, e. g. with a role mention
         text?: Snippet<[Option]>;
     };
@@ -26,6 +30,7 @@
         disabled = false,
         name,
         error,
+        searchable = false,
         text,
     }: Props = $props();
 
@@ -33,6 +38,33 @@
 
     const selected = $derived(options.find((option) => option.value === value));
     const items = $derived(options.map((option) => ({ value: option.value, label: option.label })));
+
+    let open = $state(false);
+    let query = $state("");
+    // the option the arrow keys are on
+    let highlighted = $state("");
+    const found = $derived(options.filter((option) => matchesName(option.label, query)));
+
+    function onOpenChange(next: boolean) {
+        if (!next) return;
+        query = "";
+        highlighted = value;
+    }
+
+    // command would scroll before the popup is in place, which moves the whole page
+    function showSelected(isOpen: boolean) {
+        const list = document.getElementById(`${id}-list`);
+        const item = list?.querySelector("[data-selected]");
+        if (!isOpen || !list || !item) return;
+
+        const { top, height } = item.getBoundingClientRect();
+        list.scrollTop += top + height / 2 - (list.getBoundingClientRect().top + list.clientHeight / 2);
+    }
+
+    function pick(next: string) {
+        value = next;
+        open = false;
+    }
 </script>
 
 {#snippet marker(option: Option)}
@@ -45,50 +77,118 @@
     {#if text}{@render text(option)}{:else}{option.label}{/if}
 {/snippet}
 
+{#snippet triggerContent()}
+    <span class={["value", { placeholder: !selected }]} id="{id}-value">
+        {#if selected}
+            {@render marker(selected)}
+        {/if}
+        <span class="value-text">
+            {#if selected}{@render labelOf(selected)}{:else}{placeholder}{/if}
+        </span>
+    </span>
+    <span class="chevron" aria-hidden="true"><ChevronDown /></span>
+{/snippet}
+
+{#snippet itemContent(option: Option, isSelected: boolean)}
+    {@render marker(option)}
+    <span class="select-item-text">
+        <span>{@render labelOf(option)}</span>
+        {#if option.hint}
+            <span class="select-item-hint">{option.hint}</span>
+        {/if}
+    </span>
+    <span class="select-item-check" aria-hidden="true">
+        {#if isSelected}<Check />{/if}
+    </span>
+{/snippet}
+
 <div class="select">
     <span class="label" id="{id}-label">{label}</span>
-    <Select.Root type="single" bind:value {items} {disabled}>
-        <Select.Trigger
-            class="select-trigger"
-            aria-labelledby="{id}-label {id}-value"
-            aria-describedby={error ? `${id}-error` : undefined}
-            aria-invalid={error ? true : undefined}
-        >
-            <span class={["value", { placeholder: !selected }]} id="{id}-value">
-                {#if selected}
-                    {@render marker(selected)}
-                {/if}
-                <span class="value-text">
-                    {#if selected}{@render labelOf(selected)}{:else}{placeholder}{/if}
-                </span>
-            </span>
-            <span class="chevron" aria-hidden="true"><ChevronDown /></span>
-        </Select.Trigger>
-        <Select.Portal>
-            <Select.Content class="select-content" sideOffset={4} collisionPadding={8}>
-                <Select.Viewport class="select-viewport">
-                    {#each options as option (option.value)}
-                        <Select.Item class="select-item" value={option.value} label={option.label}>
-                            {#snippet children({ selected: isSelected })}
-                                {@render marker(option)}
-                                <span class="select-item-text">
-                                    <span>{@render labelOf(option)}</span>
-                                    {#if option.hint}
-                                        <span class="select-item-hint">{option.hint}</span>
-                                    {/if}
-                                </span>
-                                <span class="select-item-check" aria-hidden="true">
-                                    {#if isSelected}<Check />{/if}
-                                </span>
-                            {/snippet}
-                        </Select.Item>
-                    {:else}
-                        <p class="select-empty">Nothing to choose from</p>
-                    {/each}
-                </Select.Viewport>
-            </Select.Content>
-        </Select.Portal>
-    </Select.Root>
+    {#if searchable}
+        <!-- bits ui has no select with a search field, so this one is a popover with a command list -->
+        <Popover.Root bind:open {onOpenChange} onOpenChangeComplete={showSelected}>
+            <Popover.Trigger
+                class="select-trigger"
+                {disabled}
+                aria-labelledby="{id}-label {id}-value"
+                aria-describedby={error ? `${id}-error` : undefined}
+                aria-invalid={error ? true : undefined}
+            >
+                {@render triggerContent()}
+            </Popover.Trigger>
+            <Popover.Portal>
+                <Popover.Content
+                    class="select-content select-content-searchable"
+                    align="start"
+                    sideOffset={4}
+                    collisionPadding={8}
+                    aria-labelledby="{id}-label"
+                >
+                    <Command.Root
+                        class="select-command"
+                        bind:value={highlighted}
+                        shouldFilter={false}
+                        vimBindings={false}
+                        disableInitialScroll
+                        {label}
+                    >
+                        <div class="select-search">
+                            <Search aria-hidden="true" />
+                            <Command.Input
+                                class="select-search-input"
+                                bind:value={query}
+                                placeholder="Search"
+                                autocomplete="off"
+                                spellcheck="false"
+                            />
+                        </div>
+                        <Command.List id="{id}-list" class="select-list" aria-label={label}>
+                            {#each found as option (option.value)}
+                                <Command.Item
+                                    class="select-item"
+                                    value={option.value}
+                                    onSelect={() => pick(option.value)}
+                                >
+                                    {@render itemContent(option, option.value === value)}
+                                </Command.Item>
+                            {/each}
+                        </Command.List>
+                        {#if found.length === 0}
+                            <p class="select-empty" role="status">
+                                {options.length ? "Nothing found" : "Nothing to choose from"}
+                            </p>
+                        {/if}
+                    </Command.Root>
+                </Popover.Content>
+            </Popover.Portal>
+        </Popover.Root>
+    {:else}
+        <Select.Root type="single" bind:value {items} {disabled}>
+            <Select.Trigger
+                class="select-trigger"
+                aria-labelledby="{id}-label {id}-value"
+                aria-describedby={error ? `${id}-error` : undefined}
+                aria-invalid={error ? true : undefined}
+            >
+                {@render triggerContent()}
+            </Select.Trigger>
+            <Select.Portal>
+                <Select.Content class="select-content" sideOffset={4} collisionPadding={8}>
+                    <Select.Viewport class="select-viewport">
+                        {#each options as option (option.value)}
+                            <Select.Item class="select-item" value={option.value} label={option.label}>
+                                {#snippet children({ selected: isSelected })}
+                                    {@render itemContent(option, isSelected)}
+                                {/snippet}
+                            </Select.Item>
+                        {:else}
+                            <p class="select-empty">Nothing to choose from</p>
+                        {/each}
+                    </Select.Viewport>
+                </Select.Content>
+            </Select.Portal>
+        </Select.Root>
+    {/if}
     {#if name}
         <input type="hidden" {name} {value} {disabled} />
     {/if}
@@ -115,6 +215,8 @@
         --select-item-radius: var(--radius-s);
         --select-item-gap: var(--space-2);
         --select-icon-size: var(--size-icon-m);
+        --select-search-border: var(--color-border);
+        --select-search-size: var(--font-size-input);
     }
 
     .select {
@@ -230,6 +332,63 @@
         box-shadow: var(--select-content-shadow);
     }
 
+    /* the search field stays, only the list below scrolls */
+    :global(.select-content-searchable) {
+        display: flex;
+        width: var(--bits-popover-anchor-width);
+        min-width: var(--bits-popover-anchor-width);
+        max-height: min(var(--select-content-max-height), var(--bits-popover-content-available-height));
+        outline: none;
+    }
+
+    :global(.select-command) {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .select-search {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        gap: var(--select-item-gap);
+        padding: 0 var(--space-4);
+        border-bottom: var(--border-width) solid var(--select-search-border);
+        color: var(--select-item-hint-text);
+    }
+
+    .select-search :global(svg) {
+        flex-shrink: 0;
+        width: var(--select-icon-size);
+        height: var(--select-icon-size);
+    }
+
+    .select-search :global(.select-search-input) {
+        flex: 1;
+        min-width: 0;
+        height: var(--select-item-min-height);
+        border: none;
+        background: transparent;
+        color: var(--select-item-text);
+        font-size: var(--select-search-size);
+        /* the field has the focus as long as the list is open */
+        outline: none;
+    }
+
+    .select-search :global(.select-search-input::placeholder) {
+        color: var(--select-item-hint-text);
+    }
+
+    :global(.select-list) {
+        padding: var(--select-content-padding);
+        overflow-y: auto;
+    }
+
+    :global(.select-list:empty) {
+        padding: 0;
+    }
+
     :global(.select-viewport) {
         padding: var(--select-content-padding);
     }
@@ -248,7 +407,8 @@
         outline: none;
     }
 
-    :global(.select-item[data-highlighted]) {
+    :global(.select-item[data-highlighted]),
+    :global(.select-list .select-item[data-selected]) {
         background: var(--select-item-bg-hover);
     }
 
