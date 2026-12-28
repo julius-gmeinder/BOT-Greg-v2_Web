@@ -21,6 +21,9 @@
     // the way to the configuration goes through it
     const onLogin = $derived(path === resolve("/login"));
 
+    // the login page knows where the user wanted to go
+    const loginUrl = $derived(`/login/discord${onLogin ? page.url.search : ""}`);
+
     const home = resolve("/(marketing)");
     const configuration = resolve("/configuration");
     const terms = resolve("/(marketing)/(legal)/terms");
@@ -60,11 +63,9 @@
             <ThemeToggle theme={currentTheme(theme)} />
             {#if profile}
                 <Profile {profile} />
-            {:else if !onLogin}
+            {:else}
                 <!-- an endpoint, not a page. Skips the login page, the button already says what happens -->
-                <Button variant="primary" icon={LogIn} href="/login/discord" data-sveltekit-reload size="s">
-                    Log in
-                </Button>
+                <Button variant="primary" icon={LogIn} href={loginUrl} data-sveltekit-reload size="s">Log in</Button>
             {/if}
         </div>
     </div>

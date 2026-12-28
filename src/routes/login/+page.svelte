@@ -1,9 +1,7 @@
 <script lang="ts">
-    import ExternalLink from "@lucide/svelte/icons/external-link";
     import LogIn from "@lucide/svelte/icons/log-in";
     import { onMount } from "svelte";
     import { refreshAll } from "$app/navigation";
-    import { resolve } from "$app/paths";
     import Island from "#lib/components/island.svelte";
     import PageMeta from "#lib/components/page-meta.svelte";
     import SiteHeader from "#lib/components/site-header.svelte";
@@ -23,51 +21,31 @@
 <SiteHeader profile={null} theme={data.theme} />
 <Island>
     <div class="login">
-        <h1>Log in to manage your servers</h1>
-        <p class="text">
-            Tell Greg where to post and which matches are worth it. You can set him up on every server you are an admin
-            of.
+        <h1>Your servers</h1>
+        <p>
+            Log in with Discord to manage your servers and configure Greg.<br />
+            Pick the channels, set the filters, and Greg does the rest.
         </p>
-        <div class="actions">
-            <Button variant="primary" icon={LogIn} href={data.loginUrl} data-sveltekit-reload>
-                Log in with Discord
-            </Button>
-            <Button icon={ExternalLink} href={data.inviteUrl} target="_blank" rel="noreferrer">Add to Discord</Button>
-        </div>
-        <p class="note">
-            Discord only shares your name, your avatar and the list of your servers. The login gives no access to your
-            messages. The details are in the <a href={resolve("/(marketing)/(legal)/privacy")}>Privacy Policy</a>.
-        </p>
+        <Button variant="primary" icon={LogIn} href={data.loginUrl} data-sveltekit-reload>Log in with Discord</Button>
     </div>
 </Island>
 
 <style>
+    /* same place as in the configuration, so the headline does not move after the login */
     .login {
-        --login-width: 32rem;
-        --login-gap: var(--space-4);
-        --login-muted: var(--color-text-muted);
+        --login-gap: var(--space-3);
 
         display: grid;
+        justify-items: start;
         gap: var(--login-gap);
-        max-width: var(--login-width);
+        max-width: var(--size-content);
         margin: 0 auto;
-        padding: var(--space-8) var(--space-4);
+        padding: var(--space-7) var(--space-4);
     }
 
-    .text {
-        color: var(--login-muted);
+    p {
+        margin-bottom: var(--space-3);
+        color: var(--color-text-muted);
         font-size: var(--font-size-l);
-    }
-
-    .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-3);
-    }
-
-    .note {
-        margin-top: var(--space-4);
-        color: var(--login-muted);
-        font-size: var(--font-size-s);
     }
 </style>
