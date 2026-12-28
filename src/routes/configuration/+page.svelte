@@ -63,13 +63,13 @@
 <style>
     .overview {
         --overview-gap: var(--space-5);
-        /* three columns at the full width */
+        /* two columns at the full width, three cut most names */
         --overview-card-min: 16rem;
 
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         gap: var(--overview-gap);
-        max-width: var(--size-content);
+        max-width: var(--size-config);
         margin: 0 auto;
         padding: var(--space-7) var(--space-4);
     }

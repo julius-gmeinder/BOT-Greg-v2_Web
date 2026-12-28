@@ -38,7 +38,7 @@
         display: grid;
         justify-items: start;
         gap: var(--login-gap);
-        max-width: var(--size-content);
+        max-width: var(--size-config);
         margin: 0 auto;
         padding: var(--space-7) var(--space-4);
     }
