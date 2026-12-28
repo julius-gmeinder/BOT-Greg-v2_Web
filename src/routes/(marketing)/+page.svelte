@@ -76,10 +76,6 @@
                     {/each}
                 </span>
             </h1>
-            <p>
-                Greg watches the schedule so you don't have to. He posts when a match starts, when it is late and how it
-                ended. He is not thrilled about it, but he does it.
-            </p>
             <div class="actions">
                 <Button variant="primary" icon={ExternalLink} href={data.inviteUrl} target="_blank" rel="noreferrer">
                     Add to Discord
@@ -165,7 +161,7 @@
     .pitch {
         display: grid;
         container-type: inline-size;
-        gap: var(--space-4);
+        gap: var(--space-7);
     }
 
     h1 {
