@@ -6,7 +6,7 @@
     import Combobox from "#lib/components/ui/combobox.svelte";
     import Select from "#lib/components/ui/select.svelte";
     import type { Suggestion } from "#lib/models/index.ts";
-    import { buildFilterName, tierNames } from "#lib/utils/filter.ts";
+    import { buildFilterTitle, tierNames } from "#lib/utils/filter.ts";
 
     type Props = {
         // after the filter got added
@@ -47,7 +47,7 @@
     });
     const empty = $derived(!team && !event && Object.values(fields).every((value) => value === ""));
     const preview = $derived(
-        buildFilterName({
+        buildFilterTitle({
             team: team || null,
             event: event || null,
             eventTier: fields.eventTier === "" ? null : Number(fields.eventTier),
@@ -88,37 +88,56 @@
         <input type="hidden" {name} {value} />
     {/each}
 
-    <p class="preview" role="status">
-        {#if empty}
-            Set at least one property.
-        {:else}
-            New filter: <strong>{preview}</strong>
-        {/if}
-    </p>
-
     <div class="submit">
+        <div class="preview" role="status">
+            <p class="preview-label">New filter</p>
+            <p class={["preview-name", { empty }]}>{empty ? "Set at least one property" : preview}</p>
+        </div>
         <Button type="submit" variant="primary" icon={Plus} disabled={empty} loading={adding}>Add filter</Button>
     </div>
 </form>
 
 <style>
     .filter-form {
-        --filter-form-preview-bg: var(--color-surface-subtle);
+        --filter-form-label-text: var(--color-text-muted);
+        --filter-form-label-size: var(--font-size-s);
+        --filter-form-name-weight: var(--font-weight-semibold);
+        --filter-form-empty-text: var(--color-text-muted);
 
         display: grid;
         gap: var(--space-4);
         min-width: 0;
     }
 
+    .submit {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-4);
+        margin-top: var(--space-2);
+    }
+
+    .submit > :global(.button) {
+        flex-shrink: 0;
+    }
+
+    /* label and value like the changes in the save dialog */
     .preview {
-        padding: var(--space-3);
-        border-radius: var(--radius-m);
-        background: var(--filter-form-preview-bg);
+        min-width: 0;
         overflow-wrap: anywhere;
     }
 
-    .submit {
-        display: flex;
-        justify-content: flex-end;
+    .preview-label {
+        color: var(--filter-form-label-text);
+        font-size: var(--filter-form-label-size);
+    }
+
+    .preview-name {
+        font-weight: var(--filter-form-name-weight);
+    }
+
+    .preview-name.empty {
+        color: var(--filter-form-empty-text);
+        font-weight: inherit;
     }
 </style>
