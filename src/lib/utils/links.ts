@@ -1,7 +1,13 @@
 export const communityUrl = "https://discord.gg/xBh6jbNjvT";
 export const topggUrl = "https://top.gg/bot/1290620623470465034";
+export const twitterUrl = "https://x.com/bot_greg_app";
 export const liquipediaUrl = "https://liquipedia.net/counterstrike/";
 export const vrsUrl = "https://github.com/ValveSoftware/counter-strike_regional_standings";
+export const repositoryUrls = {
+    bot: "https://github.com/julius-gmeinder/BOT-Greg-v2",
+    api: "https://github.com/julius-gmeinder/BOT-Greg-v2_API",
+    web: "https://github.com/julius-gmeinder/BOT-Greg-v2_Web",
+};
 
 const cdnUrl = "https://cdn.discordapp.com";
 
