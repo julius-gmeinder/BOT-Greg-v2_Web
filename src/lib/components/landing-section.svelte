@@ -63,7 +63,7 @@
         font-size: var(--landing-section-title-size);
     }
 
-    /* same columns as the intro, so the right side lines up with the message in it */
+    /* both sides together are as wide as the page, with a gap in between */
     @media (min-width: 52rem) {
         .landing-section {
             --landing-section-indent: var(--space-6);

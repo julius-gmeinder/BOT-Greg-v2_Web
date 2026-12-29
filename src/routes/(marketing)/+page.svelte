@@ -76,6 +76,8 @@
         /* the space the headline has. All big headings of the page have its size, also the ones in landing-section */
         --landing-title-space: 100cqi;
         --landing-title-size: clamp(var(--font-size-2xl), calc(var(--landing-title-space) * 0.072), 3.25rem);
+        /* the message has too much empty space if it is wider */
+        --landing-message-width: min(calc((100cqi - var(--space-7)) * 4 / 9), 27.5rem);
         --landing-word-gap: 0.25em;
         --landing-line-height: 0.09em;
         /* the angle of the letters. The ends of the line continue the first letter and the dot down to it */
@@ -297,14 +299,14 @@
 
     @media (min-width: 64rem) {
         .landing {
-            /* only its column of the intro */
+            /* there is a message next to it */
             --landing-title-space: calc((100cqi - var(--space-7)) * 5 / 9);
         }
 
         .intro {
             grid-template-rows: 1fr auto;
             column-gap: var(--space-7);
-            grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+            grid-template-columns: minmax(0, 1fr) var(--landing-message-width);
         }
     }
 </style>
