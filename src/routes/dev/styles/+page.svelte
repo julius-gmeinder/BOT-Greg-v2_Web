@@ -64,7 +64,7 @@
 </script>
 
 <svelte:head>
-    <title>Styles | Greg</title>
+    <title>Styles · BOT Greg</title>
 </svelte:head>
 
 <header class="top">

@@ -3,7 +3,7 @@
     import { communityUrl } from "#lib/utils/links.ts";
 </script>
 
-<PageMeta title="Terms of Service · Greg" description="The terms for using BOT Greg, the CS2 match alert bot." />
+<PageMeta title="Terms · BOT Greg" description="The terms for using BOT Greg, the CS2 match alert bot." />
 
 <h1>Terms of Service</h1>
 <i>Last Updated: 08.06.2025</i>

@@ -22,7 +22,7 @@
 </script>
 
 <PageMeta
-    title="Greg · CS2 match alerts for Discord"
+    title="BOT Greg · CS2 alerts"
     description="Greg is a Discord bot that posts CS2 match alerts, delays and results to your server, filtered by team, event, tier or rank."
 />
 

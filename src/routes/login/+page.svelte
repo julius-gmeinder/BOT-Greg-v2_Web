@@ -16,7 +16,7 @@
     });
 </script>
 
-<PageMeta title="Log in · Greg" description="Log in with Discord to set up Greg on your servers." />
+<PageMeta title="Log in · BOT Greg" description="Log in with Discord to set up Greg on your servers." />
 
 <SiteHeader profile={null} theme={data.theme} />
 <Island>
