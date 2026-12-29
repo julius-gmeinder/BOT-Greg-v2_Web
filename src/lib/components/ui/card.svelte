@@ -61,6 +61,7 @@
         --card-radius: var(--radius-l);
         --card-padding: var(--space-5);
         --card-gap: var(--space-4);
+        --card-header-min-height: var(--space-5);
         --card-title-size: var(--font-size-l);
         --card-description-text: var(--color-text-muted);
         --card-description-size: var(--font-size-s);
@@ -93,9 +94,11 @@
     .header {
         display: flex;
         flex-wrap: wrap;
-        align-items: flex-start;
+        align-items: center;
         justify-content: space-between;
         gap: var(--card-gap);
+        /* as high as a badge, so cards with and without one line up */
+        min-height: var(--card-header-min-height);
     }
 
     .heading {
@@ -142,6 +145,10 @@
         z-index: 1;
         display: flex;
         gap: var(--space-2);
+    }
+
+    .content {
+        flex: 1;
     }
 
     .content:empty {

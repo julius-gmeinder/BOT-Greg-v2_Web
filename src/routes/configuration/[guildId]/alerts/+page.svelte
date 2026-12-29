@@ -1,6 +1,7 @@
 <script lang="ts">
     import ChannelMention from "#lib/components/channel-mention.svelte";
     import ChannelSetting from "#lib/components/channel-setting.svelte";
+    import NextMatch from "#lib/components/next-match.svelte";
     import PageHeader from "#lib/components/page-header.svelte";
     import SaveBar from "#lib/components/save-bar.svelte";
     import { buildDiff } from "#lib/utils/diff.ts";
@@ -49,7 +50,12 @@
         savedChannelId={data.matchChannelId}
         bind:enabled={matchOn}
         bind:channelId={matchChannel}
-    />
+    >
+        <!-- about the saved alerts, not about unsaved changes -->
+        {#if data.matchState === "on"}
+            <NextMatch preview={data.preview} alert="match" />
+        {/if}
+    </ChannelSetting>
     <ChannelSetting
         title="Result alerts"
         description="A message when a match is over"
@@ -57,7 +63,12 @@
         savedChannelId={data.resultChannelId}
         bind:enabled={resultOn}
         bind:channelId={resultChannel}
-    />
+    >
+        <!-- about the saved alerts, not about unsaved changes -->
+        {#if data.resultState === "on"}
+            <NextMatch preview={data.preview} alert="result" />
+        {/if}
+    </ChannelSetting>
     <SaveBar
         {diff}
         action="?/save"

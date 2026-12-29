@@ -5,6 +5,7 @@ import { addFilter, deleteFilters, getFilters } from "./filters.ts";
 import { getKnownGuildIds, resetGuild } from "./guilds.ts";
 import { addRoleLink, deleteRoleLink, getRoleLinksTree } from "./role-links.ts";
 import { getGregRoleIds } from "./roles.ts";
+import { getMatches } from "./schedule.ts";
 import { getSettings, setSettings } from "./settings.ts";
 
 vi.mock("$app/env/private", () => ({ API_BASE: "http://api.test/" }));
@@ -37,6 +38,7 @@ describe("api endpoints", () => {
         [() => getSettings("1"), "GET", "Settings?guildDiscordId=1", undefined],
         [() => getGregRoleIds("1"), "GET", "Roles?guildDiscordId=1", undefined],
         [() => getRoleLinksTree("1"), "GET", "RoleLinks/tree?guildDiscordId=1", undefined],
+        [() => getMatches("1"), "GET", "Schedule/matches?guildDiscordId=1", undefined],
         [() => getSuggestions("events", "a b"), "GET", "Autocomplete/events?input=a+b", undefined],
         [() => resetGuild("1"), "PUT", "Guilds/reset?guildDiscordId=1", undefined],
         [() => getKnownGuildIds(["1", "2"]), "POST", "Guilds/known", ["1", "2"]],
@@ -80,10 +82,29 @@ describe("api endpoints", () => {
     });
 
     it("maps the filters", async () => {
-        const filter = { id: "f", nr: 1, roleDiscordId: null, ...props };
+        const filter = { id: "f", nr: 1, roleDiscordId: null, eventEnded: false, ...props };
         fetchMock.mockResolvedValue(Response.json([{ ...filter, eventTierString: "Major" }]));
 
         expect(await getFilters("1")).toEqual([filter]);
+    });
+
+    it("maps the matches, times without an offset are utc", async () => {
+        const base = {
+            matchId: "m",
+            teamX: { name: "NaVi", players: [] },
+            teamY: null,
+            isLive: false,
+            eventName: "Major",
+        };
+        fetchMock.mockResolvedValue(
+            Response.json([
+                { ...base, dateTime: "2026-01-01T18:00:00" },
+                { ...base, dateTime: "2026-01-01T18:00:00Z" },
+            ]),
+        );
+
+        const match = { teamX: "NaVi", teamY: null, event: "Major", startsAt: "2026-01-01T18:00:00Z", isLive: false };
+        expect(await getMatches("1")).toEqual([match, match]);
     });
 
     it("does not call the api for an empty guild list", async () => {

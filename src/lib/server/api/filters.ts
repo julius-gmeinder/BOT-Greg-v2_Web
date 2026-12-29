@@ -4,10 +4,11 @@ import { getFromApi, sendToApi } from "./request.ts";
 export async function getFilters(guildId: string): Promise<Filter[]> {
     const filters = await getFromApi<Filter[]>("api/Filters", { guildDiscordId: guildId });
 
-    return filters.map(({ id, nr, roleDiscordId, team, event, eventTier, vrsRank, hltvCoverage }) => ({
+    return filters.map(({ id, nr, roleDiscordId, eventEnded, team, event, eventTier, vrsRank, hltvCoverage }) => ({
         id,
         nr,
         roleDiscordId,
+        eventEnded,
         team,
         event,
         eventTier,

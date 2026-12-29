@@ -171,6 +171,12 @@
     --color-danger-hover: var(--red-400);
     --color-on-danger: var(--red-950);
 
+    /* an embed in discord, taken from its light and dark theme */
+    --color-embed-bg: light-dark(#ffffff, #242429);
+    --color-embed-border: light-dark(#dcdce0, #323237);
+    --color-embed-text: light-dark(#2f3035, #efeff1);
+    --color-embed-text-muted: light-dark(#5c5d67, #abacb2);
+    --color-embed-time-bg: light-dark(#e9e9ec, #36363c);
     /* the embeds of the bot, see its colorUtils */
     --color-alert-start: var(--amber-500);
     --color-alert-delay: #fb5518;

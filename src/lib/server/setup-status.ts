@@ -1,22 +1,17 @@
-import type { AlertConfig, Channel, GuildSettings, Member, Role } from "#lib/models/index.ts";
+import type { AlertConfig, Channel, Filter, GuildSettings, Member, Role } from "#lib/models/index.ts";
+import { buildFilterTitle } from "#lib/utils/filter.ts";
 import { canManageRoles, isAboveRoles } from "./discord/permissions.ts";
 
 export type StatusItem = {
-    id: "matchAlerts" | "resultAlerts" | "paused" | "filters" | "roleManagement";
+    id: string;
     title: string;
+    // shown after the title
+    channel?: string;
+    hint: string;
     // the config page that changes it
     page: "alerts" | "filters" | "settings";
-    // neutral = off by choice, not a problem
-    state: "ok" | "neutral" | "problem";
-    // channel null = deleted in discord
-    value: string | { channel: string | null };
-    hint?: string;
-};
-
-export type SetupStatus = {
-    summary: string;
-    problems: number;
-    items: StatusItem[];
+    // hint = worth knowing, but nothing is broken
+    type: "problem" | "hint";
 };
 
 export type SetupInput = {
@@ -24,109 +19,126 @@ export type SetupInput = {
     config: AlertConfig;
     channels: Channel[];
     settings: GuildSettings;
-    filterCount: number;
+    filters: Filter[];
     roles: Role[];
     member: Member;
     gregRoleIds: string[];
 };
 
-type Status = Pick<StatusItem, "state" | "value" | "hint">;
+// everything the user should look at, problems first. Something that is off by choice is not part of it
+export function getSetupStatus(input: SetupInput): StatusItem[] {
+    return [...getAlertProblems(input), ...getRoleProblems(input), ...getFilterItems(input)];
+}
 
-export function getSetupStatus(input: SetupInput): SetupStatus {
-    const { config, channels, settings } = input;
-    const items: StatusItem[] = [
-        {
-            id: "matchAlerts",
-            title: "Match alerts",
-            page: "alerts",
-            ...getChannelStatus(config.matchAlertChannelDiscordId, channels),
-        },
-        {
-            id: "resultAlerts",
-            title: "Result alerts",
-            page: "alerts",
-            ...getChannelStatus(config.resultAlertChannelDiscordId, channels),
-        },
-        {
-            id: "paused",
-            title: "Alerts paused",
-            page: "settings",
-            ...(settings.alertsPaused
-                ? { state: "problem", value: "Paused", hint: "Greg doesnt send any alerts right now" }
-                : { state: "ok", value: "Not paused" }),
-        },
-        { id: "filters", title: "Filters", page: "filters", ...getFilterStatus(input.filterCount) },
-        { id: "roleManagement", title: "Role management", page: "settings", ...getRoleStatus(input) },
-    ];
+function getAlertProblems({ config, channels, settings }: SetupInput): StatusItem[] {
+    const { matchAlertChannelDiscordId, resultAlertChannelDiscordId } = config;
 
-    // nothing gets sent at all, one problem for both and not one each
-    if (config.matchAlertChannelDiscordId === null && config.resultAlertChannelDiscordId === null) {
-        items[0] = {
-            ...items[0],
-            state: "problem",
-            hint: "Both alerts are off, so Greg posts nothing. Pick a channel to get started",
-        };
+    // nothing gets sent at all, so this is the only thing that matters
+    if (matchAlertChannelDiscordId === null && resultAlertChannelDiscordId === null) {
+        return [
+            {
+                id: "alertsOff",
+                title: "Both alerts are off",
+                hint: "Greg posts nothing. Pick a channel to get started",
+                page: "alerts",
+                type: "problem",
+            },
+        ];
     }
 
-    const problems = items.filter((item) => item.state === "problem").length;
+    const items = [
+        ...getChannelProblems("match alerts", matchAlertChannelDiscordId, channels),
+        ...getChannelProblems("result alerts", resultAlertChannelDiscordId, channels),
+    ];
 
-    return { summary: getSummary(problems), problems, items };
+    if (settings.alertsPaused) {
+        items.push({
+            id: "paused",
+            title: "Alerts are paused",
+            hint: "Greg doesnt send any alerts right now",
+            page: "settings",
+            type: "problem",
+        });
+    }
+
+    return items;
 }
 
-function getSummary(problems: number): string {
-    if (problems === 0) return "Everything is set up";
-
-    return problems === 1 ? "1 thing needs your attention" : `${problems} things need your attention`;
-}
-
-function getChannelStatus(channelId: string | null, channels: Channel[]): Status {
-    if (channelId === null) return { state: "neutral", value: "Off" };
+function getChannelProblems(alerts: string, channelId: string | null, channels: Channel[]): StatusItem[] {
+    if (channelId === null) return [];
 
     const channel = channels.find((entry) => entry.id === channelId);
 
     if (!channel) {
-        return { state: "problem", value: { channel: null }, hint: "The channel was deleted, pick another one" };
+        return [
+            {
+                id: `${alerts} channel`,
+                title: `The channel for ${alerts} was deleted`,
+                hint: "Pick another one",
+                page: "alerts",
+                type: "problem",
+            },
+        ];
     }
 
-    if (!channel.canSend) {
-        return { state: "problem", value: { channel: channel.name }, hint: "Greg cant send messages in this channel" };
-    }
+    if (channel.canSend) return [];
 
-    return { state: "ok", value: { channel: channel.name } };
+    return [
+        {
+            id: `${alerts} channel`,
+            title: `Greg cant send ${alerts} in`,
+            channel: channel.name,
+            hint: "Give him access to the channel in Discord, or pick another one",
+            page: "alerts",
+            type: "problem",
+        },
+    ];
 }
 
-function getFilterStatus(count: number): Status {
-    if (count === 0) return { state: "neutral", value: "No filters: alerts for every match" };
+function getRoleProblems({ guildId, config, settings, roles, member, gregRoleIds }: SetupInput): StatusItem[] {
+    if (!settings.roleManagement) return [];
 
-    return { state: "ok", value: count === 1 ? "1 filter" : `${count} filters` };
-}
-
-function getRoleStatus({ guildId, config, settings, roles, member, gregRoleIds }: SetupInput): Status {
-    if (!settings.roleManagement) return { state: "neutral", value: "Off" };
-
+    const build = (title: string, hint: string): StatusItem[] => [
+        { id: "roles", title, hint, page: "settings", type: "problem" },
+    ];
     const existing = new Set(roles.map((role) => role.id));
+
     // an enabled role management always has an alert role
-    const missing = config.alertRoleDiscordId === null || gregRoleIds.some((id) => !existing.has(id));
+    if (config.alertRoleDiscordId === null || gregRoleIds.some((id) => !existing.has(id)))
+        return build("Roles of Greg are missing in Discord", "Turn role management off and on again to recreate them");
 
-    if (missing) {
-        return {
-            state: "problem",
-            value: "Roles missing in Discord",
-            hint: "Turn role management off and on again to recreate them",
-        };
+    if (!canManageRoles(member, roles, guildId))
+        return build("Greg cant manage roles", "Give Greg the Manage Roles permission");
+
+    if (!isAboveRoles(member, roles, gregRoleIds))
+        return build(
+            "Greg cant manage his roles",
+            "Move the role of Greg above his other roles in your server settings",
+        );
+
+    return [];
+}
+
+function getFilterItems({ filters }: SetupInput): StatusItem[] {
+    if (filters.length > 0) {
+        return filters
+            .filter((filter) => filter.eventEnded)
+            .map((filter) => ({
+                id: filter.id,
+                title: `Filter "${buildFilterTitle(filter)}": the event is over`,
+                hint: "It doesnt find any matches anymore, you can delete it",
+                page: "filters",
+                type: "problem",
+            }));
     }
 
-    if (!canManageRoles(member, roles, guildId)) {
-        return { state: "problem", value: "Greg cant manage roles", hint: "Give Greg the Manage Roles permission" };
-    }
-
-    if (!isAboveRoles(member, roles, gregRoleIds)) {
-        return {
-            state: "problem",
-            value: "Greg cant manage his roles",
-            hint: "Move the role of Greg above his other roles in your server settings",
-        };
-    }
-
-    return { state: "ok", value: "On" };
+    return [
+        {
+            id: "noFilters",
+            title: "You have no filters",
+            hint: "Greg posts every match. Add a filter to get fewer alerts",
+            page: "filters",
+            type: "hint",
+        },
+    ];
 }

@@ -62,7 +62,7 @@ const on: GuildSettings = { ...off, roleManagement: true };
 const props: FilterProps = { team: null, event: null, eventTier: 0, vrsRank: null, hltvCoverage: null };
 
 function filter(id: string, roleDiscordId: string | null = null): Filter {
-    return { ...props, id, nr: Number(id), roleDiscordId };
+    return { ...props, id, nr: Number(id), roleDiscordId, eventEnded: false };
 }
 
 function role(id: string, isBooster = false): Role {

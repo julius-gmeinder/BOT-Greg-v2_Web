@@ -1,7 +1,7 @@
 <script lang="ts">
+    import type { Snippet } from "svelte";
     import ChannelMention from "#lib/components/channel-mention.svelte";
     import Card from "#lib/components/ui/card.svelte";
-    import Notice from "#lib/components/ui/notice.svelte";
     import Select from "#lib/components/ui/select.svelte";
     import Switch from "#lib/components/ui/switch.svelte";
     import type { Channel } from "#lib/models/index.ts";
@@ -14,6 +14,8 @@
         enabled: boolean;
         // "" = nothing selected
         channelId: string;
+        // below the channel, only while the alerts are on
+        children?: Snippet;
     };
 
     let {
@@ -23,12 +25,19 @@
         savedChannelId,
         enabled = $bindable(),
         channelId = $bindable(),
+        children,
     }: Props = $props();
 
     const cantSend = "Greg cant send messages here";
 
     const channel = $derived(channels.find((entry) => entry.id === channelId));
-    const missing = $derived(channelId !== "" && !channel);
+    const error = $derived.by(() => {
+        if (channelId === "") return "Pick a channel, or switch these alerts off";
+        if (!channel) return "This channel doesnt exist anymore, pick another one";
+        if (!channel.canSend) return `${cantSend}. Give him access in Discord, or pick another channel`;
+
+        return undefined;
+    });
 
     const options = $derived.by(() => {
         const list = channels.map((entry) => ({
@@ -56,20 +65,13 @@
                 {options}
                 searchable
                 bind:value={channelId}
-                error={channelId === "" ? "Pick a channel, or switch these alerts off" : undefined}
+                {error}
             >
                 {#snippet text(option: { value: string })}
                     <ChannelMention name={channels.find((entry) => entry.id === option.value)?.name ?? null} />
                 {/snippet}
             </Select>
-            {#if missing}
-                <Notice variant="warning">This channel doesnt exist anymore. Pick another one.</Notice>
-            {:else if channel && !channel.canSend}
-                <Notice variant="warning">
-                    Greg cant send messages in <ChannelMention name={channel.name} />. Give him access to the channel in
-                    Discord, or pick another one.
-                </Notice>
-            {/if}
+            {@render children?.()}
         {/if}
     </div>
 </Card>

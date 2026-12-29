@@ -1,3 +1,4 @@
+import type { GuildSettings } from "#lib/models/index.ts";
 import { getAlertConfig } from "./api/alerts.ts";
 import { getFilters } from "./api/filters.ts";
 import { getSettings } from "./api/settings.ts";
@@ -10,6 +11,12 @@ export type GuildSummary = {
     filterCount: number;
 };
 
+export function getAlertState(channelId: string | null, settings: GuildSettings): AlertState {
+    if (channelId === null) return "off";
+
+    return settings.alertsPaused ? "paused" : "on";
+}
+
 // only what the api knows. Discord would be more requests per server, the dashboard checks the channels.
 // null = could not be loaded, one server must not break the list of all of them
 export async function getGuildSummary(guildId: string): Promise<GuildSummary | null> {
@@ -20,15 +27,9 @@ export async function getGuildSummary(guildId: string): Promise<GuildSummary | n
             getFilters(guildId),
         ]);
 
-        const getState = (channelId: string | null): AlertState => {
-            if (channelId === null) return "off";
-
-            return settings.alertsPaused ? "paused" : "on";
-        };
-
         return {
-            matchAlerts: getState(config.matchAlertChannelDiscordId),
-            resultAlerts: getState(config.resultAlertChannelDiscordId),
+            matchAlerts: getAlertState(config.matchAlertChannelDiscordId, settings),
+            resultAlerts: getAlertState(config.resultAlertChannelDiscordId, settings),
             filterCount: filters.length,
         };
     } catch {

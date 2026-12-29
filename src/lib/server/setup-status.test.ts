@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Role } from "#lib/models/index.ts";
+import type { Filter, Role } from "#lib/models/index.ts";
 import { getSetupStatus, type SetupInput } from "./setup-status.ts";
 
 const role = (id: string, position: number, permissions = "0"): Role => ({
@@ -13,6 +13,18 @@ const role = (id: string, position: number, permissions = "0"): Role => ({
 
 const manageRoles = String(1n << 28n);
 const roles = [role("guild", 0), role("greg", 5, manageRoles), role("alert", 1)];
+
+const filter = (event: string, eventEnded: boolean): Filter => ({
+    id: event,
+    nr: 1,
+    roleDiscordId: null,
+    eventEnded,
+    team: null,
+    event,
+    eventTier: null,
+    vrsRank: null,
+    hltvCoverage: null,
+});
 
 function input(changes: Partial<SetupInput> = {}): SetupInput {
     return {
@@ -29,7 +41,7 @@ function input(changes: Partial<SetupInput> = {}): SetupInput {
             censorResults: false,
             roleManagement: true,
         },
-        filterCount: 2,
+        filters: [filter("Major", false)],
         roles,
         member: { userId: "bot", roleIds: ["greg"] },
         gregRoleIds: ["alert"],
@@ -37,8 +49,8 @@ function input(changes: Partial<SetupInput> = {}): SetupInput {
     };
 }
 
-function item(data: SetupInput, id: string) {
-    return getSetupStatus(data).items.find((entry) => entry.id === id);
+function titles(changes: Partial<SetupInput> = {}) {
+    return getSetupStatus(input(changes)).map((item) => item.title);
 }
 
 function channels(match: string | null, result: string | null): Partial<SetupInput> {
@@ -52,39 +64,52 @@ function channels(match: string | null, result: string | null): Partial<SetupInp
 }
 
 describe("getSetupStatus", () => {
-    it("is set up, off by choice is no problem", () => {
-        const status = getSetupStatus(input({ filterCount: 0 }));
-
-        expect(status).toMatchObject({ summary: "Everything is set up", problems: 0 });
-        expect(item(input(), "resultAlerts")).toMatchObject({ state: "neutral", value: "Off" });
+    it("is empty if everything works, off by choice is no problem", () => {
+        // the result alerts are off
+        expect(titles()).toEqual([]);
+        expect(titles({ settings: { ...input().settings, roleManagement: false } })).toEqual([]);
     });
 
-    it("counts both alerts off once", () => {
-        const data = input(channels(null, null));
+    it("has both alerts off once, even if they are paused too", () => {
+        const settings = { ...input().settings, alertsPaused: true };
 
-        expect(getSetupStatus(data).summary).toBe("1 thing needs your attention");
-        expect(item(data, "matchAlerts")?.state).toBe("problem");
+        expect(titles({ ...channels(null, null), settings })).toEqual(["Both alerts are off"]);
     });
 
-    it("marks missing channels, channels without permission and paused alerts", () => {
-        const data = input({ ...channels("999", "2"), settings: { ...input().settings, alertsPaused: true } });
+    it("has missing channels, channels without permission and paused alerts", () => {
+        const changes = { ...channels("999", "2"), settings: { ...input().settings, alertsPaused: true } };
 
-        expect(item(data, "matchAlerts")?.value).toEqual({ channel: null });
-        expect(item(data, "resultAlerts")).toMatchObject({ state: "problem", value: { channel: "locked" } });
-        expect(getSetupStatus(data).summary).toBe("3 things need your attention");
+        expect(titles(changes)).toEqual([
+            "The channel for match alerts was deleted",
+            "Greg cant send result alerts in",
+            "Alerts are paused",
+        ]);
+        expect(getSetupStatus(input(changes))[1].channel).toBe("locked");
+    });
+
+    it("has no filters as a hint, after the problems", () => {
+        const items = getSetupStatus(input({ ...channels(null, null), filters: [] }));
+
+        expect(items.map((item) => item.type)).toEqual(["problem", "hint"]);
+    });
+
+    it("has filters with an event that is over", () => {
+        const filters = [filter("Major", false), filter("IEM Katowice", true)];
+
+        expect(titles({ filters })).toEqual(['Filter "IEM Katowice": the event is over']);
     });
 
     it.each([
-        [{ gregRoleIds: ["gone"] }, "Roles missing in Discord"],
+        [{ gregRoleIds: ["gone"] }, "Roles of Greg are missing in Discord"],
         [{ member: { userId: "bot", roleIds: [] } }, "Greg cant manage roles"],
         [{ roles: [role("guild", 0), role("greg", 1, manageRoles), role("alert", 3)] }, "Greg cant manage his roles"],
-    ])("finds broken roles (%#)", (changes, value) => {
-        expect(item(input(changes), "roleManagement")).toMatchObject({ state: "problem", value });
+    ])("finds broken roles (%#)", (changes, title) => {
+        expect(titles(changes)).toEqual([title]);
     });
 
     it("ignores roles while the role management is off", () => {
-        const data = input({ settings: { ...input().settings, roleManagement: false }, gregRoleIds: ["gone"] });
+        const settings = { ...input().settings, roleManagement: false };
 
-        expect(item(data, "roleManagement")).toMatchObject({ state: "neutral", value: "Off" });
+        expect(titles({ settings, gregRoleIds: ["gone"] })).toEqual([]);
     });
 });
