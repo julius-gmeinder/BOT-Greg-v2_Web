@@ -32,7 +32,7 @@
     // the bot, then the legal pages, with space in between
     const groups = $derived([
         [
-            { label: "Features", href: home, current: path === home },
+            { label: "Home", href: home, current: path === home },
             { label: "Configuration", href: configuration, current: path.startsWith(configuration) || onLogin },
         ],
         [
