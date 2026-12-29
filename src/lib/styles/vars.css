@@ -154,7 +154,7 @@
     --color-accent-soft: light-dark(var(--amber-100), var(--amber-900));
     /* the check of the active row in a list */
     --color-selected: var(--color-accent-border);
-    /* second accent, for everything that is not the brand or the main action: secondary buttons, links, switches, focus */
+    /* second accent, for everything that is not the brand or the main action: secondary buttons, links, focus */
     --color-accent-alt: var(--sky-400);
     --color-accent-alt-hover: light-dark(var(--sky-500), var(--sky-300));
     --color-accent-alt-text: var(--sky-950);
