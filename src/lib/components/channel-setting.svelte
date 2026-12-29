@@ -48,7 +48,7 @@
 
         // a deleted channel stays in the list, otherwise the select would look empty
         if (savedChannelId !== null && !channels.some((entry) => entry.id === savedChannelId)) {
-            list.unshift({ value: savedChannelId, label: "Deleted channel", hint: "Deleted in Discord" });
+            list.unshift({ value: savedChannelId, label: "deleted channel", hint: "Deleted in Discord" });
         }
 
         return list;

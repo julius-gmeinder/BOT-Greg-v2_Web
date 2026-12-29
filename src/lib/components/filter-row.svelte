@@ -26,7 +26,7 @@
                     <span>
                         <span class="visually-hidden">Role: </span>
                         {#if filter.role === "missing"}
-                            <RoleMention name="Deleted role" missing />
+                            <RoleMention name="deleted role" missing />
                         {:else}
                             <RoleMention name={filter.role.name} color={filter.role.color} />
                         {/if}

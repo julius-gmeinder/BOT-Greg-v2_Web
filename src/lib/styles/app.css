@@ -1,4 +1,6 @@
 @import "@fontsource-variable/rubik/wght.css";
+/* only for deleted channels and roles, gets loaded when one is on the page */
+@import "@fontsource-variable/rubik/wght-italic.css";
 @import "@fontsource-variable/jetbrains-mono/wght.css";
 @import "@fontsource/chakra-petch/600-italic.css";
 @import "@fontsource/chakra-petch/700-italic.css";

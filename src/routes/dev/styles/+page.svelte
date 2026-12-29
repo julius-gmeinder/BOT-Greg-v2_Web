@@ -175,7 +175,7 @@
             <div class="row">
                 <RoleMention name="Role of Greg" color={0xfbac18} />
                 <RoleMention name="Other role" />
-                <RoleMention name="Deleted role" missing />
+                <RoleMention name="deleted role" missing />
             </div>
 
             <h3>Channel mention</h3>

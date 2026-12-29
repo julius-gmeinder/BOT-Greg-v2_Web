@@ -413,8 +413,11 @@
     }
 
     .select-item-text {
-        display: grid;
+        display: flex;
         flex: 1;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: var(--space-1) var(--space-2);
         min-width: 0;
         overflow-wrap: anywhere;
     }
