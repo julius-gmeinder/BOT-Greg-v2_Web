@@ -4,6 +4,7 @@
     import SlidersHorizontal from "~icons/ph/sliders-horizontal-bold";
     import { resolve } from "$app/paths";
     import AlertPreview from "#lib/components/alert-preview.svelte";
+    import CommunitySection from "#lib/components/community-section.svelte";
     import FeatureOverview from "#lib/components/feature-overview.svelte";
     import PageMeta from "#lib/components/page-meta.svelte";
     import { createSlideshow } from "#lib/components/slideshow.svelte.ts";
@@ -64,6 +65,7 @@
     </section>
 
     <FeatureOverview />
+    <CommunitySection />
 </div>
 
 <style>
