@@ -145,7 +145,7 @@
                         <Command.List id="{id}-list" class="select-list" aria-label={label}>
                             {#each found as option (option.value)}
                                 <Command.Item
-                                    class="select-item"
+                                    class={["select-item", { "select-item-current": option.value === value }]}
                                     value={option.value}
                                     onSelect={() => pick(option.value)}
                                 >
@@ -176,7 +176,11 @@
                 <Select.Content class="select-content" sideOffset={4} collisionPadding={8}>
                     <Select.Viewport class="select-viewport">
                         {#each options as option (option.value)}
-                            <Select.Item class="select-item" value={option.value} label={option.label}>
+                            <Select.Item
+                                class={["select-item", { "select-item-current": option.value === value }]}
+                                value={option.value}
+                                label={option.label}
+                            >
                                 {#snippet children({ selected: isSelected })}
                                     {@render itemContent(option, isSelected)}
                                 {/snippet}
@@ -205,14 +209,15 @@
         --select-content-radius: var(--radius-l);
         --select-content-shadow: var(--shadow-popup);
         --select-content-max-height: var(--size-popup-max);
-        --select-content-padding: var(--space-1);
-        --select-item-bg-hover: var(--color-surface-hover);
+        --select-item-bg-current: var(--color-surface-subtle);
+        /* one step more than the current one, so it is visible there too */
+        --select-item-bg-hover: var(--color-surface-active);
+        --select-item-check: var(--color-selected);
         --select-item-text: var(--color-text);
         --select-item-hint-text: var(--color-text-muted);
         --select-item-hint-size: var(--font-size-s);
         --select-item-min-height: var(--size-control-m);
-        --select-item-padding: var(--space-2) var(--space-3);
-        --select-item-radius: var(--radius-s);
+        --select-item-padding: var(--space-2) var(--space-4);
         --select-item-gap: var(--space-2);
         --select-icon-size: var(--size-icon-m);
         --select-search-border: var(--color-border);
@@ -381,16 +386,7 @@
     }
 
     :global(.select-list) {
-        padding: var(--select-content-padding);
         overflow-y: auto;
-    }
-
-    :global(.select-list:empty) {
-        padding: 0;
-    }
-
-    :global(.select-viewport) {
-        padding: var(--select-content-padding);
     }
 
     :global(.select-item) {
@@ -399,12 +395,15 @@
         gap: var(--select-item-gap);
         min-height: var(--select-item-min-height);
         padding: var(--select-item-padding);
-        border-radius: var(--select-item-radius);
         color: var(--select-item-text);
         line-height: var(--line-height-tight);
         cursor: pointer;
         user-select: none;
         outline: none;
+    }
+
+    :global(.select-item-current) {
+        background: var(--select-item-bg-current);
     }
 
     :global(.select-item[data-highlighted]),
@@ -431,6 +430,7 @@
         display: inline-flex;
         flex-shrink: 0;
         width: var(--select-icon-size);
+        color: var(--select-item-check);
     }
 
     .select-item-check :global(svg) {
