@@ -12,7 +12,7 @@
             <li><a href={topggUrl} target="_blank" rel="external noreferrer">top.gg</a></li>
         </ul>
     </nav>
-    <p>Powered by <a href={liquipediaUrl} target="_blank" rel="external noreferrer">Liquipedia</a></p>
+    <a class="source" href={liquipediaUrl} target="_blank" rel="external noreferrer">Powered by Liquipedia</a>
 </footer>
 
 <style>
@@ -43,9 +43,7 @@
         font-size: var(--font-size-s);
     }
 
-    p {
+    .source {
         margin-left: auto;
-        color: var(--color-text-muted);
-        font-size: var(--font-size-s);
     }
 </style>
