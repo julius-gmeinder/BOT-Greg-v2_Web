@@ -160,7 +160,6 @@
             <div class="row">
                 <Badge>neutral</Badge>
                 <Badge variant="accent">accent</Badge>
-                <Badge variant="success">success</Badge>
                 <Badge variant="warning">warning</Badge>
                 <Badge variant="danger">danger</Badge>
             </div>
