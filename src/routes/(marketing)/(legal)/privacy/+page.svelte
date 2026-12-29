@@ -2,7 +2,7 @@
     import PageMeta from "#lib/components/page-meta.svelte";
 </script>
 
-<PageMeta title="Privacy Policy · Greg" description="What BOT Greg and this website collect, store and share." />
+<PageMeta title="Privacy · BOT Greg" description="What BOT Greg and this website collect, store and share." />
 
 <h1>Privacy Policy</h1>
 <i>Last Updated: 08.06.2025</i>

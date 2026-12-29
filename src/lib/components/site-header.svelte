@@ -1,5 +1,5 @@
 <script lang="ts">
-    import LogIn from "@lucide/svelte/icons/log-in";
+    import LogIn from "~icons/ph/sign-in-bold";
     import { resolve } from "$app/paths";
     import { page } from "$app/state";
     import Brand from "#lib/components/brand.svelte";
@@ -32,8 +32,8 @@
     // the bot, then the legal pages, with space in between
     const groups = $derived([
         [
-            { label: "Features", href: home, current: path === home },
-            { label: "Configuration", href: configuration, current: path.startsWith(configuration) || onLogin },
+            { label: "Home", href: home, current: path === home },
+            { label: "Config", href: configuration, current: path.startsWith(configuration) || onLogin },
         ],
         [
             { label: "Terms", href: terms, current: path === terms },

@@ -12,6 +12,8 @@ export type Filter = FilterProps & {
     nr: number;
     // null if the role management is disabled
     roleDiscordId: string | null;
+    // the event is over, so the filter cant match anymore
+    eventEnded: boolean;
 };
 
 // name is shown (has emojis), value is saved

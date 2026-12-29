@@ -1,7 +1,7 @@
 <script lang="ts">
-    import CircleCheck from "@lucide/svelte/icons/circle-check";
-    import OctagonAlert from "@lucide/svelte/icons/octagon-alert";
-    import X from "@lucide/svelte/icons/x";
+    import CircleCheck from "~icons/ph/check-circle-bold";
+    import OctagonAlert from "~icons/ph/warning-octagon-bold";
+    import X from "~icons/ph/x-bold";
     import { dismissToast, startToastTimer, stopToastTimer, toasts } from "./toast.svelte.ts";
 </script>
 

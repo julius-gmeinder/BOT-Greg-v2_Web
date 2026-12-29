@@ -2,7 +2,10 @@ import { fail } from "@sveltejs/kit";
 import { getAlertConfig, setAlertConfig } from "#lib/server/api/alerts.ts";
 import type { AlertConfigChange } from "#lib/models/index.ts";
 import { requireAdmin } from "#lib/server/access.ts";
+import { getSettings } from "#lib/server/api/settings.ts";
 import { getTextChannels } from "#lib/server/discord/channels.ts";
+import { getAlertState } from "#lib/server/guild-summary.ts";
+import { getMatchPreview } from "#lib/server/match-preview.ts";
 import { validateAlertConfig } from "#lib/server/validators/alert-config.ts";
 import type { Actions, PageServerLoad } from "./$types";
 
@@ -10,9 +13,18 @@ export const load: PageServerLoad = async (event) => {
     const { guildId } = event.params;
     await requireAdmin(event, guildId);
 
-    const [channels, config] = await Promise.all([getTextChannels(guildId), getAlertConfig(guildId)]);
+    // not awaited, it is streamed after the rest of the page
+    const preview = getMatchPreview(guildId);
+    const [channels, config, settings] = await Promise.all([
+        getTextChannels(guildId),
+        getAlertConfig(guildId),
+        getSettings(guildId),
+    ]);
 
     return {
+        preview,
+        matchState: getAlertState(config.matchAlertChannelDiscordId, settings),
+        resultState: getAlertState(config.resultAlertChannelDiscordId, settings),
         channels,
         matchChannelId: config.matchAlertChannelDiscordId,
         resultChannelId: config.resultAlertChannelDiscordId,

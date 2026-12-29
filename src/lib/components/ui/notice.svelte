@@ -1,7 +1,7 @@
 <script lang="ts">
-    import Info from "@lucide/svelte/icons/info";
-    import OctagonAlert from "@lucide/svelte/icons/octagon-alert";
-    import TriangleAlert from "@lucide/svelte/icons/triangle-alert";
+    import Info from "~icons/ph/info-bold";
+    import OctagonAlert from "~icons/ph/warning-octagon-bold";
+    import TriangleAlert from "~icons/ph/warning-bold";
     import type { Snippet } from "svelte";
 
     type Props = {

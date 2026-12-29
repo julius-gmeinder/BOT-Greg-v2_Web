@@ -31,10 +31,8 @@
     --stone-850: #232221;
     --stone-900: #1a1a19;
     --stone-950: #151514;
-    --green-100: #e2f2e7;
     --green-300: #85d6a1;
     --green-800: #17602f;
-    --green-950: #14291b;
     --red-100: #fde8e8;
     --red-400: #ff7a7a;
     /* the error color of the bot, see its colorUtils */
@@ -96,7 +94,8 @@
     --size-popup-max: 18rem;
     --size-tooltip-max: 16rem;
     --size-toast: 22rem;
-    --size-content: 60rem;
+    /* start page and footer, the headline and the message need the space next to each other */
+    --size-wide: 74rem;
     --size-config: 48rem;
     --size-site-header: 3.5rem;
     --radius-s: 4px;
@@ -152,7 +151,9 @@
     --color-accent-text: var(--amber-950);
     --color-accent-border: light-dark(var(--amber-800), var(--amber-500));
     --color-accent-soft: light-dark(var(--amber-100), var(--amber-900));
-    /* second accent, for everything that is not the brand or the main action: secondary buttons, links, switches, focus */
+    /* the check of the active row in a list */
+    --color-selected: var(--color-accent-border);
+    /* second accent, for everything that is not the brand or the main action: secondary buttons, links, focus */
     --color-accent-alt: var(--sky-400);
     --color-accent-alt-hover: light-dark(var(--sky-500), var(--sky-300));
     --color-accent-alt-text: var(--sky-950);
@@ -162,7 +163,6 @@
     --color-note: light-dark(var(--sky-700), var(--sky-300));
 
     --color-success-text: light-dark(var(--green-800), var(--green-300));
-    --color-success-bg: light-dark(var(--green-100), var(--green-950));
     --color-warning-text: light-dark(var(--amber-900), var(--amber-300));
     --color-warning-bg: light-dark(var(--amber-100), var(--amber-950));
     --color-danger-text: light-dark(var(--red-700), var(--red-500));
@@ -171,6 +171,12 @@
     --color-danger-hover: var(--red-400);
     --color-on-danger: var(--red-950);
 
+    /* an embed in discord, taken from its light and dark theme */
+    --color-embed-bg: light-dark(#ffffff, #242429);
+    --color-embed-border: light-dark(#dcdce0, #323237);
+    --color-embed-text: light-dark(#2f3035, #efeff1);
+    --color-embed-text-muted: light-dark(#5c5d67, #abacb2);
+    --color-embed-time-bg: light-dark(#e9e9ec, #36363c);
     /* the embeds of the bot, see its colorUtils */
     --color-alert-start: var(--amber-500);
     --color-alert-delay: #fb5518;

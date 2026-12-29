@@ -1,8 +1,9 @@
 <script lang="ts">
-    import LoaderCircle from "@lucide/svelte/icons/loader-circle";
-    import type { LucideIcon } from "@lucide/svelte";
-    import type { Snippet } from "svelte";
-    import type { HTMLAnchorAttributes, HTMLButtonAttributes } from "svelte/elements";
+    import LoaderCircle from "~icons/ph/circle-notch-bold";
+    import type { Component, Snippet } from "svelte";
+    import type { HTMLAnchorAttributes, HTMLButtonAttributes, SvelteHTMLElements } from "svelte/elements";
+
+    type Icon = Component<SvelteHTMLElements["svg"]>;
 
     type Props = Omit<HTMLButtonAttributes & HTMLAnchorAttributes, "href" | "type" | "disabled" | "children"> & {
         size?: "s" | "m";
@@ -12,8 +13,8 @@
         loading?: boolean;
         children: Snippet;
     } & (
-            | { variant: "primary"; icon: LucideIcon } // every primary button has an icon
-            | { variant?: "secondary" | "tertiary" | "ghost" | "danger"; icon?: LucideIcon }
+            | { variant: "primary"; icon: Icon } // every primary button has an icon
+            | { variant?: "secondary" | "tertiary" | "ghost" | "danger"; icon?: Icon }
         );
 
     let {

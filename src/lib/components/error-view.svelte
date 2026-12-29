@@ -1,6 +1,6 @@
 <script lang="ts">
-    import ExternalLink from "@lucide/svelte/icons/external-link";
-    import RotateCw from "@lucide/svelte/icons/rotate-cw";
+    import ExternalLink from "~icons/ph/arrow-square-out-bold";
+    import RotateCw from "~icons/ph/arrow-clockwise-bold";
     import { resolve } from "$app/paths";
     import { page } from "$app/state";
     import Button from "#lib/components/ui/button.svelte";
@@ -17,6 +17,8 @@
         if (gregMissing)
             return {
                 title: "Greg is not on this server",
+                // the title is too long for a tab
+                tab: "Not on this server",
                 text: "Invite him first. Once he joined, reload this page.",
             };
         if (page.status === 403) return { title: "No access", text: error.message };
@@ -45,7 +47,7 @@
 </script>
 
 <svelte:head>
-    <title>{view.title} · Greg</title>
+    <title>{view.tab ?? view.title} · BOT Greg</title>
 </svelte:head>
 
 <div class="error-view">

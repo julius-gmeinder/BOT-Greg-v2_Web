@@ -1,8 +1,8 @@
 <script lang="ts">
     import { beforeNavigate, goto } from "$app/navigation";
     import { enhance } from "$app/forms";
-    import ArrowRight from "@lucide/svelte/icons/arrow-right";
-    import Save from "@lucide/svelte/icons/save";
+    import ArrowRight from "~icons/ph/arrow-right-bold";
+    import Save from "~icons/ph/floppy-disk-bold";
     import { submitAction } from "#lib/components/submit-action.ts";
     import Button from "#lib/components/ui/button.svelte";
     import Dialog from "#lib/components/ui/dialog.svelte";

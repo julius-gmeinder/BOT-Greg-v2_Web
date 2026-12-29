@@ -1,5 +1,5 @@
 <script lang="ts">
-    import LogOut from "@lucide/svelte/icons/log-out";
+    import LogOut from "~icons/ph/sign-out-bold";
     import Menu from "#lib/components/ui/menu.svelte";
     import MenuItem from "#lib/components/ui/menu-item.svelte";
     import type { Profile } from "#lib/models/index.ts";

@@ -1,5 +1,5 @@
 <script lang="ts">
-    import Link from "@lucide/svelte/icons/link";
+    import Link from "~icons/ph/link-bold";
     import { enhance } from "$app/forms";
     import { resolve } from "$app/paths";
     import ActionCard from "#lib/components/action-card.svelte";
@@ -12,16 +12,14 @@
     import Dialog from "#lib/components/ui/dialog.svelte";
     import Notice from "#lib/components/ui/notice.svelte";
     import Select from "#lib/components/ui/select.svelte";
+    import { maxRoleLinks } from "#lib/utils/role-link.ts";
     import type { PageProps } from "./$types";
-
-    // api limit, counts the links of the whole server
-    const maxLinks = 20;
 
     let { data }: PageProps = $props();
 
     const cards = $derived(data.cards ?? []);
     const count = $derived(cards.reduce((sum, card) => sum + card.links.length, 0));
-    const full = $derived(count >= maxLinks);
+    const full = $derived(count >= maxRoleLinks);
 
     let linkOpen = $state(false);
     let unlinkOpen = $state(false);
@@ -65,7 +63,7 @@
     >
         {#snippet actions()}
             {#if data.roleManagement}
-                <Counter used={count} max={maxLinks} label="links" />
+                <Counter used={count} max={maxRoleLinks} label="links" />
             {/if}
         {/snippet}
     </PageHeader>
@@ -82,7 +80,7 @@
     {:else}
         {#if full}
             <Notice variant="warning">
-                You have reached the maximum of {maxLinks} links. Unlink a role to add a new one.
+                You have reached the maximum of {maxRoleLinks} links. Unlink a role to add a new one.
             </Notice>
         {/if}
 

@@ -40,7 +40,9 @@
     }
 
     .missing {
-        --mention-bg: var(--color-danger-bg);
-        --mention-text: var(--color-danger-text);
+        /* grey and not red, it happened in discord and is not an error of the app */
+        --mention-text: var(--color-text-muted);
+
+        font-style: italic;
     }
 </style>

@@ -4,7 +4,7 @@
     of the website. Goes on by itself until somebody picks a message.
 -->
 <script lang="ts">
-    import Check from "@lucide/svelte/icons/check";
+    import Check from "~icons/ph/check-bold";
     import { onMount } from "svelte";
     import live from "#lib/assets/live.gif";
     import logo from "#lib/assets/logo.svg";
@@ -152,11 +152,6 @@
 <style>
     .preview {
         /* taken from discord, light and dark theme */
-        --alert-preview-bg: light-dark(#ffffff, #242429);
-        --alert-preview-border: light-dark(#dcdce0, #323237);
-        --alert-preview-text: light-dark(#2f3035, #efeff1);
-        --alert-preview-text-muted: light-dark(#5c5d67, #abacb2);
-        --alert-preview-time-bg: light-dark(#e9e9ec, #36363c);
         --alert-preview-link: light-dark(#0067d6, #4d96ee);
         --alert-preview-tag-bg: #5865f2;
         --alert-preview-tag-text: #ffffff;
@@ -165,7 +160,7 @@
         --alert-preview-avatar-size: 2.5rem;
         --alert-preview-emoji-size: 1.375em;
         --alert-preview-chip-padding: 0.125rem;
-        --alert-preview-check-width: 4;
+        --alert-preview-check-width: 18; /* on top of the bold icon, in units of its 256 grid */
         --alert-preview-line-height: 1.375;
         --alert-preview-swoosh: var(--space-8);
         --alert-preview-sender-opacity: 0.55;
@@ -179,7 +174,7 @@
         display: flex;
         gap: var(--space-4);
         min-width: 0;
-        color: var(--alert-preview-text);
+        color: var(--color-embed-text);
         line-height: var(--alert-preview-line-height);
     }
 
@@ -309,12 +304,13 @@
     .tag :global(svg) {
         width: var(--font-size-xs);
         height: var(--font-size-xs);
+        stroke: currentColor;
         stroke-width: var(--alert-preview-check-width);
     }
 
     .sent {
         margin-left: var(--space-1);
-        color: var(--alert-preview-text-muted);
+        color: var(--color-embed-text-muted);
         font-size: var(--font-size-xs);
     }
 
@@ -338,10 +334,10 @@
         /* the blocks are separated by an empty line */
         gap: 1lh;
         padding: var(--space-4);
-        border: var(--border-width) solid var(--alert-preview-border);
+        border: var(--border-width) solid var(--color-embed-border);
         border-left: var(--space-1) solid var(--alert-preview-accent);
         border-radius: var(--radius-l);
-        background: var(--alert-preview-bg);
+        background: var(--color-embed-bg);
         overflow-wrap: anywhere;
     }
 
@@ -425,7 +421,7 @@
     .time {
         padding: 0 var(--alert-preview-chip-padding);
         border-radius: var(--radius-s);
-        background: var(--alert-preview-time-bg);
+        background: var(--color-embed-time-bg);
     }
 
     .details {
@@ -434,7 +430,7 @@
     }
 
     .small {
-        color: var(--alert-preview-text-muted);
+        color: var(--color-embed-text-muted);
         font-size: var(--font-size-s);
     }
 

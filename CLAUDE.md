@@ -40,6 +40,7 @@ browser ── web ──► api (config, rules, database) ◄── bot
 - `styles/vars.css` has everything shared: 1. raw values (palette, spacing, sizes) 2. meanings (surface, accent, hover) with `light-dark()`
 - vars of a single component are declared in its `<style>` block, built from the shared ones, e. g. `--select-item-bg-hover`
 - no fixed values in the rules, always a var
+- icons: Phosphor Bold, `import Bell from "~icons/ph/bell-bold"` (`unplugin-icons`), only the used ones end up in the build
 - Bits UI is only imported in `components/ui`, every component is wrapped once
 
 ## tests

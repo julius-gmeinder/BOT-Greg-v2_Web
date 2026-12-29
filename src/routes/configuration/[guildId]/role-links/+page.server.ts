@@ -59,5 +59,5 @@ async function change(
 }
 
 function toView(id: string, role: Role | undefined) {
-    return { id, name: role?.name ?? "Deleted role", color: role?.color ?? 0, missing: role === undefined };
+    return { id, name: role?.name ?? "deleted role", color: role?.color ?? 0, missing: role === undefined };
 }

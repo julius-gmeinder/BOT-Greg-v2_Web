@@ -13,7 +13,7 @@
 </script>
 
 <svelte:head>
-    <title>{title} · Greg</title>
+    <title>{title} · BOT Greg</title>
 </svelte:head>
 
 <header class="page-header">

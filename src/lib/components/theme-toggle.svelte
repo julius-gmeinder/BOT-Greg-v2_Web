@@ -1,7 +1,7 @@
 <script lang="ts">
-    import Monitor from "@lucide/svelte/icons/monitor";
-    import Moon from "@lucide/svelte/icons/moon";
-    import Sun from "@lucide/svelte/icons/sun";
+    import Monitor from "~icons/ph/monitor-bold";
+    import Moon from "~icons/ph/moon-bold";
+    import Sun from "~icons/ph/sun-bold";
     import type { Theme } from "#lib/models/index.ts";
 
     type Props = {

@@ -15,7 +15,7 @@
 </script>
 
 <DropdownMenu.Item
-    class={["menu-item", { "menu-item-muted": muted }]}
+    class={["menu-item", { "menu-item-muted": muted, "menu-item-current": current }]}
     onSelect={onselect}
     aria-current={current ? "true" : undefined}
 >
@@ -34,12 +34,13 @@
     /* rendered in a portal, so the vars live on :root */
     :global(:root) {
         --menu-item-height: var(--size-control-m);
-        --menu-item-padding: var(--space-2) var(--space-3);
-        --menu-item-radius: var(--radius-s);
+        --menu-item-padding: var(--space-2) var(--space-4);
         --menu-item-gap: var(--space-2);
         --menu-item-text: var(--color-text);
         --menu-item-text-muted: var(--color-text-muted);
-        --menu-item-bg-hover: var(--color-surface-hover);
+        --menu-item-bg-current: var(--color-surface-subtle);
+        /* one step more than the current one, so it is visible there too */
+        --menu-item-bg-hover: var(--color-surface-active);
         --menu-item-icon-size: var(--size-icon-m);
     }
 
@@ -49,7 +50,6 @@
         gap: var(--menu-item-gap);
         min-height: var(--menu-item-height);
         padding: var(--menu-item-padding);
-        border-radius: var(--menu-item-radius);
         color: var(--menu-item-text);
         line-height: var(--line-height-tight);
         text-decoration: none;
@@ -60,6 +60,10 @@
 
     :global(.menu-item-muted) {
         color: var(--menu-item-text-muted);
+    }
+
+    :global(.menu-item-current) {
+        background: var(--menu-item-bg-current);
     }
 
     :global(.menu-item[data-highlighted]) {

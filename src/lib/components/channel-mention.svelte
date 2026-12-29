@@ -9,7 +9,7 @@
 </script>
 
 <Mention missing={name === null}>
-    <span class="hash">#</span>{name ?? "Deleted channel"}
+    <span class="hash">#</span>{name ?? "deleted channel"}
 </Mention>
 
 <style>

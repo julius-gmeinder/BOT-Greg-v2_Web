@@ -1,5 +1,5 @@
 <script lang="ts">
-    import LogIn from "@lucide/svelte/icons/log-in";
+    import LogIn from "~icons/ph/sign-in-bold";
     import { onMount } from "svelte";
     import { refreshAll } from "$app/navigation";
     import Island from "#lib/components/island.svelte";
@@ -16,7 +16,7 @@
     });
 </script>
 
-<PageMeta title="Log in · Greg" description="Log in with Discord to set up Greg on your servers." />
+<PageMeta title="Log in · BOT Greg" description="Log in with Discord to set up Greg on your servers." />
 
 <SiteHeader profile={null} theme={data.theme} />
 <Island>

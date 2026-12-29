@@ -1,11 +1,11 @@
 <script lang="ts">
-    import ArrowLeft from "@lucide/svelte/icons/arrow-left";
-    import Bell from "@lucide/svelte/icons/bell";
-    import Funnel from "@lucide/svelte/icons/funnel";
-    import LayoutDashboard from "@lucide/svelte/icons/layout-dashboard";
-    import Link from "@lucide/svelte/icons/link";
-    import Menu from "@lucide/svelte/icons/menu";
-    import Settings from "@lucide/svelte/icons/settings";
+    import ArrowLeft from "~icons/ph/arrow-left-bold";
+    import Bell from "~icons/ph/bell-bold";
+    import Funnel from "~icons/ph/funnel-bold";
+    import LayoutDashboard from "~icons/ph/squares-four-bold";
+    import Link from "~icons/ph/link-bold";
+    import Menu from "~icons/ph/list-bold";
+    import Settings from "~icons/ph/gear-bold";
     import { MediaQuery } from "svelte/reactivity";
     import { afterNavigate } from "$app/navigation";
     import { resolve } from "$app/paths";

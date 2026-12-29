@@ -1,7 +1,7 @@
 <script lang="ts">
-    import Check from "@lucide/svelte/icons/check";
-    import ChevronsUpDown from "@lucide/svelte/icons/chevrons-up-down";
-    import Server from "@lucide/svelte/icons/server";
+    import Check from "~icons/ph/check-bold";
+    import ChevronsUpDown from "~icons/ph/caret-up-down-bold";
+    import Server from "~icons/ph/hard-drives-bold";
     import { resolve } from "$app/paths";
     import { page } from "$app/state";
     import Menu from "#lib/components/ui/menu.svelte";
@@ -51,7 +51,7 @@
         >
             {@render identity(entry)}
             {#if entry.id === guild.id}
-                <Check aria-hidden="true" />
+                <span class="check"><Check aria-hidden="true" /></span>
             {/if}
         </MenuItem>
     {/each}
@@ -117,6 +117,12 @@
     /* the normal color is the one of the button in the light theme */
     .trigger .icon {
         --guild-menu-icon-bg: var(--color-frame-border);
+    }
+
+    .check {
+        display: inline-flex;
+        flex-shrink: 0;
+        color: var(--color-selected);
     }
 
     .name {

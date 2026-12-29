@@ -43,13 +43,12 @@
         --menu-border: var(--color-border-hover);
         --menu-radius: var(--radius-l);
         --menu-shadow: var(--shadow-popup);
-        --menu-padding: var(--space-1);
         --menu-min-width: 11rem;
         --menu-max-width: var(--size-tooltip-max);
         --menu-heading-text: var(--color-text-muted);
         --menu-heading-size: var(--font-size-s);
         --menu-max-height: var(--size-popup-max);
-        --menu-heading-padding: var(--space-2) var(--space-3);
+        --menu-heading-padding: var(--space-3) var(--space-4) var(--space-2);
         --menu-trigger-ring: var(--color-border-hover);
     }
 
@@ -74,7 +73,6 @@
         max-width: var(--menu-max-width);
         max-height: min(var(--menu-max-height), var(--bits-dropdown-menu-content-available-height));
         overflow-y: auto;
-        padding: var(--menu-padding);
         border: var(--border-width) solid var(--menu-border);
         border-radius: var(--menu-radius);
         background: var(--menu-bg);

@@ -1,11 +1,13 @@
 <script lang="ts">
-    import ChevronDown from "@lucide/svelte/icons/chevron-down";
-    import ExternalLink from "@lucide/svelte/icons/external-link";
-    import SlidersHorizontal from "@lucide/svelte/icons/sliders-horizontal";
+    import ChevronDown from "~icons/ph/caret-down-bold";
+    import ExternalLink from "~icons/ph/arrow-square-out-bold";
+    import SlidersHorizontal from "~icons/ph/sliders-horizontal-bold";
     import { resolve } from "$app/paths";
     import AlertPreview from "#lib/components/alert-preview.svelte";
+    import CommunitySection from "#lib/components/community-section.svelte";
+    import DataSection from "#lib/components/data-section.svelte";
+    import FeatureOverview from "#lib/components/feature-overview.svelte";
     import PageMeta from "#lib/components/page-meta.svelte";
-    import Placeholder from "#lib/components/placeholder.svelte";
     import { createSlideshow } from "#lib/components/slideshow.svelte.ts";
     import Button from "#lib/components/ui/button.svelte";
     import type { PageProps } from "./$types";
@@ -22,7 +24,7 @@
 </script>
 
 <PageMeta
-    title="Greg · CS2 match alerts for Discord"
+    title="BOT Greg · CS2 alerts"
     description="Greg is a Discord bot that posts CS2 match alerts, delays and results to your server, filtered by team, event, tier or rank."
 />
 
@@ -56,22 +58,26 @@
             </div>
         </div>
         <AlertPreview {slideshow} />
-        <a class="scroll-cue" href="#more" aria-label="Scroll down">
+        <a class="scroll-cue" href="#features" aria-label="Scroll down">
             <ChevronDown aria-hidden="true" />
             <ChevronDown aria-hidden="true" />
             <ChevronDown aria-hidden="true" />
         </a>
     </section>
 
-    <Placeholder id="more" />
+    <FeatureOverview />
+    <CommunitySection />
+    <DataSection />
 </div>
 
 <style>
     .landing {
-        --landing-gap: var(--space-8);
-        /* wider than other pages, the headline and the message need the space next to each other */
-        --landing-width: 74rem;
-        --landing-title-size: clamp(var(--font-size-2xl), 7.2cqi, 3.25rem);
+        --landing-gap: calc(var(--space-8) * 2);
+        /* the space the headline has. All big headings of the page have its size, also the ones in landing-section */
+        --landing-title-space: 100cqi;
+        --landing-title-size: clamp(var(--font-size-2xl), calc(var(--landing-title-space) * 0.072), 3.25rem);
+        /* the message has too much empty space if it is wider */
+        --landing-message-width: min(calc((100cqi - var(--space-7)) * 4 / 9), 27.5rem);
         --landing-word-gap: 0.25em;
         --landing-line-height: 0.09em;
         /* the angle of the letters. The ends of the line continue the first letter and the dot down to it */
@@ -81,7 +87,6 @@
         --landing-line-track: color-mix(in srgb, currentColor 25%, transparent);
         /* below 52rem the header has two rows */
         --landing-header: calc(var(--space-2) * 2 + var(--size-control-s) + var(--size-control-m));
-        --placeholder-height: 24rem;
         --landing-cue-size: var(--space-6);
         --landing-cue-overlap: calc(var(--space-5) * -1);
         --landing-cue-duration: 2s;
@@ -89,11 +94,12 @@
         --landing-cue-opacity: 0.2;
 
         display: grid;
+        container-type: inline-size;
         grid-template-columns: minmax(0, 1fr);
         gap: var(--landing-gap);
         width: 100%;
         /* padding and not a max-width, the messages move out to the edge of the island and not further */
-        padding: 0 max(var(--space-4), calc((100% - var(--landing-width)) / 2));
+        padding: 0 max(var(--space-4), calc((100% - var(--size-wide)) / 2)) var(--space-8);
         overflow-x: clip;
     }
 
@@ -164,7 +170,6 @@
 
     .pitch {
         display: grid;
-        container-type: inline-size;
         gap: var(--space-7);
     }
 
@@ -293,10 +298,15 @@
     }
 
     @media (min-width: 64rem) {
+        .landing {
+            /* there is a message next to it */
+            --landing-title-space: calc((100cqi - var(--space-7)) * 5 / 9);
+        }
+
         .intro {
             grid-template-rows: 1fr auto;
             column-gap: var(--space-7);
-            grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+            grid-template-columns: minmax(0, 1fr) var(--landing-message-width);
         }
     }
 </style>

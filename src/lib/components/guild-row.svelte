@@ -1,5 +1,5 @@
 <script lang="ts">
-    import SlidersHorizontal from "@lucide/svelte/icons/sliders-horizontal";
+    import SlidersHorizontal from "~icons/ph/sliders-horizontal-bold";
     import { resolve } from "$app/paths";
     import Button from "#lib/components/ui/button.svelte";
     import type { GuildSummary } from "#lib/server/guild-summary.ts";

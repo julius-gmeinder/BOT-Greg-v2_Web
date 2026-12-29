@@ -12,10 +12,10 @@ import { canManageRoles, isAboveRoles } from "#lib/server/discord/permissions.ts
 import { createRole, deleteRoles, getRoles } from "#lib/server/discord/roles.ts";
 import logger from "#lib/server/logger.ts";
 import { buildFilterRoleName, maxFilters } from "#lib/utils/filter.ts";
+import { maxRoleLinks } from "#lib/utils/role-link.ts";
 
 const alertRoleName = "🔴 Alerts";
 const maxRolesPerGuild = 250; // discord limit
-const maxRoleLinks = 20; // api limit
 
 const messages = {
     generic: "Something went wrong, please try again",
