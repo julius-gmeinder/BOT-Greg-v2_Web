@@ -33,7 +33,7 @@
     const groups = $derived([
         [
             { label: "Home", href: home, current: path === home },
-            { label: "Configuration", href: configuration, current: path.startsWith(configuration) || onLogin },
+            { label: "Config", href: configuration, current: path.startsWith(configuration) || onLogin },
         ],
         [
             { label: "Terms", href: terms, current: path === terms },
