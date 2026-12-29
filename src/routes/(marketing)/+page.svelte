@@ -5,6 +5,7 @@
     import { resolve } from "$app/paths";
     import AlertPreview from "#lib/components/alert-preview.svelte";
     import CommunitySection from "#lib/components/community-section.svelte";
+    import DataSection from "#lib/components/data-section.svelte";
     import FeatureOverview from "#lib/components/feature-overview.svelte";
     import PageMeta from "#lib/components/page-meta.svelte";
     import { createSlideshow } from "#lib/components/slideshow.svelte.ts";
@@ -66,6 +67,7 @@
 
     <FeatureOverview />
     <CommunitySection />
+    <DataSection />
 </div>
 
 <style>

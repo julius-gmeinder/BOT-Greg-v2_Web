@@ -1,6 +1,7 @@
 export const communityUrl = "https://discord.gg/xBh6jbNjvT";
 export const topggUrl = "https://top.gg/bot/1290620623470465034";
 export const liquipediaUrl = "https://liquipedia.net/counterstrike/";
+export const vrsUrl = "https://github.com/ValveSoftware/counter-strike_regional_standings";
 
 const cdnUrl = "https://cdn.discordapp.com";
 
