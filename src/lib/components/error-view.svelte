@@ -1,6 +1,6 @@
 <script lang="ts">
-    import ExternalLink from "@lucide/svelte/icons/external-link";
-    import RotateCw from "@lucide/svelte/icons/rotate-cw";
+    import ExternalLink from "~icons/ph/arrow-square-out-bold";
+    import RotateCw from "~icons/ph/arrow-clockwise-bold";
     import { resolve } from "$app/paths";
     import { page } from "$app/state";
     import Button from "#lib/components/ui/button.svelte";

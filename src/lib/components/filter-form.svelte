@@ -1,5 +1,5 @@
 <script lang="ts">
-    import Plus from "@lucide/svelte/icons/plus";
+    import Plus from "~icons/ph/plus-bold";
     import { enhance } from "$app/forms";
     import { submitAction } from "#lib/components/submit-action.ts";
     import Button from "#lib/components/ui/button.svelte";

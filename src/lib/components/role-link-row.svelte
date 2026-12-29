@@ -1,5 +1,5 @@
 <script lang="ts">
-    import Link from "@lucide/svelte/icons/link";
+    import Link from "~icons/ph/link-bold";
     import RoleMention from "#lib/components/role-mention.svelte";
     import Button from "#lib/components/ui/button.svelte";
 

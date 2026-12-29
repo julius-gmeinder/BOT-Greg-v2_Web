@@ -1,6 +1,6 @@
 <script lang="ts">
     import { Dialog } from "bits-ui";
-    import X from "@lucide/svelte/icons/x";
+    import X from "~icons/ph/x-bold";
     import type { Snippet } from "svelte";
 
     type Props = {

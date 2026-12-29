@@ -1,5 +1,5 @@
 <script lang="ts">
-    import Link from "@lucide/svelte/icons/link";
+    import Link from "~icons/ph/link-bold";
     import { enhance } from "$app/forms";
     import { resolve } from "$app/paths";
     import ActionCard from "#lib/components/action-card.svelte";

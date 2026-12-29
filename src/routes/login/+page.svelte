@@ -1,5 +1,5 @@
 <script lang="ts">
-    import LogIn from "@lucide/svelte/icons/log-in";
+    import LogIn from "~icons/ph/sign-in-bold";
     import { onMount } from "svelte";
     import { refreshAll } from "$app/navigation";
     import Island from "#lib/components/island.svelte";

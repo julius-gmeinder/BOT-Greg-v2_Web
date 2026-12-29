@@ -1,5 +1,5 @@
 <script lang="ts">
-    import Plus from "@lucide/svelte/icons/plus";
+    import Plus from "~icons/ph/plus-bold";
     import type { PageProps } from "./$types";
     import { enhance } from "$app/forms";
     import ActionCard from "#lib/components/action-card.svelte";

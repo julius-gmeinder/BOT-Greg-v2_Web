@@ -1,6 +1,7 @@
 import { defineConfig } from "vitest/config";
 import adapter from "@sveltejs/adapter-node";
 import { sveltekit } from "@sveltejs/kit/vite";
+import icons from "unplugin-icons/vite";
 
 export default defineConfig({
     plugins: [
@@ -12,6 +13,13 @@ export default defineConfig({
             adapter: adapter(),
             // resolve() has to give the same path on the server as in the browser, it is compared with the current url
             paths: { relative: false },
+        }),
+        icons({
+            compiler: "svelte",
+            // the text next to an icon or the label of its button says what it means
+            iconCustomizer: (_collection, _icon, props) => {
+                props["aria-hidden"] = "true";
+            },
         }),
     ],
     test: {

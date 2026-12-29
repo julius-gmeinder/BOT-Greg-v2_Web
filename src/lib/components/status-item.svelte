@@ -1,5 +1,5 @@
 <script lang="ts">
-    import ChevronRight from "@lucide/svelte/icons/chevron-right";
+    import ChevronRight from "~icons/ph/caret-right-bold";
     import ChannelMention from "#lib/components/channel-mention.svelte";
     import type { StatusItem } from "#lib/server/setup-status.ts";
 

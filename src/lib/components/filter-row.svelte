@@ -1,5 +1,5 @@
 <script lang="ts">
-    import Trash from "@lucide/svelte/icons/trash-2";
+    import Trash from "~icons/ph/trash-bold";
     import RoleMention from "#lib/components/role-mention.svelte";
     import Badge from "#lib/components/ui/badge.svelte";
     import Button from "#lib/components/ui/button.svelte";
@@ -40,7 +40,7 @@
         {/if}
     </div>
     <Button variant="ghost" size="s" aria-label="Delete filter {title}" onclick={ondelete}>
-        <Trash aria-hidden="true" size="1rem" />
+        <Trash aria-hidden="true" />
     </Button>
 </div>
 

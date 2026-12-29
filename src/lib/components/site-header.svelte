@@ -1,5 +1,5 @@
 <script lang="ts">
-    import LogIn from "@lucide/svelte/icons/log-in";
+    import LogIn from "~icons/ph/sign-in-bold";
     import { resolve } from "$app/paths";
     import { page } from "$app/state";
     import Brand from "#lib/components/brand.svelte";

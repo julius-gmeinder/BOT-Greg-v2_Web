@@ -1,8 +1,8 @@
 <!-- if one of the alerts is on, where it goes and what comes next -->
 <script lang="ts">
-    import Bell from "@lucide/svelte/icons/bell";
-    import BellOff from "@lucide/svelte/icons/bell-off";
-    import Pause from "@lucide/svelte/icons/pause";
+    import Bell from "~icons/ph/bell-bold";
+    import BellOff from "~icons/ph/bell-slash-bold";
+    import Pause from "~icons/ph/pause-bold";
     import ChannelMention from "#lib/components/channel-mention.svelte";
     import NextMatch from "#lib/components/next-match.svelte";
     import Card from "#lib/components/ui/card.svelte";

@@ -1,7 +1,7 @@
 <script lang="ts">
-    import Plus from "@lucide/svelte/icons/plus";
-    import Save from "@lucide/svelte/icons/save";
-    import Trash from "@lucide/svelte/icons/trash-2";
+    import Plus from "~icons/ph/plus-bold";
+    import Save from "~icons/ph/floppy-disk-bold";
+    import Trash from "~icons/ph/trash-bold";
     import { page } from "$app/state";
     import ActionCard from "#lib/components/action-card.svelte";
     import ChannelMention from "#lib/components/channel-mention.svelte";

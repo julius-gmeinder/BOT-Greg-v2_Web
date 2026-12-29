@@ -1,8 +1,8 @@
 <script lang="ts">
     import { Command, Popover, Select } from "bits-ui";
-    import Check from "@lucide/svelte/icons/check";
-    import ChevronDown from "@lucide/svelte/icons/chevron-down";
-    import Search from "@lucide/svelte/icons/search";
+    import Check from "~icons/ph/check-bold";
+    import ChevronDown from "~icons/ph/caret-down-bold";
+    import Search from "~icons/ph/magnifying-glass-bold";
     import type { Snippet } from "svelte";
     import { matchesName } from "#lib/utils/search.ts";
 

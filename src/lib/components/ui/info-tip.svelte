@@ -1,5 +1,5 @@
 <script lang="ts">
-    import Info from "@lucide/svelte/icons/info";
+    import Info from "~icons/ph/info-bold";
     import Tooltip from "#lib/components/ui/tooltip.svelte";
 
     type Props = {

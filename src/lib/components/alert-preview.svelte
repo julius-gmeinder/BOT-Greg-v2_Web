@@ -4,7 +4,7 @@
     of the website. Goes on by itself until somebody picks a message.
 -->
 <script lang="ts">
-    import Check from "@lucide/svelte/icons/check";
+    import Check from "~icons/ph/check-bold";
     import { onMount } from "svelte";
     import live from "#lib/assets/live.gif";
     import logo from "#lib/assets/logo.svg";
@@ -160,7 +160,7 @@
         --alert-preview-avatar-size: 2.5rem;
         --alert-preview-emoji-size: 1.375em;
         --alert-preview-chip-padding: 0.125rem;
-        --alert-preview-check-width: 4;
+        --alert-preview-check-width: 18; /* on top of the bold icon, in units of its 256 grid */
         --alert-preview-line-height: 1.375;
         --alert-preview-swoosh: var(--space-8);
         --alert-preview-sender-opacity: 0.55;
@@ -304,6 +304,7 @@
     .tag :global(svg) {
         width: var(--font-size-xs);
         height: var(--font-size-xs);
+        stroke: currentColor;
         stroke-width: var(--alert-preview-check-width);
     }
 

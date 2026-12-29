@@ -1,7 +1,7 @@
 <script lang="ts">
-    import ChevronDown from "@lucide/svelte/icons/chevron-down";
-    import ExternalLink from "@lucide/svelte/icons/external-link";
-    import SlidersHorizontal from "@lucide/svelte/icons/sliders-horizontal";
+    import ChevronDown from "~icons/ph/caret-down-bold";
+    import ExternalLink from "~icons/ph/arrow-square-out-bold";
+    import SlidersHorizontal from "~icons/ph/sliders-horizontal-bold";
     import { resolve } from "$app/paths";
     import AlertPreview from "#lib/components/alert-preview.svelte";
     import PageMeta from "#lib/components/page-meta.svelte";

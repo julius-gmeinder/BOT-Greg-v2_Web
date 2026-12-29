@@ -1,7 +1,7 @@
 <script lang="ts">
     import { Combobox } from "bits-ui";
-    import Check from "@lucide/svelte/icons/check";
-    import X from "@lucide/svelte/icons/x";
+    import Check from "~icons/ph/check-bold";
+    import X from "~icons/ph/x-bold";
     import { onDestroy } from "svelte";
     import type { Suggestion } from "#lib/models/index.ts";
 

@@ -1,7 +1,7 @@
 <script lang="ts">
-    import Check from "@lucide/svelte/icons/check";
-    import ChevronsUpDown from "@lucide/svelte/icons/chevrons-up-down";
-    import Server from "@lucide/svelte/icons/server";
+    import Check from "~icons/ph/check-bold";
+    import ChevronsUpDown from "~icons/ph/caret-up-down-bold";
+    import Server from "~icons/ph/hard-drives-bold";
     import { resolve } from "$app/paths";
     import { page } from "$app/state";
     import Menu from "#lib/components/ui/menu.svelte";

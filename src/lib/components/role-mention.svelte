@@ -1,6 +1,6 @@
 <!-- a role the way discord shows a mention. Every role name in the app goes through this -->
 <script lang="ts">
-    import X from "@lucide/svelte/icons/x";
+    import X from "~icons/ph/x-bold";
     import Mention from "#lib/components/ui/mention.svelte";
 
     type Props = {
