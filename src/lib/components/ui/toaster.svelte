@@ -109,6 +109,7 @@
         height: var(--toast-close-size);
         border-radius: var(--radius-m);
         color: var(--toast-close-text);
+        transition: background-color var(--duration-fast);
     }
 
     .close:hover {

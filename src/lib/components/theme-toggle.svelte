@@ -78,6 +78,9 @@
         height: var(--theme-toggle-option-size);
         color: var(--theme-toggle-option-text);
         cursor: pointer;
+        transition:
+            background-color var(--duration-fast),
+            color var(--duration-fast);
     }
 
     .option + .option {

@@ -203,6 +203,9 @@
         /* the normal one is a fraction of a px high here, which moves the text 1px above the icon */
         line-height: var(--line-height-tight);
         text-decoration: none;
+        transition:
+            background-color var(--duration-fast),
+            color var(--duration-fast);
     }
 
     .item:hover {
@@ -311,6 +314,26 @@
         border-width: 0 var(--border-width) 0 0;
         border-radius: 0;
         translate: none;
+    }
+
+    :global(.dialog-content[data-state="open"]:has(.drawer)) {
+        animation-name: drawer-in;
+    }
+
+    :global(.dialog-content[data-state="closed"]:has(.drawer)) {
+        animation-name: drawer-out;
+    }
+
+    @keyframes -global-drawer-out {
+        to {
+            translate: -100%;
+        }
+    }
+
+    @keyframes -global-drawer-in {
+        from {
+            translate: -100%;
+        }
     }
 
     :global(.dialog-content .dialog-body:has(> .drawer)) {

@@ -29,6 +29,7 @@
         flex-shrink: 0;
         border-radius: var(--radius-round);
         color: var(--info-tip-text);
+        transition: color var(--duration-fast);
     }
 
     .info-tip:hover {

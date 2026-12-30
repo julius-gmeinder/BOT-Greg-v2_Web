@@ -291,6 +291,25 @@
         gap: var(--space-3);
     }
 
+    /* the blocks fade in while they get scrolled into the window. Without support they are just there */
+    @supports (animation-timeline: view()) {
+        @media (prefers-reduced-motion: no-preference) {
+            .landing :global(.landing-section > h2),
+            .landing :global(.landing-part > *) {
+                animation: reveal linear both;
+                animation-timeline: view();
+                animation-range: entry;
+            }
+        }
+    }
+
+    @keyframes reveal {
+        from {
+            opacity: 0;
+            translate: 0 var(--space-5);
+        }
+    }
+
     @media (min-width: 52rem) {
         .landing {
             --landing-header: var(--size-site-header);

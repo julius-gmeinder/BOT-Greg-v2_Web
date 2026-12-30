@@ -4,6 +4,7 @@
     import X from "~icons/ph/x-bold";
     import { onDestroy } from "svelte";
     import type { Suggestion } from "#lib/models/index.ts";
+    import Spinner from "./spinner.svelte";
 
     type Props = {
         value: string;
@@ -154,7 +155,7 @@
                     {/if}
                     <p class="combobox-status" role="status">
                         {#if status === "loading"}
-                            Searching...
+                            <Spinner /> Searching...
                         {:else if status === "failed"}
                             Could not load suggestions, please try again.
                         {:else if suggestions.length === 0}
@@ -313,6 +314,9 @@
     }
 
     .combobox-status {
+        display: flex;
+        align-items: center;
+        gap: var(--combobox-item-gap);
         padding: var(--combobox-item-padding);
         color: var(--combobox-status-text);
         font-size: var(--combobox-status-size);

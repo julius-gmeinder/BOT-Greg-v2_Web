@@ -160,6 +160,14 @@
         border-radius: var(--save-bar-radius);
         background: var(--save-bar-bg);
         box-shadow: var(--save-bar-shadow);
+        animation: save-bar-in var(--duration-normal) var(--easing);
+    }
+
+    @keyframes save-bar-in {
+        from {
+            opacity: 0;
+            translate: 0 var(--space-4);
+        }
     }
 
     .status {

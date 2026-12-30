@@ -266,6 +266,7 @@
         background: var(--select-trigger-bg);
         line-height: var(--line-height-tight);
         text-align: start;
+        transition: background-color var(--duration-fast);
     }
 
     .select :global(.select-trigger:hover:not(:disabled)) {

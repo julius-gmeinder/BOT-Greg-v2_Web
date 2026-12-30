@@ -12,6 +12,17 @@
 
     let { data }: PageProps = $props();
 
+    let refreshing = $state(false);
+
+    async function refresh() {
+        refreshing = true;
+        try {
+            await refreshAll();
+        } finally {
+            refreshing = false;
+        }
+    }
+
     const ready = $derived(data.guilds.filter((guild) => !guild.inviteUrl));
     const missing = $derived(
         data.guilds.flatMap(({ inviteUrl, ...guild }) => (inviteUrl ? { ...guild, inviteUrl } : [])),
@@ -24,7 +35,7 @@
         <PageHeader title="Your servers">
             {#snippet actions()}
                 {#if missing.length}
-                    <Button icon={RotateCw} onclick={() => refreshAll()}>Refresh</Button>
+                    <Button icon={RotateCw} loading={refreshing} onclick={refresh}>Refresh</Button>
                 {/if}
             {/snippet}
         </PageHeader>

@@ -1,7 +1,7 @@
 <script lang="ts">
-    import LoaderCircle from "~icons/ph/circle-notch-bold";
     import type { Component, Snippet } from "svelte";
     import type { HTMLAnchorAttributes, HTMLButtonAttributes, SvelteHTMLElements } from "svelte/elements";
+    import Spinner from "#lib/components/ui/spinner.svelte";
 
     type Icon = Component<SvelteHTMLElements["svg"]>;
 
@@ -35,7 +35,7 @@
 
 {#snippet content()}
     {#if loading}
-        <span class="spinner" aria-hidden="true"><LoaderCircle /></span>
+        <Spinner />
     {/if}
     <span class="content">
         {#if Icon && !loading}
@@ -93,7 +93,7 @@
         --button-icon-size: var(--size-icon-m);
         --button-opacity-disabled: var(--opacity-disabled);
         --button-duration: var(--duration-fast);
-        --button-duration-spin: var(--duration-spin);
+        --spinner-size: var(--button-icon-size);
 
         display: inline-flex;
         flex-shrink: 0;
@@ -191,20 +191,8 @@
         gap: var(--button-gap);
     }
 
-    .content :global(svg),
-    .spinner :global(svg) {
+    .content :global(svg) {
         width: var(--button-icon-size);
         height: var(--button-icon-size);
-    }
-
-    .spinner {
-        display: inline-flex;
-        animation: spin var(--button-duration-spin) linear infinite;
-    }
-
-    @keyframes spin {
-        to {
-            rotate: 360deg;
-        }
     }
 </style>

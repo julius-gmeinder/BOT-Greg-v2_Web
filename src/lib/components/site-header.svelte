@@ -122,6 +122,7 @@
         letter-spacing: var(--site-header-link-letter-spacing);
         text-decoration: none;
         outline-offset: calc(var(--focus-width) * -1);
+        transition: color var(--duration-fast);
     }
 
     .link:hover,

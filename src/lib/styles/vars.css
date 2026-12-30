@@ -87,6 +87,7 @@
     --size-icon-s: 0.875rem;
     --size-icon-m: 1rem;
     --size-icon-l: 1.25rem;
+    --size-icon-xl: 2rem;
     --size-control-s: 2rem;
     --size-control-m: 2.5rem;
     --size-hit: 2rem;
@@ -111,7 +112,11 @@
     --duration-fast: 120ms;
     --duration-normal: 180ms;
     --duration-spin: 700ms;
+    /* a new page */
+    --duration-enter: 280ms;
     --duration-swoosh: 450ms;
+    /* before a page counts as slow. Anything faster shows no spinner, it would only flash */
+    --duration-patience: 250ms;
     /* how long a slide stays */
     --duration-slide: 6s;
     --easing: cubic-bezier(0.2, 0, 0, 1);
