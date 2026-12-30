@@ -1,15 +1,16 @@
 <script lang="ts">
     import PageMeta from "#lib/components/page-meta.svelte";
+    import { communityUrl } from "#lib/utils/links.ts";
 </script>
 
 <PageMeta title="Privacy · BOT Greg" description="What BOT Greg and this website collect, store and share." />
 
 <h1>Privacy Policy</h1>
-<i>Last Updated: 08.06.2025</i>
+<i>Last Updated: 30.12.2026</i>
 
 <p>
-    This Privacy Policy describes how BOT Greg ("the Bot") collects, uses, and shares information when users interact
-    with it on Discord.
+    This Privacy Policy describes how BOT Greg ("the Bot") and this website collect, use, and share information when
+    users interact with the Bot on Discord or configure it on the website.
 </p>
 
 <ol>
@@ -17,12 +18,14 @@
         <h2>Information Collected</h2>
         <p>The Bot may collect and store the following information:</p>
         <ul>
-            <li>Discord user IDs</li>
-            <li>Server IDs and channel IDs where the Bot is used</li>
-            <li>Usernames and discriminators</li>
-            <li>Content of commands/messages specifically directed to the Bot</li>
-            <li>Usage data (command frequency, etc.)</li>
+            <li>The ID, name and member count of servers the Bot is on</li>
+            <li>The configuration of a server: settings, filters, and the IDs of the channels and roles in use</li>
+            <li>
+                Logs of used commands: the name of the command, the server, and the user ID and username of the user who
+                ran it
+            </li>
         </ul>
+        <p>The Bot does not store the messages of a server.</p>
     </li>
     <li>
         <h2>How Information is Used</h2>
@@ -38,8 +41,9 @@
     <li>
         <h2>Data Storage</h2>
         <p>
-            User data is stored securely and is only retained as long as necessary to provide services. Users may
-            request data deletion by contacting the developer.
+            User data is stored securely and is only retained as long as necessary to provide services. The stored
+            configuration of a server is deleted when the Bot is removed from it. Users may request data deletion by
+            contacting the developer.
         </p>
     </li>
     <li>
@@ -47,10 +51,11 @@
         <p>User data will not be sold or shared with third parties except:</p>
         <ul>
             <li>When required by law</li>
-            <li>With Discord as necessary for Bot operation</li>
+            <li>With Discord as necessary for the operation of the Bot and the website</li>
             <li>With service providers that assist in Bot operation (hosting, analytics)</li>
             <li>With partners or sponsors that support the Bots development financially</li>
         </ul>
+        <p>The number of servers the Bot is on is published on top.gg. This does not include any user data.</p>
     </li>
     <li>
         <h2>User Rights</h2>
@@ -60,11 +65,12 @@
             <li>Request correction of inaccurate data</li>
             <li>Request deletion of their data (may limit Bot functionality)</li>
         </ul>
+        <p>
+            For any of these,
+            <a href={communityUrl} target="_blank" rel="external noreferrer">join the Bots community server</a> and contact
+            the developer.
+        </p>
     </li>
-    <!--
-        draft, not approved by julius yet
-        On approval the "Last Updated" date above has to be changed.
-    -->
     <li>
         <h2>Website Login</h2>
         <p>
@@ -87,7 +93,11 @@
         <p>
             Your server list is not saved. It is only kept in the memory of the web server and reused for about a
             minute. The IDs of the servers you are an admin of are sent to the Bot's backend to find out which of them
-            the Bot is on.
+            the Bot is on, they are not saved there.
+        </p>
+        <p>
+            Avatars and server icons are loaded directly from Discord, so Discord receives your IP address when they are
+            shown.
         </p>
         <p>
             Logging out deletes the session cookie and asks Discord to revoke the access token. The website does not use
