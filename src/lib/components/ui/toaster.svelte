@@ -33,7 +33,7 @@
         --toaster-offset: var(--space-4);
         --toaster-gap: var(--space-2);
         --toast-bg: var(--color-surface);
-        --toast-border: var(--color-border-hover);
+        --toast-border: var(--color-border-popup);
         --toast-radius: var(--radius-l);
         --toast-shadow: var(--shadow-popup);
         --toast-padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);

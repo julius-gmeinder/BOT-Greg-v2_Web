@@ -338,6 +338,7 @@
         border-left: var(--space-1) solid var(--alert-preview-accent);
         border-radius: var(--radius-l);
         background: var(--color-embed-bg);
+        box-shadow: var(--shadow-resting);
         overflow-wrap: anywhere;
     }
 

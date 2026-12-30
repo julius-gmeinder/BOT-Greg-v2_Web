@@ -62,6 +62,7 @@
         --guild-menu-bg: var(--color-frame-control);
         --guild-menu-bg-hover: var(--color-frame-control-hover);
         --guild-menu-border: var(--color-frame-border);
+        --guild-menu-shadow: var(--shadow-resting);
         --guild-menu-radius: var(--radius-l);
         --guild-menu-height: calc(var(--size-control-m) + var(--space-2));
         --guild-menu-chevron-text: var(--color-text-muted);
@@ -78,6 +79,7 @@
         border: var(--border-width) solid var(--guild-menu-border);
         border-radius: var(--guild-menu-radius);
         background: var(--guild-menu-bg);
+        box-shadow: var(--guild-menu-shadow);
         font-weight: var(--font-weight-medium);
         line-height: var(--line-height-tight);
     }

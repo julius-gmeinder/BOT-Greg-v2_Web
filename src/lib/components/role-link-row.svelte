@@ -68,6 +68,7 @@
     .role-link-row {
         --role-link-row-bg: var(--color-surface);
         --role-link-row-border: var(--color-border);
+        --role-link-row-shadow: var(--shadow-resting);
         --role-link-row-radius: var(--radius-l);
         --role-link-row-padding: var(--space-3) var(--space-4);
         --role-link-row-gap: var(--space-4);
@@ -82,6 +83,7 @@
         border: var(--border-width) solid var(--role-link-row-border);
         border-radius: var(--role-link-row-radius);
         background: var(--role-link-row-bg);
+        box-shadow: var(--role-link-row-shadow);
     }
 
     .text {

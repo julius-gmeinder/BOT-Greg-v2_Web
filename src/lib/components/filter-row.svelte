@@ -49,6 +49,7 @@
     .filter-row {
         --filter-row-bg: var(--color-surface);
         --filter-row-border: var(--color-border);
+        --filter-row-shadow: var(--shadow-resting);
         --filter-row-radius: var(--radius-l);
         --filter-row-padding: var(--space-3) var(--space-4);
         --filter-row-gap: var(--space-4);
@@ -63,6 +64,7 @@
         border: var(--border-width) solid var(--filter-row-border);
         border-radius: var(--filter-row-radius);
         background: var(--filter-row-bg);
+        box-shadow: var(--filter-row-shadow);
     }
 
     .text {

@@ -175,7 +175,7 @@
     /* the list is rendered in a portal, so its vars live on :root */
     :global(:root) {
         --combobox-content-bg: var(--color-surface);
-        --combobox-content-border: var(--color-border-hover);
+        --combobox-content-border: var(--color-border-popup);
         --combobox-content-radius: var(--radius-l);
         --combobox-content-shadow: var(--shadow-popup);
         --combobox-content-max-height: var(--size-popup-max);

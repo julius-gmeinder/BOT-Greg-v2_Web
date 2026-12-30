@@ -55,9 +55,11 @@
 <style>
     .guild-row {
         --guild-row-bg: var(--color-surface);
-        --guild-row-bg-hover: var(--color-surface-hover);
+        --guild-row-bg-hover: var(--color-surface-raised);
         --guild-row-border: var(--color-border);
         --guild-row-border-hover: var(--color-border-hover);
+        --guild-row-shadow: var(--shadow-resting);
+        --guild-row-shadow-hover: var(--shadow-raised);
         --guild-row-radius: var(--radius-l);
         --guild-row-padding: var(--space-3) var(--space-4);
         --guild-row-gap: var(--space-4);
@@ -79,14 +81,17 @@
         border: var(--border-width) solid var(--guild-row-border);
         border-radius: var(--guild-row-radius);
         background: var(--guild-row-bg);
+        box-shadow: var(--guild-row-shadow);
         transition:
             background-color var(--guild-row-duration),
-            border-color var(--guild-row-duration);
+            border-color var(--guild-row-duration),
+            box-shadow var(--guild-row-duration);
     }
 
     .guild-row:hover {
         border-color: var(--guild-row-border-hover);
         background: var(--guild-row-bg-hover);
+        box-shadow: var(--guild-row-shadow-hover);
     }
 
     .icon {

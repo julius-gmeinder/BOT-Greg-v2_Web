@@ -30,6 +30,7 @@
         --attention-card-bg: var(--color-surface);
         --attention-card-border: var(--color-border);
         --attention-card-line: var(--color-border);
+        --attention-card-shadow: var(--shadow-resting);
         --attention-card-radius: var(--radius-l);
         --attention-card-header-padding: var(--space-4) var(--space-5);
         --attention-card-header-size: var(--font-size-l);
@@ -38,6 +39,7 @@
         border: var(--border-width) solid var(--attention-card-border);
         border-radius: var(--attention-card-radius);
         background: var(--attention-card-bg);
+        box-shadow: var(--attention-card-shadow);
     }
 
     /* same as a warning notice */

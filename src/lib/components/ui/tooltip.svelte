@@ -73,7 +73,7 @@
     /* rendered in a portal, so the vars live on :root */
     :global(:root) {
         --tooltip-bg: var(--color-surface);
-        --tooltip-border: var(--color-border-hover);
+        --tooltip-border: var(--color-border-popup);
         --tooltip-shadow: var(--shadow-popup);
         --tooltip-text: var(--color-text);
         --tooltip-radius: var(--radius-l);

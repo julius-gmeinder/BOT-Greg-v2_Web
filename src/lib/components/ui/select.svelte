@@ -205,7 +205,7 @@
     /* the list is rendered in a portal, so its vars live on :root */
     :global(:root) {
         --select-content-bg: var(--color-surface);
-        --select-content-border: var(--color-border-hover);
+        --select-content-border: var(--color-border-popup);
         --select-content-radius: var(--radius-l);
         --select-content-shadow: var(--shadow-popup);
         --select-content-max-height: var(--size-popup-max);

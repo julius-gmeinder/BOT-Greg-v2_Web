@@ -43,6 +43,7 @@
         --island-bg: var(--color-bg);
         --island-frame: var(--color-frame);
         --island-border: 0 0 0 var(--border-width) var(--color-frame-border);
+        --island-shadow: var(--shadow-raised);
         --island-radius: var(--radius-xl);
         --island-gap: var(--space-frame);
         --island-loading-opacity: var(--opacity-disabled);
@@ -54,7 +55,7 @@
         margin: var(--island-margin, 0 var(--island-gap) var(--island-gap));
         border-radius: var(--island-radius);
         background: var(--island-bg);
-        box-shadow: var(--island-border);
+        box-shadow: var(--island-border), var(--island-shadow);
     }
 
     main {
@@ -120,6 +121,7 @@
             border-radius: var(--island-radius);
             box-shadow:
                 var(--island-border),
+                var(--island-shadow),
                 0 0 0 100vmax var(--island-frame);
             pointer-events: none;
         }

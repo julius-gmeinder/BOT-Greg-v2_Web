@@ -4,10 +4,11 @@
     color-scheme: light dark;
 
     /* 1. raw values: palette */
-    --amber-100: #fdeec9;
+    --amber-100: #fef4db;
     --amber-300: #fdc75b;
     --amber-500: #fbac18;
     --amber-600: #e99c0a;
+    --amber-700: #b36f00;
     --amber-800: #8a5700;
     --amber-900: #4a3000;
     --amber-950: #2b2008;
@@ -16,11 +17,16 @@
     --sky-500: #5a9dc9;
     --sky-700: #235f88;
     --sky-950: #0f2230;
-    --stone-0: #ffffff;
-    --stone-50: #f6f6f5;
+    /* the greys of the light theme, only used there */
+    --paper-0: #ffffff;
+    --paper-50: #f8f8f7;
+    --paper-100: #f3f3f2;
+    --paper-150: #ecebea;
+    --paper-200: #e4e3e1;
+    --paper-250: #dad9d6;
+    --paper-300: #cbc9c6;
+    /* text of both themes, everything else in the dark one */
     --stone-100: #efeeed;
-    --stone-200: #e3e2e0;
-    --stone-250: #d9d7d4;
     --stone-300: #c6c4c1;
     --stone-400: #adaba8;
     --stone-500: #807e7b;
@@ -33,7 +39,7 @@
     --stone-950: #151514;
     --green-300: #85d6a1;
     --green-800: #17602f;
-    --red-100: #fde8e8;
+    --red-100: #fdeeee;
     --red-400: #ff7a7a;
     /* the error color of the bot, see its colorUtils */
     --red-500: #fb5050;
@@ -42,6 +48,7 @@
     --black-alpha-50: rgb(16 16 16 / 50%);
     --black-alpha-70: rgb(0 0 0 / 68%);
     --black-alpha-12: rgb(16 16 16 / 12%);
+    --black-alpha-6: rgb(16 16 16 / 6%);
 
     /* spacing */
     --space-1: 0.25rem;
@@ -129,21 +136,29 @@
     --layer-toast: 60;
 
     /* 2. meanings */
-    /* layers, every step up is lighter in both themes: frame (behind the island, holds the navigation), bg, surface */
-    --color-frame: light-dark(var(--stone-250), var(--stone-950));
-    --color-frame-border: light-dark(var(--stone-300), var(--stone-750));
-    --color-frame-hover: light-dark(var(--stone-300), var(--stone-850));
-    /* controls on the frame, only a small step lighter than it */
-    --color-frame-control: light-dark(var(--stone-200), var(--stone-850));
-    --color-frame-control-hover: light-dark(var(--stone-100), var(--stone-800));
-    --color-bg: light-dark(var(--stone-50), var(--stone-900));
-    --color-surface: light-dark(var(--stone-0), var(--stone-850));
+    /*
+     * light-dark(light, dark), both sides are picked on their own.
+     * layers: frame (behind the island, holds the navigation), bg, surface. Dark: every step up is lighter.
+     * Light: the steps are tiny and everything on top is white, the shadows below do the rest
+     */
+    --color-frame: light-dark(var(--paper-150), var(--stone-950));
+    --color-frame-border: light-dark(var(--paper-250), var(--stone-750));
+    --color-frame-hover: light-dark(var(--paper-200), var(--stone-850));
+    /* controls on the frame, lighter than it */
+    --color-frame-control: light-dark(var(--paper-0), var(--stone-850));
+    --color-frame-control-hover: light-dark(var(--paper-50), var(--stone-800));
+    --color-bg: light-dark(var(--paper-50), var(--stone-900));
+    --color-surface: light-dark(var(--paper-0), var(--stone-850));
+    /* a surface that comes closer: hovered cards, the save bar */
+    --color-surface-raised: light-dark(var(--paper-0), var(--stone-800));
     /* areas inside of a surface */
-    --color-surface-subtle: light-dark(var(--stone-100), var(--stone-800));
-    --color-surface-hover: light-dark(var(--stone-100), var(--stone-800));
-    --color-surface-active: light-dark(var(--stone-200), var(--stone-750));
-    --color-border: light-dark(var(--stone-200), var(--stone-750));
-    --color-border-hover: light-dark(var(--stone-400), var(--stone-600));
+    --color-surface-subtle: light-dark(var(--paper-100), var(--stone-800));
+    --color-surface-hover: light-dark(var(--paper-100), var(--stone-800));
+    --color-surface-active: light-dark(var(--paper-150), var(--stone-750));
+    --color-border: light-dark(var(--paper-200), var(--stone-750));
+    --color-border-hover: light-dark(var(--paper-300), var(--stone-600));
+    /* everything that floats: menus, lists, tooltips, toasts, the save bar */
+    --color-border-popup: light-dark(var(--paper-250), var(--stone-600));
     /* borders that are needed to see a control, at least 3:1 */
     --color-border-control: light-dark(var(--stone-500), var(--stone-500));
 
@@ -154,15 +169,15 @@
     --color-accent: var(--amber-500);
     --color-accent-hover: light-dark(var(--amber-600), var(--amber-300));
     --color-accent-text: var(--amber-950);
-    --color-accent-border: light-dark(var(--amber-800), var(--amber-500));
+    --color-accent-border: light-dark(var(--amber-600), var(--amber-500));
     --color-accent-soft: light-dark(var(--amber-100), var(--amber-900));
     /* the check of the active row in a list */
-    --color-selected: var(--color-accent-border);
+    --color-selected: light-dark(var(--amber-700), var(--amber-500));
     /* second accent, for everything that is not the brand or the main action: secondary buttons, links, focus */
     --color-accent-alt: var(--sky-400);
     --color-accent-alt-hover: light-dark(var(--sky-500), var(--sky-300));
     --color-accent-alt-text: var(--sky-950);
-    --color-accent-alt-border: light-dark(var(--sky-700), var(--sky-400));
+    --color-accent-alt-border: light-dark(transparent, var(--sky-400));
     --color-link: light-dark(var(--sky-700), var(--sky-300));
     --color-focus: light-dark(var(--sky-700), var(--sky-400));
     --color-note: light-dark(var(--sky-700), var(--sky-300));
@@ -192,7 +207,17 @@
     --color-alert-result-text: light-dark(#4b7300, var(--color-alert-result));
 
     --color-overlay: light-dark(var(--black-alpha-50), var(--black-alpha-70));
-    --shadow-popup: 0 6px 20px var(--black-alpha-12);
+    /* light-dark() only takes colors, so a shadow is turned off with a transparent one */
+    --color-shadow: light-dark(var(--black-alpha-6), transparent);
+    --color-shadow-popup: light-dark(transparent, var(--black-alpha-12));
+    /* on the page: cards, rows, buttons */
+    --shadow-resting: 0 1px 2px var(--color-shadow), 0 1px 4px var(--color-shadow);
+    /* hovered cards, the island */
+    --shadow-raised: 0 1px 2px var(--color-shadow), 0 4px 14px var(--color-shadow);
+    /* over the page. The last one is the one of the dark theme */
+    --shadow-popup:
+        0 2px 6px var(--color-shadow), 0 12px 32px var(--color-shadow), 0 16px 48px var(--color-shadow),
+        0 6px 20px var(--color-shadow-popup);
     --opacity-disabled: 0.55;
 }
 

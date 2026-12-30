@@ -49,14 +49,14 @@
 
 <style>
     .theme-toggle {
-        --theme-toggle-bg: var(--color-frame-control);
+        --theme-toggle-bg: light-dark(var(--color-frame-hover), var(--color-frame-control));
         --theme-toggle-border: var(--color-frame-border);
         --theme-toggle-radius: var(--radius-m);
         --theme-toggle-option-size: var(--size-control-s);
         --theme-toggle-option-text: var(--color-text-muted);
         --theme-toggle-option-text-hover: var(--color-text);
         /* lighter than the toggle in both themes */
-        --theme-toggle-option-bg-checked: light-dark(var(--color-bg), var(--color-surface-active));
+        --theme-toggle-option-bg-checked: light-dark(var(--color-surface), var(--color-surface-active));
         --theme-toggle-icon-size: var(--size-icon-m);
 
         display: inline-flex;

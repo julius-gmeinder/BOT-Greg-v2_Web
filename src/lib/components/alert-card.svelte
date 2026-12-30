@@ -71,7 +71,7 @@
     .on {
         --status-bg: var(--color-accent);
         --status-text: var(--color-accent-text);
-        --status-border: var(--color-accent-border);
+        --status-border: light-dark(transparent, var(--color-accent-border));
     }
 
     /* blue = the user has to act, like in the server overview */

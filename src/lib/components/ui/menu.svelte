@@ -40,7 +40,7 @@
     /* rendered in a portal, so the vars live on :root */
     :global(:root) {
         --menu-bg: var(--color-surface);
-        --menu-border: var(--color-border-hover);
+        --menu-border: var(--color-border-popup);
         --menu-radius: var(--radius-l);
         --menu-shadow: var(--shadow-popup);
         --menu-min-width: 11rem;
