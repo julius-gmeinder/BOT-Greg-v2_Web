@@ -3,6 +3,7 @@ import type { AlertConfigChange } from "#lib/models/index.ts";
 import { requireAdmin } from "#lib/server/access.ts";
 import { getAlertConfig, setAlertConfig } from "#lib/server/api/alerts.ts";
 import { getSettings } from "#lib/server/api/settings.ts";
+import { logChange } from "#lib/server/change-log.ts";
 import { getTextChannels } from "#lib/server/discord/channels.ts";
 import { getAlertState } from "#lib/server/guild-summary.ts";
 import { getMatchPreview } from "#lib/server/match-preview.ts";
@@ -34,7 +35,7 @@ export const load: PageServerLoad = async event => {
 export const actions: Actions = {
     save: async event => {
         const { guildId } = event.params;
-        await requireAdmin(event, guildId);
+        const guild = await requireAdmin(event, guildId);
 
         const changes = validateAlertConfig(await event.request.formData());
 
@@ -59,6 +60,8 @@ export const actions: Actions = {
         if (!result.ok && (result.code !== null || !(await isSaved(guildId, changes)))) {
             return fail(400, { message: result.message });
         }
+
+        logChange(event, guild, "alerts", "alert channels saved");
 
         return { ok: true };
     }

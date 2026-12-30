@@ -8,7 +8,7 @@
 
 <LegalText>
     <h1>Privacy Policy</h1>
-    <i>Last Updated: 30.12.2026</i>
+    <i>Last Updated: 31.12.2026</i>
 
     <p>
         This Privacy Policy describes how BOT Greg ("the Bot") and this website collect, use, and share information when
@@ -23,8 +23,8 @@
                 <li>The ID, name and member count of servers the Bot is on</li>
                 <li>The configuration of a server: settings, filters, and the IDs of the channels and roles in use</li>
                 <li>
-                    Logs of used commands: the name of the command, the server, and the user ID and username of the user
-                    who ran it
+                    Logs of used commands and of changes on this website: the name of the command or the kind of change,
+                    the server, and the user ID and username of the user who did it
                 </li>
                 <li>Which alerts a server got: the match, the type of the alert and the time</li>
                 <li>

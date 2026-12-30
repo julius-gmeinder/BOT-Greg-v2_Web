@@ -4,6 +4,7 @@ import { requireAdmin } from "#lib/server/access.ts";
 import { getSuggestions } from "#lib/server/api/autocomplete.ts";
 import { getFilters } from "#lib/server/api/filters.ts";
 import { getSettings } from "#lib/server/api/settings.ts";
+import { logChange } from "#lib/server/change-log.ts";
 import { getRoles } from "#lib/server/discord/roles.ts";
 import { addFilter, deleteFilter } from "#lib/server/role-management.ts";
 import { validateFilter } from "#lib/server/validators/filter.ts";
@@ -40,7 +41,7 @@ export const load: PageServerLoad = async event => {
 export const actions: Actions = {
     add: async event => {
         const { guildId } = event.params;
-        await requireAdmin(event, guildId);
+        const guild = await requireAdmin(event, guildId);
 
         const filter = validateFilter(await event.request.formData());
 
@@ -56,12 +57,18 @@ export const actions: Actions = {
 
         const result = await addFilter(guildId, filter);
 
-        return result.ok ? { ok: true } : fail(400, { message: result.message });
+        if (!result.ok) {
+            return fail(400, { message: result.message });
+        }
+
+        logChange(event, guild, "filters", "filter added");
+
+        return { ok: true };
     },
 
     delete: async event => {
         const { guildId } = event.params;
-        await requireAdmin(event, guildId);
+        const guild = await requireAdmin(event, guildId);
 
         const filterId = (await event.request.formData()).get("filterId");
 
@@ -71,7 +78,13 @@ export const actions: Actions = {
 
         const result = await deleteFilter(guildId, filterId);
 
-        return result.ok ? { ok: true } : fail(400, { message: result.message });
+        if (!result.ok) {
+            return fail(400, { message: result.message });
+        }
+
+        logChange(event, guild, "filters", "filter deleted");
+
+        return { ok: true };
     }
 };
 

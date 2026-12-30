@@ -3,6 +3,7 @@ import type { ActionResult, Role } from "#lib/models/index.ts";
 import { requireAdmin } from "#lib/server/access.ts";
 import { getRoleLinksTree } from "#lib/server/api/role-links.ts";
 import { getSettings } from "#lib/server/api/settings.ts";
+import { logChange } from "#lib/server/change-log.ts";
 import { getRoles } from "#lib/server/discord/roles.ts";
 import { getLinkableRoles, linkRoles, unlinkRoles } from "#lib/server/role-management.ts";
 import { validateRoleLink } from "#lib/server/validators/role-link.ts";
@@ -41,15 +42,16 @@ export const load: PageServerLoad = async event => {
 };
 
 export const actions: Actions = {
-    link: event => change(event, linkRoles),
-    unlink: event => change(event, unlinkRoles)
+    link: event => change(event, linkRoles, "role link added"),
+    unlink: event => change(event, unlinkRoles, "role link deleted")
 };
 
 async function change(
     event: RequestEvent,
-    apply: (guildId: string, botRoleId: string, linkedRoleId: string) => Promise<ActionResult>
+    apply: (guildId: string, botRoleId: string, linkedRoleId: string) => Promise<ActionResult>,
+    message: string
 ) {
-    await requireAdmin(event, event.params.guildId);
+    const guild = await requireAdmin(event, event.params.guildId);
 
     const input = validateRoleLink(await event.request.formData());
 
@@ -59,7 +61,13 @@ async function change(
 
     const result = await apply(event.params.guildId, input.botRoleId, input.linkedRoleId);
 
-    return result.ok ? { ok: true } : fail(400, { message: result.message });
+    if (!result.ok) {
+        return fail(400, { message: result.message });
+    }
+
+    logChange(event, guild, "roles", message);
+
+    return { ok: true };
 }
 
 function toView(id: string, role: Role | undefined) {

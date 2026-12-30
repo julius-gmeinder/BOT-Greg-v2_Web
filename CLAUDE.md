@@ -33,6 +33,7 @@ browser ── web ──► api (config, rules, database) ◄── bot
 - everything that needs discord + api together is in `lib/server/role-management.ts`, the order of the calls matters
 - tokens never in logs or in data sent to the browser
 - `logger` also sends every log to the api (table `Logs`), `{ toDatabase: false }` only writes to the console. Add `guildId` and `category` if a log is about a server
+- every action calls `logChange` after it saved something, like the bot logs its commands
 - the lines of the logger are built in `log-format.ts`, the `vite.config.ts` uses it for the requests of the dev server
 - `sendToApi` sends the logged in user with every change, the api saves them in the audit log of the server
 - event tier `0` is Major: compare with `null`, never `if (eventTier)`
