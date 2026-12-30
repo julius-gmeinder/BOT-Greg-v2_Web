@@ -2,11 +2,11 @@
     import Link from "~icons/ph/link-bold";
     import { enhance } from "$app/forms";
     import { resolve } from "$app/paths";
-    import ActionCard from "#lib/components/action-card.svelte";
-    import PageHeader from "#lib/components/page-header.svelte";
-    import RoleLinkRow from "#lib/components/role-link-row.svelte";
-    import RoleMention from "#lib/components/role-mention.svelte";
-    import { submitAction } from "#lib/components/submit-action.ts";
+    import ActionCard from "#lib/components/config/action-card.svelte";
+    import PageHeader from "#lib/components/layout/page-header.svelte";
+    import RoleLinkRow from "#lib/components/config/role-link-row.svelte";
+    import RoleMention from "#lib/components/discord/role-mention.svelte";
+    import { submitAction } from "#lib/components/config/submit-action.ts";
     import Button from "#lib/components/ui/button.svelte";
     import Counter from "#lib/components/ui/counter.svelte";
     import Dialog from "#lib/components/ui/dialog.svelte";

@@ -1,6 +1,6 @@
 <script lang="ts">
     import ChevronRight from "~icons/ph/caret-right-bold";
-    import ChannelMention from "#lib/components/channel-mention.svelte";
+    import ChannelMention from "#lib/components/discord/channel-mention.svelte";
     import type { StatusItem } from "#lib/server/setup-status.ts";
 
     type Props = { item: StatusItem; href: string };

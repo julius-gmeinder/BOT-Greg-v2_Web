@@ -1,7 +1,7 @@
 <script lang="ts">
     import SlidersHorizontal from "~icons/ph/sliders-horizontal-bold";
     import { resolve } from "$app/paths";
-    import GuildIcon from "#lib/components/guild-icon.svelte";
+    import GuildIcon from "#lib/components/discord/guild-icon.svelte";
     import Button from "#lib/components/ui/button.svelte";
     import type { GuildView } from "#lib/models/index.ts";
     import type { GuildSummary } from "#lib/server/guild-summary.ts";

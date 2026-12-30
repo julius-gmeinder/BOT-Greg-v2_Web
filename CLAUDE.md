@@ -38,9 +38,11 @@ browser ── web ──► api (config, rules, database) ◄── bot
 
 - styles in the `<style>` block of the component / page
 - `styles/vars.css` has everything shared: 1. raw values (palette, spacing, sizes) 2. meanings (surface, accent, hover) with `light-dark()`
-- vars of a single component are declared in its `<style>` block, built from the shared ones, e. g. `--select-item-bg-hover`
+- vars of a single component are declared in its `<style>` block, built from the shared ones, e. g. `--select-trigger-bg-hover`
 - no fixed values in the rules, always a var
 - icons: Phosphor Bold, `import Bell from "~icons/ph/bell-bold"` (`unplugin-icons`), only the used ones end up in the build
+- `styles/popup.css`: look of everything that opens (`popup`, `popup-item`), the components only add what is different
+- `components/`: `ui` (generic), `discord` (mentions, server icon), `layout` (header, sidebar, island), `landing` (start page), `config` (config pages)
 - Bits UI is only imported in `components/ui`, every component is wrapped once
 
 ## tests

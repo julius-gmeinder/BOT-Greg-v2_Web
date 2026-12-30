@@ -2,11 +2,11 @@
     import ExternalLink from "~icons/ph/arrow-square-out-bold";
     import RotateCw from "~icons/ph/arrow-clockwise-bold";
     import { refreshAll } from "$app/navigation";
-    import GuildCard from "#lib/components/guild-card.svelte";
-    import GuildRow from "#lib/components/guild-row.svelte";
-    import Island from "#lib/components/island.svelte";
-    import PageHeader from "#lib/components/page-header.svelte";
-    import SiteHeader from "#lib/components/site-header.svelte";
+    import GuildCard from "#lib/components/config/guild-card.svelte";
+    import GuildRow from "#lib/components/config/guild-row.svelte";
+    import Island from "#lib/components/layout/island.svelte";
+    import PageHeader from "#lib/components/layout/page-header.svelte";
+    import SiteHeader from "#lib/components/layout/site-header.svelte";
     import Button from "#lib/components/ui/button.svelte";
     import type { PageProps } from "./$types";
 

@@ -1,7 +1,7 @@
 <script lang="ts">
-    import Island from "#lib/components/island.svelte";
-    import SiteFooter from "#lib/components/site-footer.svelte";
-    import SiteHeader from "#lib/components/site-header.svelte";
+    import Island from "#lib/components/layout/island.svelte";
+    import SiteFooter from "#lib/components/layout/site-footer.svelte";
+    import SiteHeader from "#lib/components/layout/site-header.svelte";
     import type { LayoutProps } from "./$types";
 
     let { data, children }: LayoutProps = $props();

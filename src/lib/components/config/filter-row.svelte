@@ -1,6 +1,6 @@
 <script lang="ts">
     import Trash from "~icons/ph/trash-bold";
-    import RoleMention from "#lib/components/role-mention.svelte";
+    import RoleMention from "#lib/components/discord/role-mention.svelte";
     import Badge from "#lib/components/ui/badge.svelte";
     import Button from "#lib/components/ui/button.svelte";
     import Row from "#lib/components/ui/row.svelte";

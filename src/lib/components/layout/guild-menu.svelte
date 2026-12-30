@@ -4,7 +4,7 @@
     import Server from "~icons/ph/hard-drives-bold";
     import { resolve } from "$app/paths";
     import { page } from "$app/state";
-    import GuildIcon from "#lib/components/guild-icon.svelte";
+    import GuildIcon from "#lib/components/discord/guild-icon.svelte";
     import Menu from "#lib/components/ui/menu.svelte";
     import MenuItem from "#lib/components/ui/menu-item.svelte";
     import type { GuildView } from "#lib/models/index.ts";

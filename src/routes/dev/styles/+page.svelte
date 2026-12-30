@@ -3,10 +3,10 @@
     import Save from "~icons/ph/floppy-disk-bold";
     import Trash from "~icons/ph/trash-bold";
     import { page } from "$app/state";
-    import ActionCard from "#lib/components/action-card.svelte";
-    import ChannelMention from "#lib/components/channel-mention.svelte";
-    import RoleMention from "#lib/components/role-mention.svelte";
-    import ThemeToggle from "#lib/components/theme-toggle.svelte";
+    import ActionCard from "#lib/components/config/action-card.svelte";
+    import ChannelMention from "#lib/components/discord/channel-mention.svelte";
+    import RoleMention from "#lib/components/discord/role-mention.svelte";
+    import ThemeToggle from "#lib/components/layout/theme-toggle.svelte";
     import Badge from "#lib/components/ui/badge.svelte";
     import Button from "#lib/components/ui/button.svelte";
     import Card from "#lib/components/ui/card.svelte";

@@ -1,5 +1,5 @@
 <script lang="ts">
-    import PageMeta from "#lib/components/page-meta.svelte";
+    import PageMeta from "#lib/components/layout/page-meta.svelte";
     import { communityUrl, repositoryUrls } from "#lib/utils/links.ts";
 </script>
 

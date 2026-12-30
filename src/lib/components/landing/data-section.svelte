@@ -1,8 +1,8 @@
 <!-- where the data of Greg comes from -->
 <script lang="ts">
-    import LandingExamples from "#lib/components/landing-examples.svelte";
-    import LandingPart from "#lib/components/landing-part.svelte";
-    import LandingSection from "#lib/components/landing-section.svelte";
+    import LandingExamples from "#lib/components/landing/landing-examples.svelte";
+    import LandingPart from "#lib/components/landing/landing-part.svelte";
+    import LandingSection from "#lib/components/landing/landing-section.svelte";
     import Badge from "#lib/components/ui/badge.svelte";
     import { liquipediaUrl, vrsUrl } from "#lib/utils/links.ts";
 

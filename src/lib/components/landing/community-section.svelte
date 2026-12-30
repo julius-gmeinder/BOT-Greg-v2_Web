@@ -1,7 +1,7 @@
 <script lang="ts">
     import Heart from "~icons/ph/heart-bold";
-    import LandingPart from "#lib/components/landing-part.svelte";
-    import LandingSection from "#lib/components/landing-section.svelte";
+    import LandingPart from "#lib/components/landing/landing-part.svelte";
+    import LandingSection from "#lib/components/landing/landing-section.svelte";
     import Button from "#lib/components/ui/button.svelte";
     import { communityUrl, topggUrl } from "#lib/utils/links.ts";
 </script>

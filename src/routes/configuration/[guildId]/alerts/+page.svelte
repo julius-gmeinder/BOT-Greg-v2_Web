@@ -1,9 +1,9 @@
 <script lang="ts">
-    import ChannelMention from "#lib/components/channel-mention.svelte";
-    import ChannelSetting from "#lib/components/channel-setting.svelte";
-    import NextMatch from "#lib/components/next-match.svelte";
-    import PageHeader from "#lib/components/page-header.svelte";
-    import SaveBar from "#lib/components/save-bar.svelte";
+    import ChannelMention from "#lib/components/discord/channel-mention.svelte";
+    import ChannelSetting from "#lib/components/config/channel-setting.svelte";
+    import NextMatch from "#lib/components/config/next-match.svelte";
+    import PageHeader from "#lib/components/layout/page-header.svelte";
+    import SaveBar from "#lib/components/config/save-bar.svelte";
     import { buildDiff } from "#lib/utils/diff.ts";
     import type { PageProps } from "./$types";
 

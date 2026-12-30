@@ -3,12 +3,12 @@
     import ExternalLink from "~icons/ph/arrow-square-out-bold";
     import SlidersHorizontal from "~icons/ph/sliders-horizontal-bold";
     import { resolve } from "$app/paths";
-    import AlertPreview from "#lib/components/alert-preview.svelte";
-    import CommunitySection from "#lib/components/community-section.svelte";
-    import DataSection from "#lib/components/data-section.svelte";
-    import FeatureOverview from "#lib/components/feature-overview.svelte";
-    import PageMeta from "#lib/components/page-meta.svelte";
-    import { createSlideshow } from "#lib/components/slideshow.svelte.ts";
+    import AlertPreview from "#lib/components/landing/alert-preview.svelte";
+    import CommunitySection from "#lib/components/landing/community-section.svelte";
+    import DataSection from "#lib/components/landing/data-section.svelte";
+    import FeatureOverview from "#lib/components/landing/feature-overview.svelte";
+    import PageMeta from "#lib/components/layout/page-meta.svelte";
+    import { createSlideshow } from "#lib/components/landing/slideshow.svelte.ts";
     import Button from "#lib/components/ui/button.svelte";
     import type { PageProps } from "./$types";
 

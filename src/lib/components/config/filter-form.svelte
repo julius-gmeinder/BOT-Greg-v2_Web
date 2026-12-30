@@ -1,7 +1,7 @@
 <script lang="ts">
     import Plus from "~icons/ph/plus-bold";
     import { enhance } from "$app/forms";
-    import { submitAction } from "#lib/components/submit-action.ts";
+    import { submitAction } from "#lib/components/config/submit-action.ts";
     import Button from "#lib/components/ui/button.svelte";
     import Combobox from "#lib/components/ui/combobox.svelte";
     import Select from "#lib/components/ui/select.svelte";

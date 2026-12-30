@@ -1,8 +1,8 @@
 <script lang="ts">
     import { page } from "$app/state";
-    import Island from "#lib/components/island.svelte";
-    import Sidebar from "#lib/components/sidebar.svelte";
-    import SkipLink from "#lib/components/skip-link.svelte";
+    import Island from "#lib/components/layout/island.svelte";
+    import Sidebar from "#lib/components/layout/sidebar.svelte";
+    import SkipLink from "#lib/components/layout/skip-link.svelte";
     import type { LayoutProps } from "./$types";
 
     let { data, children }: LayoutProps = $props();

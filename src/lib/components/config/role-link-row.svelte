@@ -1,6 +1,6 @@
 <script lang="ts">
     import Link from "~icons/ph/link-bold";
-    import RoleMention from "#lib/components/role-mention.svelte";
+    import RoleMention from "#lib/components/discord/role-mention.svelte";
     import Button from "#lib/components/ui/button.svelte";
     import Row from "#lib/components/ui/row.svelte";
 

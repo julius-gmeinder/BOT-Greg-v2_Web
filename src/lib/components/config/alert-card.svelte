@@ -3,8 +3,8 @@
     import Bell from "~icons/ph/bell-bold";
     import BellOff from "~icons/ph/bell-slash-bold";
     import Pause from "~icons/ph/pause-bold";
-    import ChannelMention from "#lib/components/channel-mention.svelte";
-    import NextMatch from "#lib/components/next-match.svelte";
+    import ChannelMention from "#lib/components/discord/channel-mention.svelte";
+    import NextMatch from "#lib/components/config/next-match.svelte";
     import Card from "#lib/components/ui/card.svelte";
     import type { MatchPreview } from "#lib/models/index.ts";
     import type { AlertState } from "#lib/server/guild-summary.ts";

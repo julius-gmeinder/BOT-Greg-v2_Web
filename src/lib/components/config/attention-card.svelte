@@ -1,6 +1,6 @@
 <!-- everything the user should look at in one card. Looks like a warning while something is broken -->
 <script lang="ts">
-    import StatusItem from "#lib/components/status-item.svelte";
+    import StatusItem from "#lib/components/config/status-item.svelte";
     import type { StatusItem as Item } from "#lib/server/setup-status.ts";
 
     type Props = {

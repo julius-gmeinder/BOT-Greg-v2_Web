@@ -1,11 +1,11 @@
 <script lang="ts">
     import type { PageProps } from "./$types";
     import { enhance } from "$app/forms";
-    import ActionCard from "#lib/components/action-card.svelte";
-    import PageHeader from "#lib/components/page-header.svelte";
-    import SaveBar from "#lib/components/save-bar.svelte";
-    import SettingRow from "#lib/components/setting-row.svelte";
-    import { submitAction } from "#lib/components/submit-action.ts";
+    import ActionCard from "#lib/components/config/action-card.svelte";
+    import PageHeader from "#lib/components/layout/page-header.svelte";
+    import SaveBar from "#lib/components/config/save-bar.svelte";
+    import SettingRow from "#lib/components/config/setting-row.svelte";
+    import { submitAction } from "#lib/components/config/submit-action.ts";
     import Button from "#lib/components/ui/button.svelte";
     import Card from "#lib/components/ui/card.svelte";
     import Dialog from "#lib/components/ui/dialog.svelte";

@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { Snippet } from "svelte";
-    import ChannelMention from "#lib/components/channel-mention.svelte";
+    import ChannelMention from "#lib/components/discord/channel-mention.svelte";
     import Card from "#lib/components/ui/card.svelte";
     import Select from "#lib/components/ui/select.svelte";
     import Switch from "#lib/components/ui/switch.svelte";

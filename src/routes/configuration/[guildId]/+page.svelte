@@ -1,8 +1,8 @@
 <script lang="ts">
     import { resolve } from "$app/paths";
-    import AlertCard from "#lib/components/alert-card.svelte";
-    import AttentionCard from "#lib/components/attention-card.svelte";
-    import PageHeader from "#lib/components/page-header.svelte";
+    import AlertCard from "#lib/components/config/alert-card.svelte";
+    import AttentionCard from "#lib/components/config/attention-card.svelte";
+    import PageHeader from "#lib/components/layout/page-header.svelte";
     import Badge from "#lib/components/ui/badge.svelte";
     import Card from "#lib/components/ui/card.svelte";
     import { maxFilters } from "#lib/utils/filter.ts";

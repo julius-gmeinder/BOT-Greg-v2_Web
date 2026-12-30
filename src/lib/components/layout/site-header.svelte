@@ -2,11 +2,11 @@
     import LogIn from "~icons/ph/sign-in-bold";
     import { resolve } from "$app/paths";
     import { page } from "$app/state";
-    import Brand from "#lib/components/brand.svelte";
-    import { currentTheme } from "#lib/components/current-theme.ts";
-    import Profile from "#lib/components/profile.svelte";
-    import SkipLink from "#lib/components/skip-link.svelte";
-    import ThemeToggle from "#lib/components/theme-toggle.svelte";
+    import Brand from "#lib/components/layout/brand.svelte";
+    import { currentTheme } from "#lib/components/layout/current-theme.ts";
+    import Profile from "#lib/components/layout/profile.svelte";
+    import SkipLink from "#lib/components/layout/skip-link.svelte";
+    import ThemeToggle from "#lib/components/layout/theme-toggle.svelte";
     import Button from "#lib/components/ui/button.svelte";
     import type { Profile as ProfileData, Theme } from "#lib/models/index.ts";
 

@@ -10,11 +10,11 @@
     import { afterNavigate } from "$app/navigation";
     import { resolve } from "$app/paths";
     import { page } from "$app/state";
-    import Brand from "#lib/components/brand.svelte";
-    import { currentTheme } from "#lib/components/current-theme.ts";
-    import GuildMenu from "#lib/components/guild-menu.svelte";
-    import Profile from "#lib/components/profile.svelte";
-    import ThemeToggle from "#lib/components/theme-toggle.svelte";
+    import Brand from "#lib/components/layout/brand.svelte";
+    import { currentTheme } from "#lib/components/layout/current-theme.ts";
+    import GuildMenu from "#lib/components/layout/guild-menu.svelte";
+    import Profile from "#lib/components/layout/profile.svelte";
+    import ThemeToggle from "#lib/components/layout/theme-toggle.svelte";
     import Button from "#lib/components/ui/button.svelte";
     import Dialog from "#lib/components/ui/dialog.svelte";
     import type { GuildView, Profile as ProfileData, Theme } from "#lib/models/index.ts";

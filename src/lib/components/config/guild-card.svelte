@@ -1,6 +1,6 @@
 <script lang="ts">
     import ExternalLink from "~icons/ph/arrow-square-out-bold";
-    import GuildIcon from "#lib/components/guild-icon.svelte";
+    import GuildIcon from "#lib/components/discord/guild-icon.svelte";
     import Button from "#lib/components/ui/button.svelte";
     import type { GuildView } from "#lib/models/index.ts";
 

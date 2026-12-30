@@ -18,8 +18,8 @@
     import twitch from "#lib/assets/streams/twitch.png";
     import youtube from "#lib/assets/streams/youtube.png";
     import versus from "#lib/assets/versus.png";
-    import RoleMention from "#lib/components/role-mention.svelte";
-    import type { Slideshow } from "#lib/components/slideshow.svelte.ts";
+    import RoleMention from "#lib/components/discord/role-mention.svelte";
+    import type { Slideshow } from "#lib/components/landing/slideshow.svelte.ts";
 
     // the color Greg gives his roles
     const roleColor = 0xfbac18;

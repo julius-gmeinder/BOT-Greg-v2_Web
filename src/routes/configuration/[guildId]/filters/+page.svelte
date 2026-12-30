@@ -2,12 +2,12 @@
     import Plus from "~icons/ph/plus-bold";
     import type { PageProps } from "./$types";
     import { enhance } from "$app/forms";
-    import ActionCard from "#lib/components/action-card.svelte";
-    import FilterRow from "#lib/components/filter-row.svelte";
-    import FilterForm from "#lib/components/filter-form.svelte";
-    import PageHeader from "#lib/components/page-header.svelte";
-    import RoleMention from "#lib/components/role-mention.svelte";
-    import { submitAction } from "#lib/components/submit-action.ts";
+    import ActionCard from "#lib/components/config/action-card.svelte";
+    import FilterRow from "#lib/components/config/filter-row.svelte";
+    import FilterForm from "#lib/components/config/filter-form.svelte";
+    import PageHeader from "#lib/components/layout/page-header.svelte";
+    import RoleMention from "#lib/components/discord/role-mention.svelte";
+    import { submitAction } from "#lib/components/config/submit-action.ts";
     import Button from "#lib/components/ui/button.svelte";
     import Counter from "#lib/components/ui/counter.svelte";
     import Dialog from "#lib/components/ui/dialog.svelte";
