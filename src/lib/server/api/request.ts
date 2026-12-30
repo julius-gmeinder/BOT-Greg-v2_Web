@@ -2,6 +2,7 @@ import { error } from "@sveltejs/kit";
 import { API_BASE } from "$app/env/private";
 import type { ApiResult } from "#lib/models/index.ts";
 import logger from "#lib/server/logger.ts";
+import { buildUrl } from "./url.ts";
 
 const timeout = 10_000;
 
@@ -31,7 +32,7 @@ export async function getFromApi<T>(path: string, query?: Record<string, string>
     let status = 0;
 
     try {
-        const res = await fetch(buildUrl(path, query), {
+        const res = await fetch(buildUrl(API_BASE, path, query), {
             headers: { Accept: "application/json" },
             signal: AbortSignal.timeout(timeout)
         });
@@ -42,10 +43,10 @@ export async function getFromApi<T>(path: string, query?: Record<string, string>
         }
 
         if (status !== 404) {
-            logger.error("api", `GET ${path} answered ${status}`);
+            logger.error("api", `GET ${path} answered ${status}`, undefined, { category: "RequestFailed" });
         }
     } catch (err) {
-        logger.error("api", `GET ${path} failed`, err);
+        logger.error("api", `GET ${path} failed`, err, { category: "RequestFailed" });
     }
 
     if (status === 404) {
@@ -68,7 +69,7 @@ export async function sendToApi<T = null>(
     }
 
     try {
-        const res = await fetch(buildUrl(path, options.query), {
+        const res = await fetch(buildUrl(API_BASE, path, options.query), {
             method,
             headers,
             body: options.body === undefined ? undefined : JSON.stringify(options.body),
@@ -85,11 +86,13 @@ export async function sendToApi<T = null>(
 
         // the text of a 5xx is a stack trace or proxy page, no code of the api. null = unclear if the change was saved
         const code = res.status >= 500 ? null : await readErrorCode(res);
-        logger.warn("api", `${method} ${path} answered ${res.status}${code ? ` (${code.slice(0, 100)})` : ""}`);
+        logger.warn("api", `${method} ${path} answered ${res.status}${code ? ` (${code.slice(0, 100)})` : ""}`, {
+            category: "RequestFailed"
+        });
 
         return { ok: false, code, message: getMessage(res.status, code, options.messages) };
     } catch (err) {
-        logger.error("api", `${method} ${path} failed`, err);
+        logger.error("api", `${method} ${path} failed`, err, { category: "RequestFailed" });
 
         return { ok: false, code: null, message: unreachable };
     }
@@ -111,13 +114,6 @@ export async function readErrorCode(res: Response): Promise<string | null> {
     } catch {
         return text;
     }
-}
-
-// API_BASE may or may not end with a slash
-function buildUrl(path: string, query?: Record<string, string>): string {
-    const url = `${API_BASE.replace(/\/+$/, "")}/${path}`;
-
-    return query ? `${url}?${new URLSearchParams(query).toString()}` : url;
 }
 
 function getMessage(status: number, code: string | null, messages: ErrorMessages = {}): string {

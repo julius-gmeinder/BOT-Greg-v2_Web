@@ -32,7 +32,7 @@ export const GET: RequestHandler = async ({ cookies, url }) => {
     const code = url.searchParams.get("code");
 
     if (discordError !== null || !code) {
-        logger.warn("login", "discord sent the user back without a code");
+        logger.warn("login", "discord sent the user back without a code", { category: "LoginFailed" });
         unreachable();
     }
 
@@ -54,7 +54,7 @@ async function createSession(code: string): Promise<Session> {
             expiresAt: Math.min(token.expiresAt, Date.now() + maxSessionMs)
         };
     } catch (err) {
-        logger.error("login", "unable to log a user in", err);
+        logger.error("login", "unable to log a user in", err, { category: "LoginFailed" });
         unreachable();
     }
 }

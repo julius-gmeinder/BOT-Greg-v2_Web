@@ -55,7 +55,7 @@ export async function readGuildData<T>(path: string): Promise<T> {
 }
 
 export function fail(message: string, err?: unknown): never {
-    logger.error("discord", message, err);
+    logger.error("discord", message, err, { category: "RequestFailed" });
     error(502, discordUnreachable);
 }
 
@@ -69,12 +69,14 @@ async function request(method: string, path: string, authorization: string, body
     const retryAfter = await readRetryAfter(res);
 
     if (retryAfter === null || retryAfter > maxRetryAfter) {
-        logger.warn("discord", `${method} ${path} is rate limited, not retrying`);
+        logger.warn("discord", `${method} ${path} is rate limited, not retrying`, { category: "RequestFailed" });
 
         return res;
     }
 
-    logger.warn("discord", `${method} ${path} is rate limited, retrying in ${retryAfter}s`);
+    logger.warn("discord", `${method} ${path} is rate limited, retrying in ${retryAfter}s`, {
+        category: "RequestFailed"
+    });
     await new Promise(resolve => setTimeout(resolve, retryAfter * 1000));
 
     return send(method, path, authorization, body);

@@ -114,7 +114,10 @@ export function addFilter(guildId: string, filter: FilterProps): Promise<ActionR
                 throw err;
             }
 
-            logger.error("roles", `unable to create a filter role on ${guildId}`, err);
+            logger.error("roles", `unable to create a filter role on ${guildId}`, err, {
+                category: "RoleFailed",
+                guildId
+            });
 
             return fail("The role of the filter could not be created. Please check Gregs permissions and try again");
         }
@@ -252,7 +255,7 @@ async function run(guildId: string, action: () => Promise<ActionResult>): Promis
             return fail(err.body.message);
         }
 
-        logger.error("roles", `unexpected error on ${guildId}`, err);
+        logger.error("roles", `unexpected error on ${guildId}`, err, { guildId });
 
         return fail(messages.generic);
     }
@@ -325,7 +328,10 @@ async function enableRoleManagement(guildId: string, changes: Partial<GuildSetti
             throw err;
         }
 
-        logger.error("roles", `unable to create the roles of the role management on ${guildId}`, err);
+        logger.error("roles", `unable to create the roles of the role management on ${guildId}`, err, {
+            category: "RoleFailed",
+            guildId
+        });
 
         return fail("The roles could not be created. Please check Gregs permissions and try again");
     }
@@ -472,7 +478,8 @@ async function checkApplied(
         logger.error(
             "roles",
             `unclear if the change on ${guildId} was saved, keeping the roles ${roleIds.join(", ")}`,
-            err
+            err,
+            { category: "RoleFailed", guildId }
         );
 
         return null;

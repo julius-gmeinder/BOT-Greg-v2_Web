@@ -26,6 +26,10 @@
                     Logs of used commands: the name of the command, the server, and the user ID and username of the user
                     who ran it
                 </li>
+                <li>
+                    Technical logs of the Bot and this website, e. g. errors. They can contain the ID and name of a
+                    server
+                </li>
             </ul>
             <p>The Bot does not store the messages of a server.</p>
         </li>
@@ -44,8 +48,8 @@
             <h2>Data Storage</h2>
             <p>
                 User data is stored securely and is only retained as long as necessary to provide services. The stored
-                configuration of a server is deleted when the Bot is removed from it. Users may request data deletion by
-                contacting the developer.
+                configuration of a server is deleted when the Bot is removed from it. Logs are deleted after 30 days.
+                Users may request data deletion by contacting the developer.
             </p>
         </li>
         <li>

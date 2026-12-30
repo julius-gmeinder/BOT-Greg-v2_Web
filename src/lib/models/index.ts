@@ -1,6 +1,7 @@
 export * from "./alerts.ts";
 export * from "./discord.ts";
 export * from "./filters.ts";
+export * from "./logs.ts";
 export * from "./results.ts";
 export * from "./roles.ts";
 export * from "./schedule.ts";

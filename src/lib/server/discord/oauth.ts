@@ -41,10 +41,12 @@ export async function revokeToken(token: string): Promise<void> {
         const res = await postForm("/oauth2/token/revoke", { token, token_type_hint: "access_token" });
 
         if (!res.ok) {
-            logger.warn("login", `unable to revoke a token, discord answered with ${res.status}`);
+            logger.warn("login", `unable to revoke a token, discord answered with ${res.status}`, {
+                category: "RequestFailed"
+            });
         }
     } catch (err) {
-        logger.error("login", "unable to revoke a token", err);
+        logger.error("login", "unable to revoke a token", err, { category: "RequestFailed" });
     }
 }
 

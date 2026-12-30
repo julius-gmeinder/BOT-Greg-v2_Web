@@ -42,7 +42,9 @@ export const handleError: HandleServerError = ({ kind, error, event }) => {
     }
 
     // route id instead of the url, the url can contain a login code
-    logger.error("server", `${event.request.method} ${event.route.id ?? "unknown route"} failed`, error);
+    logger.error("server", `${event.request.method} ${event.route.id ?? "unknown route"} failed`, error, {
+        category: "RequestFailed"
+    });
 
     return { message: "Something went wrong, please try again in a moment" };
 };

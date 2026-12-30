@@ -56,10 +56,16 @@ export async function deleteRoles(guildId: string, roleIds: string[]): Promise<v
 
             // 404 = already deleted
             if (!res.ok && res.status !== 404) {
-                logger.warn("discord", `deleting role ${roleId} in ${guildId} answered ${res.status}`);
+                logger.warn("discord", `deleting role ${roleId} in ${guildId} answered ${res.status}`, {
+                    category: "RoleFailed",
+                    guildId
+                });
             }
         } catch (err) {
-            logger.error("discord", `unable to delete role ${roleId} in ${guildId}`, err);
+            logger.error("discord", `unable to delete role ${roleId} in ${guildId}`, err, {
+                category: "RoleFailed",
+                guildId
+            });
         }
     }
 }
