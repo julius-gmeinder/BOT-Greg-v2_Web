@@ -89,7 +89,7 @@
     </nav>
 
     <div class="footer">
-        <a class="item" href={resolve("/(marketing)")}>
+        <a class="item" href={resolve("/(website)")}>
             <ArrowLeft aria-hidden="true" />
             Back to website
         </a>

@@ -15,8 +15,8 @@
         </div>
         <nav aria-label="Footer">
             <ul>
-                <li><a href={resolve("/(marketing)/(legal)/terms")}>terms of service</a></li>
-                <li><a href={resolve("/(marketing)/(legal)/privacy")}>privacy policy</a></li>
+                <li><a href={resolve("/(website)/terms")}>terms of service</a></li>
+                <li><a href={resolve("/(website)/privacy")}>privacy policy</a></li>
                 <li><a href={communityUrl} target="_blank" rel="external noreferrer">community server</a></li>
             </ul>
             <ul>

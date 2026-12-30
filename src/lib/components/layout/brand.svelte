@@ -4,7 +4,7 @@
     import background from "#lib/assets/logo-background.svg";
 </script>
 
-<a class="brand" href={resolve("/(marketing)")}>
+<a class="brand" href={resolve("/(website)")}>
     <span class="logo" aria-hidden="true">
         <span class="background"><img src={background} alt="" /></span>
         <!-- the icon is a black shape, as a mask it takes the text color in both themes -->

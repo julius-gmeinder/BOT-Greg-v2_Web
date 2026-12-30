@@ -24,10 +24,10 @@
     // the login page knows where the user wanted to go
     const loginUrl = $derived(`/login/discord${onLogin ? page.url.search : ""}`);
 
-    const home = resolve("/(marketing)");
+    const home = resolve("/(website)");
     const configuration = resolve("/configuration");
-    const terms = resolve("/(marketing)/(legal)/terms");
-    const privacy = resolve("/(marketing)/(legal)/privacy");
+    const terms = resolve("/(website)/terms");
+    const privacy = resolve("/(website)/privacy");
 
     // the bot, then the legal pages, with space in between
     const groups = $derived([

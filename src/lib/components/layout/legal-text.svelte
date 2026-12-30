@@ -1,7 +1,8 @@
+<!-- the look of the long texts: terms and privacy -->
 <script lang="ts">
-    import type { LayoutProps } from "./$types";
+    import type { Snippet } from "svelte";
 
-    let { children }: LayoutProps = $props();
+    let { children }: { children: Snippet } = $props();
 </script>
 
 <article class="legal">

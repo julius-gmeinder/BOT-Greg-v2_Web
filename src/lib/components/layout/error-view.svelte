@@ -68,7 +68,7 @@
     </div>
     <p class="links">
         <a href="{resolve('/configuration')}?all">All servers</a>
-        <a href={resolve("/(marketing)")}>Back to website</a>
+        <a href={resolve("/(website)")}>Back to website</a>
     </p>
 </div>
 
