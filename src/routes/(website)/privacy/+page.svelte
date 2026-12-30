@@ -28,12 +28,13 @@
                 </li>
                 <li>Which alerts a server got: the match, the type of the alert and the time</li>
                 <li>
-                    A changelog of the configuration of a server: what was changed and when, in the Bot or on this
-                    website, and the user ID and username of the user who changed it
+                    A changelog of the configuration of a server: what was changed (the old and new values) and when,
+                    with which command or on this website, and the user ID and username of the user who changed it
                 </li>
                 <li>
-                    Technical logs of the Bot and this website, e. g. errors. They can contain the ID and name of a
-                    server
+                    Technical logs of the Bot, its backend and this website, e. g. errors or the Bot joining and leaving
+                    a server. They can contain the ID, name and member count of a server, and the IDs of its channels
+                    and roles
                 </li>
             </ul>
             <p>The Bot does not store the messages of a server.</p>
@@ -45,6 +46,7 @@
                 <li>Provide and maintain the Bot's functionality</li>
                 <li>Improve user experience</li>
                 <li>Troubleshoot technical issues</li>
+                <li>Find out who changed the configuration of a server</li>
                 <li>Enforce terms of service</li>
                 <li>Generate aggregated, non-personal statistics</li>
             </ul>
@@ -53,8 +55,9 @@
             <h2>Data Storage</h2>
             <p>
                 User data is stored securely and is only retained as long as necessary to provide services. The stored
-                configuration, alerts and changelog of a server are deleted when the Bot is removed from it. Logs are
-                deleted after 30 days. Users may request data deletion by contacting the developer.
+                configuration, alerts and changelog of a server are deleted when the Bot is removed from it. Logs in the
+                database are deleted after 30 days, also those about a server the Bot was removed from. Users may
+                request data deletion by contacting the developer.
             </p>
         </li>
         <li>
@@ -105,6 +108,10 @@
                 Your server list is not saved. It is only kept in the memory of the web server and reused for about a
                 minute. The IDs of the servers you are an admin of are sent to the Bot's backend to find out which of
                 them the Bot is on, they are not saved there.
+            </p>
+            <p>
+                When you change the configuration of a server, your user ID and username are sent to the backend and
+                saved in the changelog of that server.
             </p>
             <p>
                 Avatars and server icons are loaded directly from Discord, so Discord receives your IP address when they

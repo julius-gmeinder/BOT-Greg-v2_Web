@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { resolve } from "$app/paths";
     import LegalText from "#lib/components/layout/legal-text.svelte";
     import PageMeta from "#lib/components/layout/page-meta.svelte";
     import { communityUrl, repositoryUrls } from "#lib/utils/links.ts";
@@ -35,6 +36,11 @@
                 <li>Use the Bot to harass others or distribute harmful content</li>
                 <li>Use the Bot in violation of Discord's Terms of Service</li>
             </ul>
+            <p>
+                Used commands and changes to the configuration of a server are logged together with the user, also to
+                find misuse. The <a href={resolve("/(website)/privacy")}>Privacy Policy</a> describes what is stored and for
+                how long.
+            </p>
             <p>
                 The code of the <a href={repositoryUrls.bot} target="_blank" rel="external noreferrer">Bot</a>, its
                 <a href={repositoryUrls.api} target="_blank" rel="external noreferrer">API</a> and this
