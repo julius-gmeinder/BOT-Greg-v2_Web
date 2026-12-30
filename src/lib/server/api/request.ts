@@ -1,5 +1,6 @@
 import { error } from "@sveltejs/kit";
 import { API_BASE } from "$app/env/private";
+import { getRequestEvent } from "$app/server";
 import type { ApiResult } from "#lib/models/index.ts";
 import logger from "#lib/server/logger.ts";
 import { buildUrl } from "./url.ts";
@@ -62,7 +63,7 @@ export async function sendToApi<T = null>(
     path: string,
     options: SendOptions = {}
 ): Promise<ApiResult<T>> {
-    const headers: Record<string, string> = { Accept: "application/json" };
+    const headers: Record<string, string> = { Accept: "application/json", ...buildAuditLogHeaders() };
 
     if (options.body !== undefined) {
         headers["Content-Type"] = "application/json";
@@ -96,6 +97,31 @@ export async function sendToApi<T = null>(
 
         return { ok: false, code: null, message: unreachable };
     }
+}
+
+// the api saves who changed what in the audit log of the server. Url encoded, headers can only contain ascii
+function buildAuditLogHeaders(): Record<string, string> {
+    const { locals, url } = getRequestEvent();
+    const { session } = locals;
+
+    if (!session) {
+        return { "X-Source": "Web" };
+    }
+
+    return {
+        "X-Source": "Web",
+        "X-User-Discord-Id": session.userId,
+        "X-User-Name": encodeURIComponent(session.username),
+        "X-Trigger": encodeURIComponent(getTrigger(url))
+    };
+}
+
+// the page and the action of the form, the counterpart to the commands of the bot: "/filters?/add"
+function getTrigger(url: URL): string {
+    const page = url.pathname.split("/").at(-1) ?? "";
+    const action = [...url.searchParams.keys()].find(key => key.startsWith("/"));
+
+    return action ? `/${page}?${action}` : `/${page}`;
 }
 
 // error responses of the api are either a short code ("limit", "duplicate", "roleManagement", ...),

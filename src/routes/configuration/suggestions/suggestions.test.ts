@@ -5,7 +5,14 @@ import { GET } from "./+server.ts";
 
 vi.mock("#lib/server/api/autocomplete.ts", () => ({ getSuggestions: vi.fn() }));
 
-const session: Session = { userId: "1", name: "a", avatar: null, accessToken: "t", expiresAt: Date.now() + 60_000 };
+const session: Session = {
+    userId: "1",
+    username: "a",
+    name: "a",
+    avatar: null,
+    accessToken: "t",
+    expiresAt: Date.now() + 60_000
+};
 
 function call(search: string, user: Session | null = session) {
     const url = new URL(`http://localhost/configuration/suggestions${search}`);

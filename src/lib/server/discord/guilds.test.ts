@@ -5,7 +5,7 @@ import { forgetUserGuilds, getGregMember, getUserGuilds } from "./guilds.ts";
 vi.mock("$app/env/private", () => ({ DISCORD_TOKEN: "bot-secret", DISCORD_CLIENT_ID: "42" }));
 
 const fetchMock = vi.fn<typeof fetch>();
-const session: Session = { userId: "1", name: "a", avatar: null, accessToken: "token", expiresAt: 0 };
+const session: Session = { userId: "1", username: "a", name: "a", avatar: null, accessToken: "token", expiresAt: 0 };
 
 function guildList(): Response {
     return Response.json([

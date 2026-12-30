@@ -22,6 +22,7 @@ beforeEach(() => {
 function createSession(changes: Partial<Session> = {}): Session {
     return {
         userId: "123456789012345678",
+        username: "joerg",
         name: "Jörg 🎯",
         avatar: null,
         accessToken: "access-token",

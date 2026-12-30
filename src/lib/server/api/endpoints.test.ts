@@ -9,6 +9,7 @@ import { getMatches } from "./schedule.ts";
 import { getSettings, setSettings } from "./settings.ts";
 
 vi.mock("$app/env/private", () => ({ API_BASE: "http://api.test/" }));
+vi.mock("$app/server", () => ({ getRequestEvent: () => ({ locals: { session: null } }) }));
 
 const fetchMock = vi.fn<typeof fetch>();
 

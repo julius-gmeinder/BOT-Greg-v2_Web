@@ -50,7 +50,9 @@ export async function revokeToken(token: string): Promise<void> {
     }
 }
 
-export async function getUser(token: string): Promise<{ id: string; name: string; avatar: string | null }> {
+export async function getUser(
+    token: string
+): Promise<{ id: string; username: string; name: string; avatar: string | null }> {
     const res = await fetch(`${apiUrl}/users/@me`, {
         headers: { Authorization: `Bearer ${token}` },
         signal: AbortSignal.timeout(timeoutMs)
@@ -73,6 +75,7 @@ export async function getUser(token: string): Promise<{ id: string; name: string
 
     return {
         id: user.id,
+        username: user.username,
         name: typeof user.global_name === "string" ? user.global_name : user.username,
         avatar: typeof user.avatar === "string" ? user.avatar : null
     };

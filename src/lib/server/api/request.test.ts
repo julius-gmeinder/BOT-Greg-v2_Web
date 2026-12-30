@@ -4,6 +4,11 @@ import { getFromApi, readErrorCode, sendToApi } from "./request.ts";
 const env = vi.hoisted(() => ({ API_BASE: "http://api.test" }));
 vi.mock("$app/env/private", () => env);
 
+const locals = vi.hoisted(() => ({ session: null as { userId: string; username: string } | null }));
+vi.mock("$app/server", () => ({
+    getRequestEvent: () => ({ locals, url: new URL("http://localhost/configuration/1/filters?/add") })
+}));
+
 const fetchMock = vi.fn<typeof fetch>();
 const unreachable = "Greg isnt reachable right now, please try again in a moment";
 
@@ -46,6 +51,20 @@ describe("getFromApi", () => {
 });
 
 describe("sendToApi", () => {
+    it("tells the api who it was", async () => {
+        locals.session = { userId: "42", username: "jül" };
+        fetchMock.mockResolvedValue(new Response(null, { status: 204 }));
+        await sendToApi("POST", "api/Filters");
+        locals.session = null;
+
+        expect(fetchMock.mock.calls[0][1]?.headers).toMatchObject({
+            "X-Source": "Web",
+            "X-User-Discord-Id": "42",
+            "X-Trigger": encodeURIComponent("/filters?/add"),
+            "X-User-Name": "j%C3%BCl"
+        });
+    });
+
     it("returns null on 204", async () => {
         fetchMock.mockResolvedValue(new Response(null, { status: 204 }));
 

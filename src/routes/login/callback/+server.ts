@@ -48,6 +48,7 @@ async function createSession(code: string): Promise<Session> {
 
         return {
             userId: user.id,
+            username: user.username,
             name: user.name,
             avatar: user.avatar,
             accessToken: token.accessToken,

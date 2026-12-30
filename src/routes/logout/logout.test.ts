@@ -14,6 +14,7 @@ afterEach(() => {
 
 const session: Session = {
     userId: "42",
+    username: "greg",
     name: "greg",
     avatar: null,
     accessToken: "secret-token",

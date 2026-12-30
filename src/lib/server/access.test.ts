@@ -8,7 +8,7 @@ import { deleteSessionCookie } from "./session.ts";
 vi.mock("./discord/guilds.ts", () => ({ getUserGuilds: vi.fn(), forgetUserGuilds: vi.fn() }));
 vi.mock("./session.ts", () => ({ deleteSessionCookie: vi.fn() }));
 
-const session: Session = { userId: "1", name: "a", avatar: null, accessToken: "token", expiresAt: 0 };
+const session: Session = { userId: "1", username: "a", name: "a", avatar: null, accessToken: "token", expiresAt: 0 };
 const guilds: UserGuild[] = [
     { id: "10", name: "admin here", icon: null, isAdmin: true },
     { id: "11", name: "member here", icon: null, isAdmin: false }

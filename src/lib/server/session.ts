@@ -55,6 +55,7 @@ function isSession(value: unknown): value is Session {
 
     return (
         typeof session.userId === "string" &&
+        typeof session.username === "string" &&
         typeof session.name === "string" &&
         (typeof session.avatar === "string" || session.avatar === null) &&
         typeof session.accessToken === "string" &&

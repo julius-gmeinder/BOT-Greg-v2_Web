@@ -26,6 +26,11 @@
                     Logs of used commands: the name of the command, the server, and the user ID and username of the user
                     who ran it
                 </li>
+                <li>Which alerts a server got: the match, the type of the alert and the time</li>
+                <li>
+                    A changelog of the configuration of a server: what was changed and when, in the Bot or on this
+                    website, and the user ID and username of the user who changed it
+                </li>
                 <li>
                     Technical logs of the Bot and this website, e. g. errors. They can contain the ID and name of a
                     server
@@ -48,8 +53,8 @@
             <h2>Data Storage</h2>
             <p>
                 User data is stored securely and is only retained as long as necessary to provide services. The stored
-                configuration of a server is deleted when the Bot is removed from it. Logs are deleted after 30 days.
-                Users may request data deletion by contacting the developer.
+                configuration, alerts and changelog of a server are deleted when the Bot is removed from it. Logs are
+                deleted after 30 days. Users may request data deletion by contacting the developer.
             </p>
         </li>
         <li>
@@ -84,14 +89,14 @@
                 website reads from Discord:
             </p>
             <ul>
-                <li>Your user ID, name and avatar</li>
+                <li>Your user ID, username, name and avatar</li>
                 <li>The list of servers you are on, including your permissions on them</li>
             </ul>
             <p>The website stores this in cookies in your browser:</p>
             <ul>
                 <li>
-                    A session cookie with your user ID, name, avatar and Discord access token, and the time it expires.
-                    It is encrypted and lasts at most 7 days
+                    A session cookie with your user ID, username, name, avatar and Discord access token, and the time it
+                    expires. It is encrypted and lasts at most 7 days
                 </li>
                 <li>A login cookie that only exists to complete the login. It lasts at most 10 minutes</li>
                 <li>A theme cookie, only if you pick the light or dark theme. It lasts one year</li>

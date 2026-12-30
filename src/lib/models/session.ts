@@ -1,5 +1,7 @@
 export type Session = {
     userId: string;
+    // unique, unlike the name that is shown. Saved in the audit log of a server
+    username: string;
     name: string;
     // hash of the avatar, not a url
     avatar: string | null;
