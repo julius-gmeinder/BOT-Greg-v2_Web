@@ -23,7 +23,7 @@ const messages = {
     higherRole: "Make sure that one of Gregs roles is above all of the alerts roles",
     unclear: "Greg didnt answer, so your change may or may not be saved. Please reload the page and check",
     roleManagementDisabled: "Role management is disabled on this server. You can enable it in the settings",
-    roleManagementChanged: "The role management setting of this server has just been changed. Please try again",
+    roleManagementChanged: "The role management setting of this server has just been changed. Please try again"
 };
 
 const success: ActionResult = { ok: true };
@@ -38,12 +38,17 @@ export function saveSettings(guildId: string, changes: Partial<GuildSettings>): 
         const current = await getSettings(guildId);
         const wanted = { ...current, ...changes };
 
-        if (Object.entries(wanted).every(([key, value]) => current[key as keyof GuildSettings] === value))
+        if (Object.entries(wanted).every(([key, value]) => current[key as keyof GuildSettings] === value)) {
             return success;
+        }
 
-        if (wanted.roleManagement && !current.roleManagement) return enableRoleManagement(guildId, changes);
+        if (wanted.roleManagement && !current.roleManagement) {
+            return enableRoleManagement(guildId, changes);
+        }
 
-        if (!wanted.roleManagement && current.roleManagement) return disableRoleManagement(guildId, wanted);
+        if (!wanted.roleManagement && current.roleManagement) {
+            return disableRoleManagement(guildId, wanted);
+        }
 
         return saveWithoutRoles(guildId, wanted);
     });
@@ -55,20 +60,26 @@ export function resetGuild(guildId: string): Promise<ActionResult> {
         const roleIds = await getGregRoleIds(guildId);
         const problem = await checkRoleDeletion(guildId, roleIds);
 
-        if (problem) return fail(problem);
+        if (problem) {
+            return fail(problem);
+        }
 
         const res = await resetGuildInApi(guildId);
 
         if (res.ok) {
             await deleteRoles(guildId, res.data);
+
             return success;
         }
 
-        if (res.code !== null || roleIds.length === 0) return fail(res.message);
+        if (res.code !== null || roleIds.length === 0) {
+            return fail(res.message);
+        }
 
         return resolveUnclearDeletion(guildId, roleIds, res.message, async () => {
             const remaining = await getGregRoleIds(guildId);
-            return !roleIds.some((id) => remaining.includes(id));
+
+            return !roleIds.some(id => remaining.includes(id));
         });
     });
 }
@@ -78,68 +89,88 @@ export function addFilter(guildId: string, filter: FilterProps): Promise<ActionR
         // a filter only gets a role while the role management is enabled
         if (!(await getSettings(guildId)).roleManagement) {
             const res = await addFilterInApi(guildId, filter, null);
+
             return res.ok ? success : fail(getFilterMessage(res));
         }
 
         const { member, roles } = await getMemberAndRoles(guildId);
 
-        if (!canManageRoles(member, roles, guildId)) return fail(messages.manageRoles);
+        if (!canManageRoles(member, roles, guildId)) {
+            return fail(messages.manageRoles);
+        }
 
-        if (roles.length + 1 > maxRolesPerGuild)
+        if (roles.length + 1 > maxRolesPerGuild) {
             return fail(
-                `This server has reached discords limit of ${maxRolesPerGuild} roles. Please delete some roles first`,
+                `This server has reached discords limit of ${maxRolesPerGuild} roles. Please delete some roles first`
             );
+        }
 
         let roleId: string;
 
         try {
             roleId = await createRole(guildId, buildFilterRoleName(filter));
         } catch (err) {
-            if (isRedirect(err)) throw err;
+            if (isRedirect(err)) {
+                throw err;
+            }
+
             logger.error("roles", `unable to create a filter role on ${guildId}`, err);
+
             return fail("The role of the filter could not be created. Please check Gregs permissions and try again");
         }
 
         const res = await addFilterInApi(guildId, filter, roleId);
 
-        if (res.ok) return success;
+        if (res.ok) {
+            return success;
+        }
 
         // the api refused, so the role is not needed
         if (res.code !== null) {
             await deleteRoles(guildId, [roleId]);
+
             return fail(getFilterMessage(res));
         }
 
         return resolveUnclearCreation(guildId, [roleId], res.message, async () => {
             const filters = await getFilters(guildId);
-            return filters.some((x) => x.roleDiscordId === roleId);
+
+            return filters.some(x => x.roleDiscordId === roleId);
         });
     });
 }
 
 export function deleteFilter(guildId: string, filterId: string): Promise<ActionResult> {
     return run(guildId, async () => {
-        const filter = (await getFilters(guildId)).find((x) => x.id === filterId);
+        const filter = (await getFilters(guildId)).find(x => x.id === filterId);
 
-        if (!filter) return fail("This filter doesnt exist anymore. Reload the page to see your filters");
+        if (!filter) {
+            return fail("This filter doesnt exist anymore. Reload the page to see your filters");
+        }
 
         const roleIds = filter.roleDiscordId === null ? [] : [filter.roleDiscordId];
         const problem = await checkRoleDeletion(guildId, roleIds);
 
-        if (problem) return fail(problem);
+        if (problem) {
+            return fail(problem);
+        }
 
         const res = await deleteFilters(guildId, [filterId]);
 
         if (res.ok) {
             await deleteRoles(guildId, res.data);
+
             return success;
         }
 
-        if (res.code !== null || roleIds.length === 0) return fail(res.message);
+        if (res.code !== null || roleIds.length === 0) {
+            return fail(res.message);
+        }
 
         return resolveUnclearDeletion(guildId, roleIds, res.message, async () => {
             const filters = await getFilters(guildId);
-            return !filters.some((x) => x.id === filterId);
+
+            return !filters.some(x => x.id === filterId);
         });
     });
 }
@@ -149,25 +180,36 @@ export function linkRoles(guildId: string, botRoleId: string, linkedRoleId: stri
         const [gregRoleIds, roles] = await Promise.all([getGregRoleIds(guildId), getRoles(guildId)]);
 
         // without role management greg has no roles that could be linked
-        if (gregRoleIds.length === 0) return fail(messages.roleManagementDisabled);
+        if (gregRoleIds.length === 0) {
+            return fail(messages.roleManagementDisabled);
+        }
 
         // the ids come from a form, so both have to be checked against this server
-        if (!gregRoleIds.includes(botRoleId) || !roles.some((role) => role.id === botRoleId))
+        if (!gregRoleIds.includes(botRoleId) || !roles.some(role => role.id === botRoleId)) {
             return fail("This is not one of Gregs roles on this server. Reload the page and try again");
+        }
 
-        if (!getLinkableRoles(roles, gregRoleIds, guildId).some((role) => role.id === linkedRoleId))
+        if (!getLinkableRoles(roles, gregRoleIds, guildId).some(role => role.id === linkedRoleId)) {
             return fail("This role can not be linked. Reload the page and try again");
+        }
 
         const res = await addRoleLink(guildId, botRoleId, linkedRoleId);
 
-        if (res.ok) return success;
+        if (res.ok) {
+            return success;
+        }
 
-        if (res.code === "roleManagement") return fail(messages.roleManagementDisabled);
+        if (res.code === "roleManagement") {
+            return fail(messages.roleManagementDisabled);
+        }
 
-        if (res.code === "limit")
+        if (res.code === "limit") {
             return fail(`You have reached the maximum amount of links (${maxRoleLinks}) for this server`);
+        }
 
-        if (res.code === "duplicate") return fail("These two roles are already linked");
+        if (res.code === "duplicate") {
+            return fail("These two roles are already linked");
+        }
 
         return fail(res.message);
     });
@@ -178,10 +220,12 @@ export function unlinkRoles(guildId: string, botRoleId: string, linkedRoleId: st
         // the api does not check the server of a link, so this has to happen here
         const tree = await getRoleLinksTree(guildId);
         const isLinked = tree.some(
-            (item) => item.botRoleDiscordId === botRoleId && item.linkedRoleDiscordIds.includes(linkedRoleId),
+            item => item.botRoleDiscordId === botRoleId && item.linkedRoleDiscordIds.includes(linkedRoleId)
         );
 
-        if (!isLinked) return fail("These two roles are not linked. Reload the page and try again");
+        if (!isLinked) {
+            return fail("These two roles are not linked. Reload the page and try again");
+        }
 
         const res = await deleteRoleLink(botRoleId, linkedRoleId);
 
@@ -192,7 +236,7 @@ export function unlinkRoles(guildId: string, botRoleId: string, linkedRoleId: st
 // roles of the server that can be linked to gregs roles, like in the bot
 export function getLinkableRoles(roles: Role[], gregRoleIds: string[], guildId: string): Role[] {
     // the @everyone role has the id of the server
-    return roles.filter((role) => !gregRoleIds.includes(role.id) && role.id !== guildId && !role.isBooster);
+    return roles.filter(role => !gregRoleIds.includes(role.id) && role.id !== guildId && !role.isBooster);
 }
 
 // reading from discord or the api throws http errors, the callers only want a result
@@ -200,29 +244,41 @@ async function run(guildId: string, action: () => Promise<ActionResult>): Promis
     try {
         return await action();
     } catch (err) {
-        if (isRedirect(err)) throw err;
+        if (isRedirect(err)) {
+            throw err;
+        }
 
-        if (isHttpError(err)) return fail(err.body.message);
+        if (isHttpError(err)) {
+            return fail(err.body.message);
+        }
 
         logger.error("roles", `unexpected error on ${guildId}`, err);
+
         return fail(messages.generic);
     }
 }
 
 async function getMemberAndRoles(guildId: string) {
     const [member, roles] = await Promise.all([getGregMember(guildId), getRoles(guildId)]);
+
     return { member, roles };
 }
 
 // returns the reason why greg can not delete these roles
 async function checkRoleDeletion(guildId: string, roleIds: string[]): Promise<string | null> {
-    if (roleIds.length === 0) return null;
+    if (roleIds.length === 0) {
+        return null;
+    }
 
     const { member, roles } = await getMemberAndRoles(guildId);
 
-    if (!canManageRoles(member, roles, guildId)) return messages.manageRoles;
+    if (!canManageRoles(member, roles, guildId)) {
+        return messages.manageRoles;
+    }
 
-    if (!isAboveRoles(member, roles, roleIds)) return messages.higherRole;
+    if (!isAboveRoles(member, roles, roleIds)) {
+        return messages.higherRole;
+    }
 
     return null;
 }
@@ -239,13 +295,16 @@ async function enableRoleManagement(guildId: string, changes: Partial<GuildSetti
     const filters = await getFilters(guildId);
     const { member, roles } = await getMemberAndRoles(guildId);
 
-    if (!canManageRoles(member, roles, guildId)) return fail(messages.manageRoles);
+    if (!canManageRoles(member, roles, guildId)) {
+        return fail(messages.manageRoles);
+    }
 
-    if (roles.length + filters.length + 1 > maxRolesPerGuild)
+    if (roles.length + filters.length + 1 > maxRolesPerGuild) {
         return fail(
             `Greg needs to create ${filters.length + 1} roles, but this server would exceed discords limit of ` +
-                `${maxRolesPerGuild} roles. Please delete some roles or filters first`,
+                `${maxRolesPerGuild} roles. Please delete some roles or filters first`
         );
+    }
 
     const createdIds: string[] = [];
     const filterRoles: FilterRole[] = [];
@@ -261,8 +320,13 @@ async function enableRoleManagement(guildId: string, changes: Partial<GuildSetti
         }
     } catch (err) {
         await deleteRoles(guildId, createdIds);
-        if (isRedirect(err)) throw err;
+
+        if (isRedirect(err)) {
+            throw err;
+        }
+
         logger.error("roles", `unable to create the roles of the role management on ${guildId}`, err);
+
         return fail("The roles could not be created. Please check Gregs permissions and try again");
     }
 
@@ -280,33 +344,40 @@ async function enableRoleManagement(guildId: string, changes: Partial<GuildSetti
 
     if (current.roleManagement) {
         await deleteRoles(guildId, createdIds);
+
         return saveWithoutRoles(guildId, wanted);
     }
 
     const [alertRoleDiscordId] = createdIds;
     const res = await setSettings(guildId, { ...wanted, alertRoleDiscordId, filterRoles });
 
-    if (res.ok) return success;
+    if (res.ok) {
+        return success;
+    }
 
     if (res.code !== null) {
         // nothing was saved, so the created roles are not needed
         await deleteRoles(guildId, createdIds);
 
-        if (res.code === "roleManagement")
+        if (res.code === "roleManagement") {
             return fail(
-                "The role management has been enabled by someone else in the meantime. Your settings have not been updated, please try again",
+                "The role management has been enabled by someone else in the meantime. Your settings have not been updated, please try again"
             );
+        }
 
-        if (res.code === "filterRoles")
+        if (res.code === "filterRoles") {
             return fail(
-                "Your filters have been changed while the roles were created. Your settings have not been updated, please try again",
+                "Your filters have been changed while the roles were created. Your settings have not been updated, please try again"
             );
+        }
 
         return fail(res.message);
     }
 
     return resolveUnclearCreation(guildId, createdIds, res.message, async () => {
-        if (!(await getSettings(guildId)).roleManagement) return false;
+        if (!(await getSettings(guildId)).roleManagement) {
+            return false;
+        }
 
         // enabled, but maybe by someone else with their own roles
         return (await getGregRoleIds(guildId)).includes(alertRoleDiscordId);
@@ -317,17 +388,22 @@ async function disableRoleManagement(guildId: string, settings: GuildSettings): 
     const roleIds = await getGregRoleIds(guildId);
     const problem = await checkRoleDeletion(guildId, roleIds);
 
-    if (problem) return fail(problem);
+    if (problem) {
+        return fail(problem);
+    }
 
     const res = await setSettings(guildId, settings);
 
     if (res.ok) {
         // the api removed the roles and their links, they have to be deleted in discord
         await deleteRoles(guildId, res.data.roleDiscordIdsToDelete);
+
         return success;
     }
 
-    if (res.code !== null) return fail(res.message);
+    if (res.code !== null) {
+        return fail(res.message);
+    }
 
     return resolveUnclearDeletion(guildId, roleIds, res.message, async () => {
         return !(await getSettings(guildId)).roleManagement;
@@ -341,15 +417,20 @@ async function resolveUnclearCreation(
     guildId: string,
     roleIds: string[],
     message: string,
-    wasApplied: () => Promise<boolean>,
+    wasApplied: () => Promise<boolean>
 ): Promise<ActionResult> {
     const applied = await checkApplied(guildId, roleIds, wasApplied);
 
-    if (applied === null) return fail(messages.unclear);
+    if (applied === null) {
+        return fail(messages.unclear);
+    }
 
-    if (applied) return success;
+    if (applied) {
+        return success;
+    }
 
     await deleteRoles(guildId, roleIds);
+
     return fail(message);
 }
 
@@ -358,15 +439,20 @@ async function resolveUnclearDeletion(
     guildId: string,
     roleIds: string[],
     message: string,
-    wasApplied: () => Promise<boolean>,
+    wasApplied: () => Promise<boolean>
 ): Promise<ActionResult> {
     const applied = await checkApplied(guildId, roleIds, wasApplied);
 
-    if (applied === null) return fail(messages.unclear);
+    if (applied === null) {
+        return fail(messages.unclear);
+    }
 
-    if (!applied) return fail(message);
+    if (!applied) {
+        return fail(message);
+    }
 
     await deleteRoles(guildId, roleIds);
+
     return success;
 }
 
@@ -374,28 +460,38 @@ async function resolveUnclearDeletion(
 async function checkApplied(
     guildId: string,
     roleIds: string[],
-    wasApplied: () => Promise<boolean>,
+    wasApplied: () => Promise<boolean>
 ): Promise<boolean | null> {
     try {
         return await wasApplied();
     } catch (err) {
-        if (isRedirect(err)) throw err;
+        if (isRedirect(err)) {
+            throw err;
+        }
+
         logger.error(
             "roles",
             `unclear if the change on ${guildId} was saved, keeping the roles ${roleIds.join(", ")}`,
-            err,
+            err
         );
+
         return null;
     }
 }
 
 // why the api did not add a filter, in the words of the bot
 function getFilterMessage(res: Extract<ApiResult<unknown>, { ok: false }>): string {
-    if (res.code === "limit") return `You have reached the maximum amount of filters (${maxFilters}) for this server`;
+    if (res.code === "limit") {
+        return `You have reached the maximum amount of filters (${maxFilters}) for this server`;
+    }
 
-    if (res.code === "duplicate") return "This filter already exists";
+    if (res.code === "duplicate") {
+        return "This filter already exists";
+    }
 
-    if (res.code === "roleManagement" || res.code === "roleRequired") return messages.roleManagementChanged;
+    if (res.code === "roleManagement" || res.code === "roleRequired") {
+        return messages.roleManagementChanged;
+    }
 
     return res.message;
 }

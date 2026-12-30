@@ -14,14 +14,14 @@ const settings: GuildSettings = {
     mentionOnDelays: false,
     mentionOnResults: false,
     censorResults: false,
-    roleManagement: false,
+    roleManagement: false
 };
 
 beforeEach(() => {
     vi.mocked(getAlertConfig).mockResolvedValue({
         matchAlertChannelDiscordId: "1",
         resultAlertChannelDiscordId: null,
-        alertRoleDiscordId: null,
+        alertRoleDiscordId: null
     });
     vi.mocked(getSettings).mockResolvedValue(settings);
     vi.mocked(getFilters).mockResolvedValue([{}, {}] as Filter[]);

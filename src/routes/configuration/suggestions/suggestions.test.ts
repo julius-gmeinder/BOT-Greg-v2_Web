@@ -23,7 +23,7 @@ describe("GET /configuration/suggestions", () => {
         expect(getSuggestions).not.toHaveBeenCalled();
     });
 
-    it.each(["?q=navi", "?type=tiers&q=navi", `?type=teams&q=${"a".repeat(129)}`])("rejects %s", async (search) => {
+    it.each(["?q=navi", "?type=tiers&q=navi", `?type=teams&q=${"a".repeat(129)}`])("rejects %s", async search => {
         expect((await call(search)).status).toBe(400);
         expect(getSuggestions).not.toHaveBeenCalled();
     });

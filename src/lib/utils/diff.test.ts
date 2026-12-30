@@ -11,11 +11,11 @@ describe("buildDiff", () => {
     it("returns only the changed value", () => {
         const before = [
             { label: "Match alerts", value: "off" },
-            { label: "Result alerts", value: "off" },
+            { label: "Result alerts", value: "off" }
         ];
         const after = [
             { label: "Result alerts", value: "#cs2-results" },
-            { label: "Match alerts", value: "off" },
+            { label: "Match alerts", value: "off" }
         ];
 
         expect(buildDiff(before, after)).toEqual([{ label: "Result alerts", before: "off", after: "#cs2-results" }]);

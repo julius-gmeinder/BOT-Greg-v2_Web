@@ -1,6 +1,6 @@
 <script lang="ts">
-    import Plus from "~icons/ph/plus-bold";
     import { enhance } from "$app/forms";
+    import Plus from "~icons/ph/plus-bold";
     import { submitAction } from "#lib/components/config/submit-action.ts";
     import Button from "#lib/components/ui/button.svelte";
     import Combobox from "#lib/components/ui/combobox.svelte";
@@ -21,16 +21,16 @@
     const tierOptions = [
         { value: any, label: "Any tier" },
         // tier 0 is Major, there is nothing higher
-        ...tierNames.map((name, tier) => ({ value: String(tier), label: tier === 0 ? name : `${name} or higher` })),
+        ...tierNames.map((name, tier) => ({ value: String(tier), label: tier === 0 ? name : `${name} or higher` }))
     ];
     const vrsOptions = [
         { value: any, label: "Any rank" },
-        ...[5, 10, 20, 30, 50, 100].map((rank) => ({ value: String(rank), label: `Top ${rank}` })),
+        ...[5, 10, 20, 30, 50, 100].map(rank => ({ value: String(rank), label: `Top ${rank}` }))
     ];
     const coverageOptions = [
         { value: any, label: "Doesnt matter" },
         { value: "true", label: "Covered by HLTV" },
-        { value: "false", label: "Not covered by HLTV" },
+        { value: "false", label: "Not covered by HLTV" }
     ];
 
     let team = $state("");
@@ -43,23 +43,25 @@
     const fields = $derived({
         eventTier: tier === any ? "" : tier,
         vrsRank: rank === any ? "" : rank,
-        hltvCoverage: coverage === any ? "" : coverage,
+        hltvCoverage: coverage === any ? "" : coverage
     });
-    const empty = $derived(!team && !event && Object.values(fields).every((value) => value === ""));
+    const empty = $derived(!team && !event && Object.values(fields).every(value => value === ""));
     const preview = $derived(
         buildFilterTitle({
             team: team || null,
             event: event || null,
             eventTier: fields.eventTier === "" ? null : Number(fields.eventTier),
             vrsRank: fields.vrsRank === "" ? null : Number(fields.vrsRank),
-            hltvCoverage: fields.hltvCoverage === "" ? null : fields.hltvCoverage === "true",
-        }),
+            hltvCoverage: fields.hltvCoverage === "" ? null : fields.hltvCoverage === "true"
+        })
     );
 
     async function load(type: "teams" | "events", query: string): Promise<Suggestion[]> {
         const res = await fetch(`/configuration/suggestions?${new URLSearchParams({ type, q: query })}`);
 
-        if (!res.ok) throw new Error(`suggestions answered ${res.status}`);
+        if (!res.ok) {
+            throw new Error(`suggestions answered ${res.status}`);
+        }
 
         return (await res.json()) as Suggestion[];
     }
@@ -74,8 +76,8 @@
             success: "Filter added",
             onstart: () => (adding = true),
             onend: () => (adding = false),
-            ondone: () => ondone(),
-        }),
+            ondone: () => ondone()
+        })
     )}
 >
     <Combobox bind:value={team} load={(query: string) => load("teams", query)} label="Team" name="team" />

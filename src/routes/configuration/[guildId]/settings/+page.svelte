@@ -1,17 +1,17 @@
 <script lang="ts">
-    import type { PageProps } from "./$types";
     import { enhance } from "$app/forms";
     import ActionCard from "#lib/components/config/action-card.svelte";
-    import PageHeader from "#lib/components/layout/page-header.svelte";
     import SaveBar from "#lib/components/config/save-bar.svelte";
     import SettingRow from "#lib/components/config/setting-row.svelte";
     import { submitAction } from "#lib/components/config/submit-action.ts";
+    import PageHeader from "#lib/components/layout/page-header.svelte";
     import Button from "#lib/components/ui/button.svelte";
     import Card from "#lib/components/ui/card.svelte";
     import Dialog from "#lib/components/ui/dialog.svelte";
     import type { GuildSettings } from "#lib/models/index.ts";
     import { buildDiff } from "#lib/utils/diff.ts";
     import { mentionSettings, settingInfos } from "#lib/utils/settings.ts";
+    import type { PageProps } from "./$types";
 
     let { data }: PageProps = $props();
 
@@ -26,9 +26,13 @@
     const diff = $derived(buildDiff(toDiffFields(data.settings), toDiffFields(values)));
 
     const notes = $derived.by(() => {
-        if (values.roleManagement === data.settings.roleManagement) return [];
+        if (values.roleManagement === data.settings.roleManagement) {
+            return [];
+        }
 
-        if (values.roleManagement) return [`Greg creates ${countRoles(data.filterCount + 1)}`];
+        if (values.roleManagement) {
+            return [`Greg creates ${countRoles(data.filterCount + 1)}`];
+        }
 
         const deleted = data.roleCount > 0 ? [`Greg deletes ${countRoles(data.roleCount)}, members lose them`] : [];
 
@@ -104,8 +108,8 @@
                     ondone: () => {
                         resetOpen = false;
                         discard();
-                    },
-                }),
+                    }
+                })
             )}
         >
             <Button type="submit" variant="danger" loading={resetting}>Reset configuration</Button>

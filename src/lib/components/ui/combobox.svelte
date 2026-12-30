@@ -1,8 +1,8 @@
 <script lang="ts">
     import { Combobox } from "bits-ui";
+    import { onDestroy } from "svelte";
     import Check from "~icons/ph/check-bold";
     import X from "~icons/ph/x-bold";
-    import { onDestroy } from "svelte";
     import type { Suggestion } from "#lib/models/index.ts";
     import Spinner from "./spinner.svelte";
 
@@ -34,7 +34,7 @@
 
     const selectedName = $derived(!value ? "" : picked?.value === value ? picked.name : value);
     const text = $derived(query ?? selectedName);
-    const items = $derived(suggestions.map((item) => ({ value: item.value, label: item.name })));
+    const items = $derived(suggestions.map(item => ({ value: item.value, label: item.name })));
 
     function search(input: string, delay: number) {
         clearTimeout(timer);
@@ -43,16 +43,22 @@
 
         timer = setTimeout(() => {
             void load(input).then(
-                (result) => {
-                    if (request !== latest) return;
+                result => {
+                    if (request !== latest) {
+                        return;
+                    }
+
                     suggestions = result;
                     status = "done";
                 },
                 () => {
-                    if (request !== latest) return;
+                    if (request !== latest) {
+                        return;
+                    }
+
                     suggestions = [];
                     status = "failed";
-                },
+                }
             );
         }, delay);
     }
@@ -63,7 +69,10 @@
     }
 
     function openList() {
-        if (disabled || open) return;
+        if (disabled || open) {
+            return;
+        }
+
         open = true;
         search(query ?? "", 0);
     }
@@ -76,7 +85,10 @@
     }
 
     function onOpenChange(next: boolean) {
-        if (!next) return reset();
+        if (!next) {
+            return reset();
+        }
+
         search(query ?? "", 0);
     }
 
@@ -87,8 +99,12 @@
     }
 
     function onSelect(next: string) {
-        const item = suggestions.find((suggestion) => suggestion.value === next);
-        if (!item) return;
+        const item = suggestions.find(suggestion => suggestion.value === next);
+
+        if (!item) {
+            return;
+        }
+
         picked = item;
         value = item.value;
         query = null;
@@ -129,7 +145,9 @@
                         spellcheck="false"
                         onclick={openList}
                         onblur={() => {
-                            if (!open) query = null;
+                            if (!open) {
+                                query = null;
+                            }
                         }}
                     />
                 {/snippet}

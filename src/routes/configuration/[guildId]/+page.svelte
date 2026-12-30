@@ -15,7 +15,7 @@
         alerts: resolve("/configuration/[guildId]/alerts", { guildId: params.guildId }),
         filters: resolve("/configuration/[guildId]/filters", { guildId: params.guildId }),
         roleLinks: resolve("/configuration/[guildId]/role-links", { guildId: params.guildId }),
-        settings: resolve("/configuration/[guildId]/settings", { guildId: params.guildId }),
+        settings: resolve("/configuration/[guildId]/settings", { guildId: params.guildId })
     });
 </script>
 

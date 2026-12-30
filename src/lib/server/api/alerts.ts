@@ -11,6 +11,6 @@ export function setAlertConfig(guildId: string, config: AlertConfigChange): Prom
 
     return sendToApi("POST", "api/Alerts/config", {
         query: { guildDiscordId: guildId },
-        body: { matchAlertChannelDiscordId, resultAlertChannelDiscordId },
+        body: { matchAlertChannelDiscordId, resultAlertChannelDiscordId }
     });
 }

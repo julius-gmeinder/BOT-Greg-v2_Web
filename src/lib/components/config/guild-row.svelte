@@ -1,6 +1,6 @@
 <script lang="ts">
-    import SlidersHorizontal from "~icons/ph/sliders-horizontal-bold";
     import { resolve } from "$app/paths";
+    import SlidersHorizontal from "~icons/ph/sliders-horizontal-bold";
     import GuildIcon from "#lib/components/discord/guild-icon.svelte";
     import Button from "#lib/components/ui/button.svelte";
     import type { GuildView } from "#lib/models/index.ts";
@@ -19,8 +19,13 @@
     // act = greg sends nothing until somebody changes that
     function getStatus({ matchAlerts, resultAlerts, filterCount }: GuildSummary) {
         // one setting for both
-        if (matchAlerts === "paused" || resultAlerts === "paused") return { text: "Alerts are paused", act: true };
-        if (matchAlerts === "off" && resultAlerts === "off") return { text: "No alerts set up yet", act: true };
+        if (matchAlerts === "paused" || resultAlerts === "paused") {
+            return { text: "Alerts are paused", act: true };
+        }
+
+        if (matchAlerts === "off" && resultAlerts === "off") {
+            return { text: "No alerts set up yet", act: true };
+        }
 
         const alerts =
             resultAlerts === "off" ? "Only matches" : matchAlerts === "off" ? "Only results" : "Matches and results";

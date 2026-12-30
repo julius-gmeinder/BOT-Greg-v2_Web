@@ -9,7 +9,9 @@ export function createSlideshow(count: number) {
     let playing = $state(false);
 
     function show(index: number, back: boolean) {
-        if (index === current) return;
+        if (index === current) {
+            return;
+        }
 
         previous = current;
         backwards = back;
@@ -40,6 +42,6 @@ export function createSlideshow(count: number) {
         // from the last to the first is forwards too
         next() {
             show((current + 1) % count, false);
-        },
+        }
     };
 }

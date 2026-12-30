@@ -33,7 +33,7 @@ const colors = {
     dimmed: "\x1B[2m\x1B[37m",
 
     // back to the default text color, default background, normal intensity
-    reset: "\x1B[39m\x1B[49m\x1B[22m",
+    reset: "\x1B[39m\x1B[49m\x1B[22m"
 };
 
 // tags that are not listed here get a color from the fallbackColors, see getTagColor
@@ -53,7 +53,7 @@ const colorsByTag: Record<string, string> = {
     filters: colors.blue,
     roles: colors.magenta,
     emojis: colors.cyan,
-    "top.gg": colors.gray,
+    "top.gg": colors.gray
 };
 
 // red and bright yellow are missing on purpose, they are reserved for errors and warnings
@@ -65,26 +65,26 @@ const fallbackColors = [
     colors.brightCyan,
     colors.brightMagenta,
     colors.brightBlue,
-    colors.brightGreen,
+    colors.brightGreen
 ];
 
 const levelNames: Record<LogLevel, string> = {
     info: "INF",
     warn: "WRN",
-    error: "ERR",
+    error: "ERR"
 };
 
 const levelColors: Record<LogLevel, string> = {
     info: colors.green,
     warn: colors.brightYellow,
-    error: colors.brightRed,
+    error: colors.brightRed
 };
 
 // undefined means the default text color of the terminal
 const messageColors: Record<LogLevel, string | undefined> = {
     info: undefined,
     warn: colors.brightYellow,
-    error: colors.brightRed,
+    error: colors.brightRed
 };
 
 function info(tags: string | string[], message: string): void {
@@ -115,12 +115,15 @@ function write(level: LogLevel, tags: string | string[], message: string, err?: 
 
     const tagList = Array.isArray(tags) ? tags : [tags];
 
-    for (const tag of tagList) line += colorize(`[${tag}]`, getTagColor(tag), useColors) + " ";
+    for (const tag of tagList) {
+        line += colorize(`[${tag}]`, getTagColor(tag), useColors) + " ";
+    }
 
     line += colorize(indent(message, indentation), messageColors[level], useColors);
 
-    if (err !== undefined)
+    if (err !== undefined) {
         line += "\n" + indentation + colorize(indent(getErrorText(err), indentation), colors.red, useColors);
+    }
 
     console.log(line);
 }
@@ -139,24 +142,32 @@ function getTimestamp(): string {
 function getTagColor(tag: string): string {
     const color = colorsByTag[tag];
 
-    if (color) return color;
+    if (color) {
+        return color;
+    }
 
     // the sum of the letters keeps the color of a tag the same forever
     let sum = 0;
 
-    for (const letter of tag) sum += letter.charCodeAt(0);
+    for (const letter of tag) {
+        sum += letter.charCodeAt(0);
+    }
 
     return fallbackColors[sum % fallbackColors.length];
 }
 
 function getErrorText(err: unknown): string {
-    if (err instanceof Error && err.stack) return err.stack;
+    if (err instanceof Error && err.stack) {
+        return err.stack;
+    }
 
     return String(err);
 }
 
 function colorize(text: string, color: string | undefined, useColors: boolean): string {
-    if (!useColors || !color) return text;
+    if (!useColors || !color) {
+        return text;
+    }
 
     return color + text + colors.reset;
 }
@@ -168,12 +179,18 @@ function indent(text: string, indentation: string): string {
 function shouldUseColors(): boolean {
     const setting = process.env.LOG_COLORS?.toLowerCase();
 
-    if (setting === "true") return true;
+    if (setting === "true") {
+        return true;
+    }
 
-    if (setting === "false") return false;
+    if (setting === "false") {
+        return false;
+    }
 
     // https://no-color.org
-    if (process.env.NO_COLOR) return false;
+    if (process.env.NO_COLOR) {
+        return false;
+    }
 
     // color codes would only be noise in a file or a pipe
     return process.stdout.isTTY === true;
@@ -182,5 +199,5 @@ function shouldUseColors(): boolean {
 export default {
     info,
     warn,
-    error,
+    error
 };

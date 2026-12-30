@@ -5,10 +5,9 @@ import { getGregRoleIds } from "#lib/server/api/roles.ts";
 import { getSettings } from "#lib/server/api/settings.ts";
 import { resetGuild, saveSettings } from "#lib/server/role-management.ts";
 import { validateSettings } from "#lib/server/validators/settings.ts";
-
 import type { Actions, PageServerLoad } from "./$types";
 
-export const load: PageServerLoad = async (event) => {
+export const load: PageServerLoad = async event => {
     const { guildId } = event.params;
     await requireAdmin(event, guildId);
 
@@ -16,31 +15,34 @@ export const load: PageServerLoad = async (event) => {
     const [settings, filters, gregRoleIds] = await Promise.all([
         getSettings(guildId),
         getFilters(guildId),
-        getGregRoleIds(guildId),
+        getGregRoleIds(guildId)
     ]);
 
     return { settings, filterCount: filters.length, roleCount: gregRoleIds.length };
 };
 
 export const actions: Actions = {
-    save: async (event) => {
+    save: async event => {
         const { guildId } = event.params;
         await requireAdmin(event, guildId);
 
         const changes = validateSettings(await event.request.formData());
-        if (typeof changes === "string") return fail(400, { message: changes });
+
+        if (typeof changes === "string") {
+            return fail(400, { message: changes });
+        }
 
         const result = await saveSettings(guildId, changes);
 
         return result.ok ? { ok: true } : fail(400, { message: result.message });
     },
 
-    reset: async (event) => {
+    reset: async event => {
         const { guildId } = event.params;
         await requireAdmin(event, guildId);
 
         const result = await resetGuild(guildId);
 
         return result.ok ? { ok: true } : fail(400, { message: result.message });
-    },
+    }
 };

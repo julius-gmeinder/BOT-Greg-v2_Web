@@ -2,7 +2,9 @@ export function validateRoleLink(form: FormData): { botRoleId: string; linkedRol
     const botRoleId = form.get("botRoleId");
     const linkedRoleId = form.get("linkedRoleId");
 
-    if (!isRoleId(botRoleId) || !isRoleId(linkedRoleId)) return "Please select both roles";
+    if (!isRoleId(botRoleId) || !isRoleId(linkedRoleId)) {
+        return "Please select both roles";
+    }
 
     return { botRoleId, linkedRoleId };
 }

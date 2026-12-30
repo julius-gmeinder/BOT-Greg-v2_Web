@@ -3,7 +3,11 @@ import { validateFilter } from "./filter.ts";
 
 function form(fields: Record<string, string>): FormData {
     const data = new FormData();
-    for (const [key, value] of Object.entries(fields)) data.set(key, value);
+
+    for (const [key, value] of Object.entries(fields)) {
+        data.set(key, value);
+    }
+
     return data;
 }
 
@@ -13,7 +17,7 @@ describe("validateFilter", () => {
     it("needs at least one property", () => {
         expect(typeof validateFilter(form({}))).toBe("string");
         expect(typeof validateFilter(form({ team: "", event: "", eventTier: "", vrsRank: "", hltvCoverage: "" }))).toBe(
-            "string",
+            "string"
         );
     });
 
@@ -29,7 +33,7 @@ describe("validateFilter", () => {
             event: "IEM",
             eventTier: 4,
             vrsRank: 20,
-            hltvCoverage: false,
+            hltvCoverage: false
         });
         expect(validateFilter(form({ hltvCoverage: "true" }))).toEqual({ ...empty, hltvCoverage: true });
     });
@@ -47,7 +51,7 @@ describe("validateFilter", () => {
         ["vrsRank", "1.5", false],
         ["eventTier", "5", false],
         ["eventTier", "-1", false],
-        ["hltvCoverage", "yes", false],
+        ["hltvCoverage", "yes", false]
     ])("%s = %j valid: %s", (key, value, valid) => {
         expect(typeof validateFilter(form({ [key]: value })) === "object").toBe(valid);
     });

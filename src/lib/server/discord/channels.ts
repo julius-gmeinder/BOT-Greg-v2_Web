@@ -19,23 +19,23 @@ export async function getTextChannels(guildId: string): Promise<Channel[]> {
     const [channels, roles, member] = await Promise.all([
         readGuildData<ApiChannel[]>(`/guilds/${pathId(guildId)}/channels`),
         getRoles(guildId),
-        getGregMember(guildId),
+        getGregMember(guildId)
     ]);
 
-    return sortLikeDiscord(channels).map((channel) => ({
+    return sortLikeDiscord(channels).map(channel => ({
         id: channel.id,
         name: channel.name,
-        canSend: canSendIn(channel, member, roles, guildId),
+        canSend: canSendIn(channel, member, roles, guildId)
     }));
 }
 
 // uncategorized channels on top, then category by category
 function sortLikeDiscord(channels: ApiChannel[]): ApiChannel[] {
-    const categories = channels.filter((channel) => channel.type === category).sort(byPosition);
-    const groupOf = (channel: ApiChannel) => categories.findIndex((entry) => entry.id === channel.parent_id);
+    const categories = channels.filter(channel => channel.type === category).sort(byPosition);
+    const groupOf = (channel: ApiChannel) => categories.findIndex(entry => entry.id === channel.parent_id);
 
     return channels
-        .filter((channel) => channel.type === textChannel)
+        .filter(channel => channel.type === textChannel)
         .sort((a, b) => groupOf(a) - groupOf(b) || byPosition(a, b));
 }
 

@@ -1,15 +1,15 @@
 <script lang="ts">
-    import ArrowLeft from "~icons/ph/arrow-left-bold";
-    import Bell from "~icons/ph/bell-bold";
-    import Funnel from "~icons/ph/funnel-bold";
-    import LayoutDashboard from "~icons/ph/squares-four-bold";
-    import Link from "~icons/ph/link-bold";
-    import Menu from "~icons/ph/list-bold";
-    import Settings from "~icons/ph/gear-bold";
-    import { MediaQuery } from "svelte/reactivity";
     import { afterNavigate } from "$app/navigation";
     import { resolve } from "$app/paths";
     import { page } from "$app/state";
+    import { MediaQuery } from "svelte/reactivity";
+    import ArrowLeft from "~icons/ph/arrow-left-bold";
+    import Bell from "~icons/ph/bell-bold";
+    import Funnel from "~icons/ph/funnel-bold";
+    import Settings from "~icons/ph/gear-bold";
+    import Link from "~icons/ph/link-bold";
+    import Menu from "~icons/ph/list-bold";
+    import LayoutDashboard from "~icons/ph/squares-four-bold";
     import Brand from "#lib/components/layout/brand.svelte";
     import { currentTheme } from "#lib/components/layout/current-theme.ts";
     import GuildMenu from "#lib/components/layout/guild-menu.svelte";
@@ -38,7 +38,9 @@
     });
 
     $effect(() => {
-        if (wide.current) open = false;
+        if (wide.current) {
+            open = false;
+        }
     });
 
     const links = $derived(
@@ -46,25 +48,25 @@
             {
                 label: "Dashboard",
                 href: resolve("/configuration/[guildId]", { guildId: guild.id }),
-                icon: LayoutDashboard,
+                icon: LayoutDashboard
             },
             { label: "Alerts", href: resolve("/configuration/[guildId]/alerts", { guildId: guild.id }), icon: Bell },
             {
                 label: "Filters",
                 href: resolve("/configuration/[guildId]/filters", { guildId: guild.id }),
-                icon: Funnel,
+                icon: Funnel
             },
             {
                 label: "Role links",
                 href: resolve("/configuration/[guildId]/role-links", { guildId: guild.id }),
-                icon: Link,
+                icon: Link
             },
             {
                 label: "Settings",
                 href: resolve("/configuration/[guildId]/settings", { guildId: guild.id }),
-                icon: Settings,
-            },
-        ].map((link) => ({ ...link, current: page.url.pathname === link.href })),
+                icon: Settings
+            }
+        ].map(link => ({ ...link, current: page.url.pathname === link.href }))
     );
 </script>
 

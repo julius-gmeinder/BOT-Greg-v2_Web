@@ -25,29 +25,37 @@
         savedChannelId,
         enabled = $bindable(),
         channelId = $bindable(),
-        children,
+        children
     }: Props = $props();
 
     const cantSend = "Greg cant send messages here";
 
-    const channel = $derived(channels.find((entry) => entry.id === channelId));
+    const channel = $derived(channels.find(entry => entry.id === channelId));
     const error = $derived.by(() => {
-        if (channelId === "") return "Pick a channel, or switch these alerts off";
-        if (!channel) return "This channel doesnt exist anymore, pick another one";
-        if (!channel.canSend) return `${cantSend}. Give him access in Discord, or pick another channel`;
+        if (channelId === "") {
+            return "Pick a channel, or switch these alerts off";
+        }
+
+        if (!channel) {
+            return "This channel doesnt exist anymore, pick another one";
+        }
+
+        if (!channel.canSend) {
+            return `${cantSend}. Give him access in Discord, or pick another channel`;
+        }
 
         return undefined;
     });
 
     const options = $derived.by(() => {
-        const list = channels.map((entry) => ({
+        const list = channels.map(entry => ({
             value: entry.id,
             label: entry.name,
-            hint: entry.canSend ? undefined : cantSend,
+            hint: entry.canSend ? undefined : cantSend
         }));
 
         // a deleted channel stays in the list, otherwise the select would look empty
-        if (savedChannelId !== null && !channels.some((entry) => entry.id === savedChannelId)) {
+        if (savedChannelId !== null && !channels.some(entry => entry.id === savedChannelId)) {
             list.unshift({ value: savedChannelId, label: "deleted channel", hint: "Deleted in Discord" });
         }
 
@@ -68,7 +76,7 @@
                 {error}
             >
                 {#snippet text(option: { value: string })}
-                    <ChannelMention name={channels.find((entry) => entry.id === option.value)?.name ?? null} />
+                    <ChannelMention name={channels.find(entry => entry.id === option.value)?.name ?? null} />
                 {/snippet}
             </Select>
             {@render children?.()}

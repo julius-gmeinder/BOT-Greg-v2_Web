@@ -1,8 +1,6 @@
-import { isRedirect, type Cookies } from "@sveltejs/kit";
 import { afterEach, describe, expect, it, vi } from "vitest";
-
+import { type Cookies, isRedirect } from "@sveltejs/kit";
 import type { Session } from "#lib/models/index.ts";
-
 import { POST } from "./+server.ts";
 
 const forgetUserGuilds = vi.hoisted(() => vi.fn());
@@ -19,7 +17,7 @@ const session: Session = {
     name: "greg",
     avatar: null,
     accessToken: "secret-token",
-    expiresAt: Date.now() + 60_000,
+    expiresAt: Date.now() + 60_000
 };
 
 async function logout(current: Session | null) {
@@ -40,7 +38,7 @@ async function logout(current: Session | null) {
 describe("logout", () => {
     it("revokes the token, deletes the cookie and forgets the guilds", async () => {
         const fetch = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(() =>
-            Promise.resolve(new Response(null, { status: 200 })),
+            Promise.resolve(new Response(null, { status: 200 }))
         );
         vi.stubGlobal("fetch", fetch);
 
@@ -58,7 +56,7 @@ describe("logout", () => {
         const log = vi.spyOn(console, "log").mockImplementation(() => {});
         vi.stubGlobal(
             "fetch",
-            vi.fn(() => Promise.reject(new Error("network down"))),
+            vi.fn(() => Promise.reject(new Error("network down")))
         );
 
         const { thrown, deleted } = await logout(session);

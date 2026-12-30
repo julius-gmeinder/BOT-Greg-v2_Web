@@ -1,8 +1,8 @@
 <script lang="ts">
-    import ExternalLink from "~icons/ph/arrow-square-out-bold";
-    import RotateCw from "~icons/ph/arrow-clockwise-bold";
     import { resolve } from "$app/paths";
     import { page } from "$app/state";
+    import RotateCw from "~icons/ph/arrow-clockwise-bold";
+    import ExternalLink from "~icons/ph/arrow-square-out-bold";
     import Button from "#lib/components/ui/button.svelte";
 
     type Props = {
@@ -14,25 +14,38 @@
     const gregMissing = $derived(error.code === "gregMissing");
 
     const view = $derived.by(() => {
-        if (gregMissing)
+        if (gregMissing) {
             return {
                 title: "Greg is not on this server",
                 // the title is too long for a tab
                 tab: "Not on this server",
-                text: "Invite him first. Once he joined, reload this page.",
+                text: "Invite him first. Once he joined, reload this page."
             };
-        if (page.status === 403) return { title: "No access", text: error.message };
-        if (page.status === 404) return { title: "Page not found", text: "There is nothing here." };
-        if (page.status === 502) return { title: "No connection", text: error.message };
+        }
+
+        if (page.status === 403) {
+            return { title: "No access", text: error.message };
+        }
+
+        if (page.status === 404) {
+            return { title: "Page not found", text: "There is nothing here." };
+        }
+
+        if (page.status === 502) {
+            return { title: "No connection", text: error.message };
+        }
 
         return { title: "Something went wrong", text: error.message };
     });
 
     // preselects the server if the url names one
     const inviteUrl = $derived.by(() => {
-        if (!page.data.inviteUrl) return null;
+        if (!page.data.inviteUrl) {
+            return null;
+        }
 
         const url = new URL(page.data.inviteUrl as string);
+
         if (page.params.guildId) {
             url.searchParams.set("guild_id", page.params.guildId);
             url.searchParams.set("disable_guild_select", "true");

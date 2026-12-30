@@ -1,19 +1,18 @@
 import { createCipheriv, randomBytes } from "node:crypto";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-
 import type { Session } from "#lib/models/index.ts";
 import { decryptSession, encryptSession } from "./session.ts";
 
 const secrets = vi.hoisted(() => ({
     first: Buffer.alloc(32, 1).toString("base64"),
     second: Buffer.alloc(32, 2).toString("base64"),
-    current: "",
+    current: ""
 }));
 
 vi.mock("$app/env/private", () => ({
     get SESSION_SECRET() {
         return secrets.current;
-    },
+    }
 }));
 
 beforeEach(() => {
@@ -27,7 +26,7 @@ function createSession(changes: Partial<Session> = {}): Session {
         avatar: null,
         accessToken: "access-token",
         expiresAt: Date.now() + 60_000,
-        ...changes,
+        ...changes
     };
 }
 
@@ -75,7 +74,7 @@ describe("encryptSession / decryptSession", () => {
         expect(decryptSession(value)).toBeNull();
     });
 
-    it.each(["", "a", "garbage", "!!!§§§", "A".repeat(200)])("rejects %j", (value) => {
+    it.each(["", "a", "garbage", "!!!§§§", "A".repeat(200)])("rejects %j", value => {
         expect(decryptSession(value)).toBeNull();
     });
 
@@ -98,8 +97,8 @@ describe("encryptSession / decryptSession", () => {
         JSON.stringify({ ...createSession(), userId: 1 }),
         JSON.stringify({ ...createSession(), avatar: undefined }),
         JSON.stringify({ ...createSession(), accessToken: null }),
-        JSON.stringify({ ...createSession(), expiresAt: "9999999999999" }),
-    ])("rejects a payload of the wrong shape: %s", (payload) => {
+        JSON.stringify({ ...createSession(), expiresAt: "9999999999999" })
+    ])("rejects a payload of the wrong shape: %s", payload => {
         expect(decryptSession(encryptRaw(payload))).toBeNull();
     });
 });

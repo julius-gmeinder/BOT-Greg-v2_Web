@@ -41,14 +41,14 @@ function getAlertProblems({ config, channels, settings }: SetupInput): StatusIte
                 title: "Both alerts are off",
                 hint: "Greg posts nothing. Pick a channel to get started",
                 page: "alerts",
-                type: "problem",
-            },
+                type: "problem"
+            }
         ];
     }
 
     const items = [
         ...getChannelProblems("match alerts", matchAlertChannelDiscordId, channels),
-        ...getChannelProblems("result alerts", resultAlertChannelDiscordId, channels),
+        ...getChannelProblems("result alerts", resultAlertChannelDiscordId, channels)
     ];
 
     if (settings.alertsPaused) {
@@ -57,7 +57,7 @@ function getAlertProblems({ config, channels, settings }: SetupInput): StatusIte
             title: "Alerts are paused",
             hint: "Greg doesnt send any alerts right now",
             page: "settings",
-            type: "problem",
+            type: "problem"
         });
     }
 
@@ -65,9 +65,11 @@ function getAlertProblems({ config, channels, settings }: SetupInput): StatusIte
 }
 
 function getChannelProblems(alerts: string, channelId: string | null, channels: Channel[]): StatusItem[] {
-    if (channelId === null) return [];
+    if (channelId === null) {
+        return [];
+    }
 
-    const channel = channels.find((entry) => entry.id === channelId);
+    const channel = channels.find(entry => entry.id === channelId);
 
     if (!channel) {
         return [
@@ -76,12 +78,14 @@ function getChannelProblems(alerts: string, channelId: string | null, channels: 
                 title: `The channel for ${alerts} was deleted`,
                 hint: "Pick another one",
                 page: "alerts",
-                type: "problem",
-            },
+                type: "problem"
+            }
         ];
     }
 
-    if (channel.canSend) return [];
+    if (channel.canSend) {
+        return [];
+    }
 
     return [
         {
@@ -90,31 +94,36 @@ function getChannelProblems(alerts: string, channelId: string | null, channels: 
             channel: channel.name,
             hint: "Give him access to the channel in Discord, or pick another one",
             page: "alerts",
-            type: "problem",
-        },
+            type: "problem"
+        }
     ];
 }
 
 function getRoleProblems({ guildId, config, settings, roles, member, gregRoleIds }: SetupInput): StatusItem[] {
-    if (!settings.roleManagement) return [];
+    if (!settings.roleManagement) {
+        return [];
+    }
 
     const build = (title: string, hint: string): StatusItem[] => [
-        { id: "roles", title, hint, page: "settings", type: "problem" },
+        { id: "roles", title, hint, page: "settings", type: "problem" }
     ];
-    const existing = new Set(roles.map((role) => role.id));
+    const existing = new Set(roles.map(role => role.id));
 
     // an enabled role management always has an alert role
-    if (config.alertRoleDiscordId === null || gregRoleIds.some((id) => !existing.has(id)))
+    if (config.alertRoleDiscordId === null || gregRoleIds.some(id => !existing.has(id))) {
         return build("Roles of Greg are missing in Discord", "Turn role management off and on again to recreate them");
+    }
 
-    if (!canManageRoles(member, roles, guildId))
+    if (!canManageRoles(member, roles, guildId)) {
         return build("Greg cant manage roles", "Give Greg the Manage Roles permission");
+    }
 
-    if (!isAboveRoles(member, roles, gregRoleIds))
+    if (!isAboveRoles(member, roles, gregRoleIds)) {
         return build(
             "Greg cant manage his roles",
-            "Move the role of Greg above his other roles in your server settings",
+            "Move the role of Greg above his other roles in your server settings"
         );
+    }
 
     return [];
 }
@@ -122,13 +131,13 @@ function getRoleProblems({ guildId, config, settings, roles, member, gregRoleIds
 function getFilterItems({ filters }: SetupInput): StatusItem[] {
     if (filters.length > 0) {
         return filters
-            .filter((filter) => filter.eventEnded)
-            .map((filter) => ({
+            .filter(filter => filter.eventEnded)
+            .map(filter => ({
                 id: filter.id,
                 title: `Filter "${buildFilterTitle(filter)}": the event is over`,
                 hint: "It doesnt find any matches anymore, you can delete it",
                 page: "filters",
-                type: "problem",
+                type: "problem"
             }));
     }
 
@@ -138,7 +147,7 @@ function getFilterItems({ filters }: SetupInput): StatusItem[] {
             title: "You have no filters",
             hint: "Greg posts every match. Add a filter to get fewer alerts",
             page: "filters",
-            type: "hint",
-        },
+            type: "hint"
+        }
     ];
 }

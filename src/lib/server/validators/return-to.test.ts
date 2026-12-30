@@ -1,9 +1,8 @@
 import { describe, expect, it } from "vitest";
-
 import { validateReturnTo } from "./return-to.ts";
 
 describe("validateReturnTo", () => {
-    it.each(["/configuration", "/configuration/1/alerts", "/configuration/1/filters?page=2"])("keeps %j", (value) => {
+    it.each(["/configuration", "/configuration/1/alerts", "/configuration/1/filters?page=2"])("keeps %j", value => {
         expect(validateReturnTo(value)).toBe(value);
     });
 
@@ -23,8 +22,8 @@ describe("validateReturnTo", () => {
         "/logout",
         "/login/callback?code=1",
         "/login?returnTo=%2Fconfiguration",
-        "/./login",
-    ])("falls back for %j", (value) => {
+        "/./login"
+    ])("falls back for %j", value => {
         expect(validateReturnTo(value)).toBe("/configuration");
     });
 });

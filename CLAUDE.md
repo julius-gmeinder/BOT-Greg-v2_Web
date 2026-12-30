@@ -20,7 +20,9 @@ browser ── web ──► api (config, rules, database) ◄── bot
 ## code
 
 - file names kebab-case. in code `roleLinks`, `FilterCard`
-- 4 spaces, double quotes, semicolons, formatted by prettier
+- 4 spaces, double quotes, semicolons, 120 characters, no trailing commas, `x => y` without parentheses. Prettier does all of it
+- always braces, also for a single statement. Empty line before `return` and around `if`, `for`, `while`, `switch` and `try`
+- imports in one block: packages, svelte + `$app`, icons, `#lib`, relative. eslint fixes this and the braces, `npm run format` runs both
 - plain functions, no classes, no `any`. comments explain why, not what
 - imports: `#lib/server/session.ts`, always with the file extension
 - svelte 5 syntax only (runes, snippets, `onclick`)

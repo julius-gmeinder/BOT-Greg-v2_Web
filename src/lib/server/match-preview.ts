@@ -21,14 +21,15 @@ export function buildMatchPreview(matches: ScheduleMatch[], now: number): MatchP
     // the api caches the list, so a match can have started since then without being live yet
     const upcoming = known.filter(({ isLive, startsAt }) => {
         const start = Date.parse(startsAt);
+
         return !isLive && start > now && start <= now + dayMs;
     });
 
     return {
         next: toPreview(upcoming[0]),
         // the one that started first most likely ends first
-        live: toPreview(known.find((match) => match.isLive)),
-        count: upcoming.length,
+        live: toPreview(known.find(match => match.isLive)),
+        count: upcoming.length
     };
 }
 

@@ -1,9 +1,9 @@
 <script lang="ts">
-    import ChannelMention from "#lib/components/discord/channel-mention.svelte";
     import ChannelSetting from "#lib/components/config/channel-setting.svelte";
     import NextMatch from "#lib/components/config/next-match.svelte";
-    import PageHeader from "#lib/components/layout/page-header.svelte";
     import SaveBar from "#lib/components/config/save-bar.svelte";
+    import ChannelMention from "#lib/components/discord/channel-mention.svelte";
+    import PageHeader from "#lib/components/layout/page-header.svelte";
     import { buildDiff } from "#lib/utils/diff.ts";
     import type { PageProps } from "./$types";
 
@@ -19,15 +19,15 @@
     function toFields(match: string | null, result: string | null) {
         return [
             { label: "Match alerts", value: match ?? "off" },
-            { label: "Result alerts", value: result ?? "off" },
+            { label: "Result alerts", value: result ?? "off" }
         ];
     }
 
     const diff = $derived(
         buildDiff(
             toFields(data.matchChannelId, data.resultChannelId),
-            toFields(matchOn ? matchChannel : null, resultOn ? resultChannel : null),
-        ),
+            toFields(matchOn ? matchChannel : null, resultOn ? resultChannel : null)
+        )
     );
 
     const incomplete = $derived((matchOn && !matchChannel) || (resultOn && !resultChannel));
@@ -74,7 +74,7 @@
         action="?/save"
         fields={{
             matchChannelId: matchOn ? matchChannel : "",
-            resultChannelId: resultOn ? resultChannel : "",
+            resultChannelId: resultOn ? resultChannel : ""
         }}
         onreset={reset}
         blocked={incomplete ? "Pick a channel before saving" : undefined}
@@ -83,7 +83,7 @@
             {#if channelId === "off"}
                 off
             {:else}
-                <ChannelMention name={data.channels.find((entry) => entry.id === channelId)?.name ?? null} />
+                <ChannelMention name={data.channels.find(entry => entry.id === channelId)?.name ?? null} />
             {/if}
         {/snippet}
     </SaveBar>

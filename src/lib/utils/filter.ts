@@ -9,7 +9,9 @@ export const maxFilters = 20;
 const maxNameLength = 100;
 
 export function getTierName(tier: number | null): string | null {
-    if (tier === null) return null;
+    if (tier === null) {
+        return null;
+    }
 
     return tierNames[tier] ?? null;
 }
@@ -46,11 +48,25 @@ function nameTier(tier: number): string {
 function joinProps(filter: FilterProps, tier: string | null): string {
     const parts: string[] = [];
 
-    if (filter.team) parts.push(filter.team);
-    if (filter.event) parts.push(filter.event);
-    if (tier !== null) parts.push(tier);
-    if (filter.vrsRank !== null) parts.push(`Top ${filter.vrsRank}`);
-    if (filter.hltvCoverage !== null) parts.push(filter.hltvCoverage ? "HLTV covered" : "Not HLTV covered");
+    if (filter.team) {
+        parts.push(filter.team);
+    }
+
+    if (filter.event) {
+        parts.push(filter.event);
+    }
+
+    if (tier !== null) {
+        parts.push(tier);
+    }
+
+    if (filter.vrsRank !== null) {
+        parts.push(`Top ${filter.vrsRank}`);
+    }
+
+    if (filter.hltvCoverage !== null) {
+        parts.push(filter.hltvCoverage ? "HLTV covered" : "Not HLTV covered");
+    }
 
     return parts.length === 0 ? "All matches" : parts.join(", ");
 }

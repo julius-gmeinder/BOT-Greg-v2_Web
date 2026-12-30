@@ -6,7 +6,7 @@ export const vrsUrl = "https://github.com/ValveSoftware/counter-strike_regional_
 export const repositoryUrls = {
     bot: "https://github.com/julius-gmeinder/BOT-Greg-v2",
     api: "https://github.com/julius-gmeinder/BOT-Greg-v2_API",
-    web: "https://github.com/julius-gmeinder/BOT-Greg-v2_Web",
+    web: "https://github.com/julius-gmeinder/BOT-Greg-v2_Web"
 };
 
 const cdnUrl = "https://cdn.discordapp.com";
@@ -28,7 +28,9 @@ export function buildGuildIconUrl(guildId: string, icon: string | null): string 
 }
 
 export function buildAvatarUrl(userId: string, avatar: string | null): string {
-    if (avatar) return `${cdnUrl}/avatars/${userId}/${avatar}.png?size=64`;
+    if (avatar) {
+        return `${cdnUrl}/avatars/${userId}/${avatar}.png?size=64`;
+    }
 
     // the same default avatar discord shows
     return `${cdnUrl}/embed/avatars/${Number((BigInt(userId) >> 22n) % 6n)}.png`;

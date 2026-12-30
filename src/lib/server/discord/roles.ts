@@ -18,14 +18,14 @@ export async function getRoles(guildId: string): Promise<Role[]> {
 
     return (
         roles
-            .map((role) => ({
+            .map(role => ({
                 id: role.id,
                 name: role.name,
                 color: role.color,
                 position: role.position,
                 permissions: role.permissions,
                 // the value of the tag is null, only the key tells it
-                isBooster: role.tags !== undefined && "premium_subscriber" in role.tags,
+                isBooster: role.tags !== undefined && "premium_subscriber" in role.tags
             }))
             // discord puts the older role higher if the positions are equal
             .sort((a, b) => b.position - a.position || Number(BigInt(a.id) - BigInt(b.id)))
@@ -36,10 +36,12 @@ export async function createRole(guildId: string, name: string): Promise<string>
     const res = await botRequest("POST", `/guilds/${pathId(guildId)}/roles`, {
         name,
         color: roleColor,
-        permissions: "0",
+        permissions: "0"
     });
 
-    if (!res.ok) throw new Error(`creating a role in ${guildId} answered ${res.status}`);
+    if (!res.ok) {
+        throw new Error(`creating a role in ${guildId} answered ${res.status}`);
+    }
 
     const role = (await res.json()) as { id: string };
 

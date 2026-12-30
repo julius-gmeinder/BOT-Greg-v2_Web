@@ -1,9 +1,9 @@
 <script lang="ts">
     import { Command, Popover, Select } from "bits-ui";
-    import Check from "~icons/ph/check-bold";
-    import ChevronDown from "~icons/ph/caret-down-bold";
-    import Search from "~icons/ph/magnifying-glass-bold";
     import type { Snippet } from "svelte";
+    import ChevronDown from "~icons/ph/caret-down-bold";
+    import Check from "~icons/ph/check-bold";
+    import Search from "~icons/ph/magnifying-glass-bold";
     import { matchesName } from "#lib/utils/search.ts";
 
     type Option = { value: string; label: string; hint?: string; icon?: Snippet };
@@ -31,22 +31,25 @@
         name,
         error,
         searchable = false,
-        text,
+        text
     }: Props = $props();
 
     const id = $props.id();
 
-    const selected = $derived(options.find((option) => option.value === value));
-    const items = $derived(options.map((option) => ({ value: option.value, label: option.label })));
+    const selected = $derived(options.find(option => option.value === value));
+    const items = $derived(options.map(option => ({ value: option.value, label: option.label })));
 
     let open = $state(false);
     let query = $state("");
     // the option the arrow keys are on
     let highlighted = $state("");
-    const found = $derived(options.filter((option) => matchesName(option.label, query)));
+    const found = $derived(options.filter(option => matchesName(option.label, query)));
 
     function onOpenChange(next: boolean) {
-        if (!next) return;
+        if (!next) {
+            return;
+        }
+
         query = "";
         highlighted = value;
     }
@@ -55,7 +58,10 @@
     function showSelected(isOpen: boolean) {
         const list = document.getElementById(`${id}-list`);
         const item = list?.querySelector("[data-selected]");
-        if (!isOpen || !list || !item) return;
+
+        if (!isOpen || !list || !item) {
+            return;
+        }
 
         const { top, height } = item.getBoundingClientRect();
         list.scrollTop += top + height / 2 - (list.getBoundingClientRect().top + list.clientHeight / 2);

@@ -1,8 +1,6 @@
-import { isHttpError, isRedirect, type Cookies } from "@sveltejs/kit";
 import { afterEach, describe, expect, it, vi } from "vitest";
-
+import { type Cookies, isHttpError, isRedirect } from "@sveltejs/kit";
 import { decryptSession } from "#lib/server/session.ts";
-
 import { GET } from "./+server.ts";
 
 afterEach(() => {
@@ -18,7 +16,7 @@ async function callback(query: string, stateCookie: string | undefined = cookie)
     const cookies = {
         get: () => stateCookie,
         set: (name: string, value: string) => set.set(name, value),
-        delete: (name: string) => deleted.push(name),
+        delete: (name: string) => deleted.push(name)
     } as unknown as Cookies;
 
     const event = { cookies, url: new URL(`http://localhost/login/callback?${query}`) };
@@ -35,10 +33,11 @@ async function callback(query: string, stateCookie: string | undefined = cookie)
 
 function stubDiscord(tokenStatus = 200) {
     const fetch = vi.fn((url: string) => {
-        if (url.endsWith("/oauth2/token"))
+        if (url.endsWith("/oauth2/token")) {
             return Promise.resolve(
-                Response.json({ access_token: "token", expires_in: 30 * 24 * 3600 }, { status: tokenStatus }),
+                Response.json({ access_token: "token", expires_in: 30 * 24 * 3600 }, { status: tokenStatus })
             );
+        }
 
         return Promise.resolve(Response.json({ id: "42", username: "greg", global_name: null, avatar: null }));
     });
@@ -54,7 +53,7 @@ describe("login callback", () => {
         ["code=1", cookie],
         ["code=1&state=the-state", ""],
         ["code=1&state=the-state", "not json"],
-        ["code=1&state=", JSON.stringify({ state: "", returnTo: "/" })],
+        ["code=1&state=", JSON.stringify({ state: "", returnTo: "/" })]
     ])("rejects %s with cookie %j", async (query, stateCookie) => {
         const fetch = stubDiscord();
         const { thrown, set, deleted } = await callback(query, stateCookie);

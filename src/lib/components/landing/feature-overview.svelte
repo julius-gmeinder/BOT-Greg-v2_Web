@@ -1,9 +1,9 @@
 <!-- what Greg can do besides the alerts, each with a small example -->
 <script lang="ts">
+    import RoleMention from "#lib/components/discord/role-mention.svelte";
     import LandingExamples from "#lib/components/landing/landing-examples.svelte";
     import LandingPart from "#lib/components/landing/landing-part.svelte";
     import LandingSection from "#lib/components/landing/landing-section.svelte";
-    import RoleMention from "#lib/components/discord/role-mention.svelte";
     import Badge from "#lib/components/ui/badge.svelte";
     import Code from "#lib/components/ui/code.svelte";
 

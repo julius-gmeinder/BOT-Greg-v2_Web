@@ -1,7 +1,7 @@
 <script lang="ts">
-    import LogIn from "~icons/ph/sign-in-bold";
     import { resolve } from "$app/paths";
     import { page } from "$app/state";
+    import LogIn from "~icons/ph/sign-in-bold";
     import Brand from "#lib/components/layout/brand.svelte";
     import { currentTheme } from "#lib/components/layout/current-theme.ts";
     import Profile from "#lib/components/layout/profile.svelte";
@@ -33,12 +33,12 @@
     const groups = $derived([
         [
             { label: "Home", href: home, current: path === home },
-            { label: "Config", href: configuration, current: path.startsWith(configuration) || onLogin },
+            { label: "Config", href: configuration, current: path.startsWith(configuration) || onLogin }
         ],
         [
             { label: "Terms", href: terms, current: path === terms },
-            { label: "Privacy", href: privacy, current: path === privacy },
-        ],
+            { label: "Privacy", href: privacy, current: path === privacy }
+        ]
     ]);
 </script>
 

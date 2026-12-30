@@ -1,12 +1,12 @@
 <script lang="ts">
-    import { beforeNavigate, goto } from "$app/navigation";
+    import type { Snippet } from "svelte";
     import { enhance } from "$app/forms";
+    import { beforeNavigate, goto } from "$app/navigation";
     import ArrowRight from "~icons/ph/arrow-right-bold";
     import Save from "~icons/ph/floppy-disk-bold";
     import { submitAction } from "#lib/components/config/submit-action.ts";
     import Button from "#lib/components/ui/button.svelte";
     import Dialog from "#lib/components/ui/dialog.svelte";
-    import type { Snippet } from "svelte";
     import type { DiffEntry } from "#lib/models/index.ts";
 
     type Props = {
@@ -32,12 +32,17 @@
 
     const count = $derived(diff.length);
 
-    beforeNavigate((navigation) => {
-        if (count === 0 || leaving) return;
+    beforeNavigate(navigation => {
+        if (count === 0 || leaving) {
+            return;
+        }
 
         // closing the tab or leaving the site: cancel() makes the browser ask, a page can not show its own dialog there
         navigation.cancel();
-        if (navigation.type === "leave" || !navigation.to) return;
+
+        if (navigation.type === "leave" || !navigation.to) {
+            return;
+        }
 
         const { url } = navigation.to;
 
@@ -45,11 +50,15 @@
             leaving = true;
             leaveOpen = false;
 
-            if (navigation.type === "popstate") history.go(navigation.delta);
-            else if (navigation.willUnload) window.location.href = url.href;
-            // the url comes from a link that is already resolved
-            // eslint-disable-next-line svelte/no-navigation-without-resolve
-            else void goto(url);
+            if (navigation.type === "popstate") {
+                history.go(navigation.delta);
+            } else if (navigation.willUnload) {
+                window.location.href = url.href;
+            } else {
+                // the url comes from a link that is already resolved
+                // eslint-disable-next-line svelte/no-navigation-without-resolve
+                void goto(url);
+            }
         };
         leaveOpen = true;
     });
@@ -114,8 +123,8 @@
                     onstart: () => (saving = true),
                     onend: () => (saving = false),
                     ondone: () => (open = false),
-                    onredirect: () => (leaving = true),
-                }),
+                    onredirect: () => (leaving = true)
+                })
             )}
         >
             {#each Object.entries(fields) as [name, value] (name)}

@@ -1,6 +1,6 @@
 <script lang="ts">
-    import Heart from "~icons/ph/heart-bold";
     import { resolve } from "$app/paths";
+    import Heart from "~icons/ph/heart-bold";
     import Brand from "#lib/components/layout/brand.svelte";
     import { communityUrl, liquipediaUrl, repositoryUrls, topggUrl, twitterUrl } from "#lib/utils/links.ts";
 </script>

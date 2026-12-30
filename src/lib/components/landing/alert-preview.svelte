@@ -4,8 +4,8 @@
     of the website. Goes on by itself until somebody picks a message.
 -->
 <script lang="ts">
-    import Check from "~icons/ph/check-bold";
     import { onMount } from "svelte";
+    import Check from "~icons/ph/check-bold";
     import live from "#lib/assets/live.gif";
     import logo from "#lib/assets/logo.svg";
     import ancient from "#lib/assets/maps/ancient.png";
@@ -30,19 +30,19 @@
             type: "result",
             label: "Result",
             time: "15:50",
-            roles: ["🔴 Alerts", "⭕ Alerts: S-Tier"],
-        },
+            roles: ["🔴 Alerts", "⭕ Alerts: S-Tier"]
+        }
     ];
     const streams = [
         { platform: "Twitch", icon: twitch },
         { platform: "YouTube", icon: youtube },
-        { platform: "Kick", icon: kick },
+        { platform: "Kick", icon: kick }
     ];
     const maps = [
         { name: "Dust II", icon: dust2, score: "13 - 5" },
         { name: "Ancient", icon: ancient, score: "13 - 7" },
         { name: "Inferno", icon: inferno, score: "8 - 13" },
-        { name: "Cache", icon: cache, score: "13 - 4" },
+        { name: "Cache", icon: cache, score: "13 - 4" }
     ];
 
     let { slideshow }: { slideshow: Slideshow } = $props();
@@ -93,8 +93,8 @@
                         {
                             current: index === slideshow.current,
                             entering: slideshow.previous !== null && index === slideshow.current,
-                            leaving: index === slideshow.previous,
-                        },
+                            leaving: index === slideshow.previous
+                        }
                     ]}
                 >
                     <div>

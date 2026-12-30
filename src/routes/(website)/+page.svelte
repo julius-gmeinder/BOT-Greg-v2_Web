@@ -1,14 +1,14 @@
 <script lang="ts">
-    import ChevronDown from "~icons/ph/caret-down-bold";
-    import ExternalLink from "~icons/ph/arrow-square-out-bold";
-    import SlidersHorizontal from "~icons/ph/sliders-horizontal-bold";
     import { resolve } from "$app/paths";
+    import ExternalLink from "~icons/ph/arrow-square-out-bold";
+    import ChevronDown from "~icons/ph/caret-down-bold";
+    import SlidersHorizontal from "~icons/ph/sliders-horizontal-bold";
     import AlertPreview from "#lib/components/landing/alert-preview.svelte";
     import CommunitySection from "#lib/components/landing/community-section.svelte";
     import DataSection from "#lib/components/landing/data-section.svelte";
     import FeatureOverview from "#lib/components/landing/feature-overview.svelte";
-    import PageMeta from "#lib/components/layout/page-meta.svelte";
     import { createSlideshow } from "#lib/components/landing/slideshow.svelte.ts";
+    import PageMeta from "#lib/components/layout/page-meta.svelte";
     import Button from "#lib/components/ui/button.svelte";
     import type { PageProps } from "./$types";
 
@@ -18,7 +18,7 @@
     const words = [
         { type: "start", label: "Matches." },
         { type: "delay", label: "Delays." },
-        { type: "result", label: "Results." },
+        { type: "result", label: "Results." }
     ];
     const slideshow = createSlideshow(words.length);
 </script>

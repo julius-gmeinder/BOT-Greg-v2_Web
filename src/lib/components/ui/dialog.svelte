@@ -1,7 +1,7 @@
 <script lang="ts">
     import { Dialog } from "bits-ui";
-    import X from "~icons/ph/x-bold";
     import type { Snippet } from "svelte";
+    import X from "~icons/ph/x-bold";
 
     type Props = {
         open?: boolean;

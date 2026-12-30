@@ -12,7 +12,7 @@ import { getMatchPreview } from "#lib/server/match-preview.ts";
 import { getSetupStatus } from "#lib/server/setup-status.ts";
 import type { PageServerLoad } from "./$types";
 
-export const load: PageServerLoad = async (event) => {
+export const load: PageServerLoad = async event => {
     const { guildId } = event.params;
     await requireAdmin(event, guildId);
 
@@ -26,17 +26,17 @@ export const load: PageServerLoad = async (event) => {
         getRoles(guildId),
         getGregMember(guildId),
         getGregRoleIds(guildId),
-        getRoleLinksTree(guildId),
+        getRoleLinksTree(guildId)
     ]);
 
     const getAlert = (channelId: string | null) => ({
         state: getAlertState(channelId, settings),
-        channel: channels.find((entry) => entry.id === channelId)?.name ?? null,
+        channel: channels.find(entry => entry.id === channelId)?.name ?? null
     });
 
     // the api can list a role twice
     const links = new Set(
-        roleLinks.flatMap((item) => item.linkedRoleDiscordIds.map((id) => `${item.botRoleDiscordId} ${id}`)),
+        roleLinks.flatMap(item => item.linkedRoleDiscordIds.map(id => `${item.botRoleDiscordId} ${id}`))
     );
 
     return {
@@ -49,12 +49,12 @@ export const load: PageServerLoad = async (event) => {
             filters,
             roles,
             member,
-            gregRoleIds,
+            gregRoleIds
         }),
         matchAlerts: getAlert(config.matchAlertChannelDiscordId),
         resultAlerts: getAlert(config.resultAlertChannelDiscordId),
         filterCount: filters.length,
         roleLinkCount: links.size,
-        roleManagement: settings.roleManagement,
+        roleManagement: settings.roleManagement
     };
 };

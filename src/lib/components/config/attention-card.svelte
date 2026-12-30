@@ -11,7 +11,7 @@
     let { items, paths }: Props = $props();
 
     // hints dont count
-    const broken = $derived(items.some((item) => item.type === "problem"));
+    const broken = $derived(items.some(item => item.type === "problem"));
 </script>
 
 <section class={["attention-card", { broken }]}>

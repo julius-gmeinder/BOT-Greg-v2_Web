@@ -1,15 +1,23 @@
-import { building } from "$app/env";
 import { defineEnvVars } from "@sveltejs/kit/env";
+import { building } from "$app/env";
 
 // sveltekit checks these when the app starts, a missing variable stops the start and gets named.
 // The build runs without them, docker builds have no secrets
 function required(check?: (value: string) => string | null) {
     return (value: string | undefined): string => {
-        if (building) return value ?? "";
-        if (!value) throw new Error("is missing, see .env.example");
+        if (building) {
+            return value ?? "";
+        }
+
+        if (!value) {
+            throw new Error("is missing, see .env.example");
+        }
 
         const problem = check?.(value);
-        if (problem) throw new Error(problem);
+
+        if (problem) {
+            throw new Error(problem);
+        }
 
         return value;
     };
@@ -29,5 +37,5 @@ export const variables = defineEnvVars({
     DISCORD_TOKEN: { schema: required() },
     API_BASE: { schema: required(checkUrl) },
     SESSION_SECRET: { schema: required(checkSecret) },
-    ORIGIN: { schema: required(checkUrl) },
+    ORIGIN: { schema: required(checkUrl) }
 });

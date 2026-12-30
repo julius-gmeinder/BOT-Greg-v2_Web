@@ -2,8 +2,10 @@
 const config = {
     tabWidth: 4,
     printWidth: 120,
+    trailingComma: "none",
+    arrowParens: "avoid",
     plugins: ["prettier-plugin-svelte"],
-    overrides: [{ files: "*.svelte", options: { parser: "svelte" } }],
+    overrides: [{ files: "*.svelte", options: { parser: "svelte" } }]
 };
 
 export default config;

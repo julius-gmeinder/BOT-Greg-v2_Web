@@ -20,7 +20,7 @@ export function isAdmin(guild: { owner: boolean; permissions: string }): boolean
 // the id of the @everyone role is the guild id, every member has it
 function getBasePermissions(member: Member, roles: Role[], guildId: string): bigint {
     return roles
-        .filter((role) => role.id === guildId || member.roleIds.includes(role.id))
+        .filter(role => role.id === guildId || member.roleIds.includes(role.id))
         .reduce((permissions, role) => permissions | BigInt(role.permissions), 0n);
 }
 
@@ -34,23 +34,25 @@ function applyOverwrites(permissions: bigint, overwrites: Overwrite[]): bigint {
 export function canSendIn(channel: ChannelPermissions, member: Member, roles: Role[], guildId: string): boolean {
     let permissions = getBasePermissions(member, roles, guildId);
 
-    if (permissions & administrator) return true;
+    if (permissions & administrator) {
+        return true;
+    }
 
     const overwrites = channel.permission_overwrites;
-    const forRoles = overwrites.filter((overwrite) => overwrite.type === roleOverwrite);
+    const forRoles = overwrites.filter(overwrite => overwrite.type === roleOverwrite);
 
     // the order matters, every step overrules the one before
     permissions = applyOverwrites(
         permissions,
-        forRoles.filter((overwrite) => overwrite.id === guildId),
+        forRoles.filter(overwrite => overwrite.id === guildId)
     );
     permissions = applyOverwrites(
         permissions,
-        forRoles.filter((overwrite) => overwrite.id !== guildId && member.roleIds.includes(overwrite.id)),
+        forRoles.filter(overwrite => overwrite.id !== guildId && member.roleIds.includes(overwrite.id))
     );
     permissions = applyOverwrites(
         permissions,
-        overwrites.filter((overwrite) => overwrite.type === memberOverwrite && overwrite.id === member.userId),
+        overwrites.filter(overwrite => overwrite.type === memberOverwrite && overwrite.id === member.userId)
     );
 
     const needed = viewChannel | sendMessages;
@@ -63,9 +65,9 @@ export function canManageRoles(member: Member, roles: Role[], guildId: string): 
 }
 
 export function isAboveRoles(member: Member, roles: Role[], roleIds: string[]): boolean {
-    const own = roles.filter((role) => member.roleIds.includes(role.id));
+    const own = roles.filter(role => member.roleIds.includes(role.id));
     // a member without roles only has @everyone at position 0
-    const highest = Math.max(0, ...own.map((role) => role.position));
+    const highest = Math.max(0, ...own.map(role => role.position));
 
-    return roles.filter((role) => roleIds.includes(role.id)).every((role) => highest > role.position);
+    return roles.filter(role => roleIds.includes(role.id)).every(role => highest > role.position);
 }

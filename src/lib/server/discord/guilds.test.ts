@@ -10,7 +10,7 @@ const session: Session = { userId: "1", name: "a", avatar: null, accessToken: "t
 function guildList(): Response {
     return Response.json([
         { id: "10", name: "mine", icon: null, owner: true, permissions: "0" },
-        { id: "11", name: "other", icon: "abc", owner: false, permissions: "32" },
+        { id: "11", name: "other", icon: "abc", owner: false, permissions: "32" }
     ]);
 }
 
@@ -34,7 +34,7 @@ describe("getUserGuilds", () => {
 
         expect(await getUserGuilds(session)).toEqual([
             { id: "10", name: "mine", icon: null, isAdmin: true },
-            { id: "11", name: "other", icon: "abc", isAdmin: false },
+            { id: "11", name: "other", icon: "abc", isAdmin: false }
         ]);
     });
 
@@ -94,7 +94,7 @@ describe("getGregMember", () => {
         expect(fetchMock.mock.calls[0][0]).toBe("https://discord.com/api/v10/guilds/10/members/42");
     });
 
-    it.each([403, 404])("says greg is missing on %i", async (status) => {
+    it.each([403, 404])("says greg is missing on %i", async status => {
         fetchMock.mockResolvedValue(new Response("", { status }));
 
         await expect(getGregMember("10")).rejects.toMatchObject({ status: 404, body: { code: "gregMissing" } });

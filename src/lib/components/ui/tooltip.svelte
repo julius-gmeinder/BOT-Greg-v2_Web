@@ -24,12 +24,15 @@
     }
 
     function toggleOnTap() {
-        if (tapped) open = !tapped.wasOpen;
+        if (tapped) {
+            open = !tapped.wasOpen;
+        }
+
         tapped = null;
     }
 
     // only add a tab stop if the content has none of its own
-    const detect: Attachment = (node) => {
+    const detect: Attachment = node => {
         hasFocusable = node.querySelector(focusable) !== null;
     };
 </script>
@@ -43,11 +46,11 @@
                     class="tooltip-trigger"
                     {...{ tabindex: hasFocusable ? undefined : 0 }}
                     aria-describedby="{id}-text"
-                    onpointerdown={(event) => {
+                    onpointerdown={event => {
                         rememberTap(event);
                         (props.onpointerdown as (event: PointerEvent) => void)(event);
                     }}
-                    onclick={(event) => {
+                    onclick={event => {
                         (props.onclick as (event: MouseEvent) => void)(event);
                         toggleOnTap();
                     }}

@@ -13,14 +13,14 @@ export async function getFilters(guildId: string): Promise<Filter[]> {
         event,
         eventTier,
         vrsRank,
-        hltvCoverage,
+        hltvCoverage
     }));
 }
 
 export function addFilter(
     guildId: string,
     filter: FilterProps,
-    roleDiscordId: string | null,
+    roleDiscordId: string | null
 ): Promise<ApiResult<null>> {
     const { team, event, eventTier, vrsRank, hltvCoverage } = filter;
 
@@ -28,8 +28,8 @@ export function addFilter(
         body: { guildDiscordId: guildId, roleDiscordId, team, event, eventTier, vrsRank, hltvCoverage },
         messages: {
             limit: "You already have 20 filters, delete one first",
-            duplicate: "You already have this filter",
-        },
+            duplicate: "You already have this filter"
+        }
     });
 }
 

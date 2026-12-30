@@ -1,8 +1,8 @@
-import { error, redirect } from "@sveltejs/kit";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { error, redirect } from "@sveltejs/kit";
 import type { ActionResult, ApiResult, Filter, FilterProps, GuildSettings, Role } from "#lib/models/index.ts";
-import * as guildsApi from "#lib/server/api/guilds.ts";
 import * as filtersApi from "#lib/server/api/filters.ts";
+import * as guildsApi from "#lib/server/api/guilds.ts";
 import * as roleLinksApi from "#lib/server/api/role-links.ts";
 import * as rolesApi from "#lib/server/api/roles.ts";
 import * as settingsApi from "#lib/server/api/settings.ts";
@@ -15,7 +15,7 @@ import {
     linkRoles,
     resetGuild,
     saveSettings,
-    unlinkRoles,
+    unlinkRoles
 } from "./role-management.ts";
 
 vi.mock("#lib/server/logger.ts", () => ({ default: { info: vi.fn(), warn: vi.fn(), error: vi.fn() } }));
@@ -24,7 +24,7 @@ vi.mock("#lib/server/api/filters.ts", () => ({ getFilters: vi.fn(), addFilter: v
 vi.mock("#lib/server/api/role-links.ts", () => ({
     getRoleLinksTree: vi.fn(),
     addRoleLink: vi.fn(),
-    deleteRoleLink: vi.fn(),
+    deleteRoleLink: vi.fn()
 }));
 vi.mock("#lib/server/api/roles.ts", () => ({ getGregRoleIds: vi.fn() }));
 vi.mock("#lib/server/api/settings.ts", () => ({ getSettings: vi.fn(), setSettings: vi.fn() }));
@@ -55,7 +55,7 @@ const off: GuildSettings = {
     mentionOnDelays: false,
     mentionOnResults: false,
     censorResults: false,
-    roleManagement: false,
+    roleManagement: false
 };
 const on: GuildSettings = { ...off, roleManagement: true };
 
@@ -103,18 +103,18 @@ describe("saveSettings, enable", () => {
     it("creates the alert role and one role per filter", async () => {
         expect(await enable()).toEqual({ ok: true });
 
-        expect(createRole.mock.calls.map((call) => call[1])).toEqual([
+        expect(createRole.mock.calls.map(call => call[1])).toEqual([
             "🔴 Alerts",
             "⭕ Alerts: Major",
-            "⭕ Alerts: Major",
+            "⭕ Alerts: Major"
         ]);
         expect(setSettings).toHaveBeenCalledExactlyOnceWith(guild, {
             ...on,
             alertRoleDiscordId: "new1",
             filterRoles: [
                 { filterId: "1", roleDiscordId: "new2" },
-                { filterId: "2", roleDiscordId: "new3" },
-            ],
+                { filterId: "2", roleDiscordId: "new3" }
+            ]
         });
         expect(deleteRoles).not.toHaveBeenCalled();
     });
@@ -122,7 +122,7 @@ describe("saveSettings, enable", () => {
     it.each([
         ["roleManagement", "enabled by someone else"],
         ["filterRoles", "filters have been changed"],
-        ["other", "api: other"],
+        ["other", "api: other"]
     ])("deletes the new roles if the api answers %s", async (code, text) => {
         setSettings.mockResolvedValue(failed(code));
 
@@ -224,7 +224,7 @@ describe("saveSettings, other changes", () => {
             ...off,
             mentionOnDelays: true,
             censorResults: true,
-            alertsPaused: true,
+            alertsPaused: true
         });
         expect(createRole).not.toHaveBeenCalled();
     });
@@ -318,7 +318,7 @@ describe("resetGuild", () => {
 
     it.each([
         ["without Manage Roles", canManageRoles],
-        ["if greg is below a role", isAboveRoles],
+        ["if greg is below a role", isAboveRoles]
     ])("does not call the api %s", async (_, check) => {
         check.mockReturnValue(false);
 
@@ -375,7 +375,7 @@ describe("addFilter", () => {
         ["limit", "maximum amount of filters (20)"],
         ["duplicate", "already exists"],
         ["roleManagement", "just been changed"],
-        ["roleRequired", "just been changed"],
+        ["roleRequired", "just been changed"]
     ])("deletes the new role on %s", async (code, text) => {
         getSettings.mockResolvedValue(on);
         addFilterInApi.mockResolvedValue(failed(code));
@@ -450,7 +450,7 @@ describe("deleteFilter", () => {
 
     it.each([
         ["without Manage Roles", canManageRoles],
-        ["if greg is below the role", isAboveRoles],
+        ["if greg is below the role", isAboveRoles]
     ])("does not call the api %s", async (_, check) => {
         check.mockReturnValue(false);
 
@@ -505,7 +505,7 @@ describe("role links", () => {
         ["greg", "foreign"],
         ["greg", "greg"],
         ["greg", "boost"],
-        ["greg", guild],
+        ["greg", guild]
     ])("does not link %s with %s", async (botRole, linkedRole) => {
         expect((await linkRoles(guild, botRole, linkedRole)).ok).toBe(false);
         expect(addRoleLink).not.toHaveBeenCalled();
@@ -521,7 +521,7 @@ describe("role links", () => {
     it.each([
         ["limit", "maximum amount of links (20)"],
         ["duplicate", "already linked"],
-        ["roleManagement", "disabled"],
+        ["roleManagement", "disabled"]
     ])("explains %s", async (code, text) => {
         addRoleLink.mockResolvedValue(failed(code));
 
@@ -535,7 +535,7 @@ describe("role links", () => {
 
     it.each([
         ["other", "member"],
-        ["greg", "other"],
+        ["greg", "other"]
     ])("does not unlink %s from %s", async (botRole, linkedRole) => {
         expect((await unlinkRoles(guild, botRole, linkedRole)).ok).toBe(false);
         expect(deleteRoleLink).not.toHaveBeenCalled();

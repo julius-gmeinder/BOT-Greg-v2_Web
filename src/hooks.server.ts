@@ -1,5 +1,4 @@
 import type { Handle, HandleServerError } from "@sveltejs/kit/hooks";
-
 import type { Theme } from "#lib/models/index.ts";
 import logger from "#lib/server/logger.ts";
 import { decryptSession, deleteSessionCookie, SESSION_COOKIE } from "#lib/server/session.ts";
@@ -9,7 +8,9 @@ export const handle: Handle = async ({ event, resolve }) => {
     const session = value ? decryptSession(value) : null;
 
     // expired or made with another secret, no reason to get it again with every request
-    if (value !== undefined && !session) deleteSessionCookie(event.cookies);
+    if (value !== undefined && !session) {
+        deleteSessionCookie(event.cookies);
+    }
 
     const theme = readTheme(event.cookies.get("theme"));
 
@@ -17,7 +18,7 @@ export const handle: Handle = async ({ event, resolve }) => {
     event.locals.theme = theme;
 
     const response = await resolve(event, {
-        transformPageChunk: ({ html }) => html.replace('data-theme="%theme%"', `data-theme="${theme}"`),
+        transformPageChunk: ({ html }) => html.replace('data-theme="%theme%"', `data-theme="${theme}"`)
     });
 
     response.headers.set("X-Content-Type-Options", "nosniff");
@@ -27,15 +28,18 @@ export const handle: Handle = async ({ event, resolve }) => {
     // pages and their data contain the profile, no proxy may keep them
     const isPage = event.isDataRequest || response.headers.get("content-type")?.startsWith("text/html");
 
-    if (session && isPage && !response.headers.has("Cache-Control"))
+    if (session && isPage && !response.headers.has("Cache-Control")) {
         response.headers.set("Cache-Control", "private, no-store");
+    }
 
     return response;
 };
 
 // also gets the errors of error() and the 404s of sveltekit, those already have a message for the user
 export const handleError: HandleServerError = ({ kind, error, event }) => {
-    if (kind !== "unknown") return;
+    if (kind !== "unknown") {
+        return;
+    }
 
     // route id instead of the url, the url can contain a login code
     logger.error("server", `${event.request.method} ${event.route.id ?? "unknown route"} failed`, error);

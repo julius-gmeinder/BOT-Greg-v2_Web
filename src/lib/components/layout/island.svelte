@@ -18,12 +18,16 @@
     let entering = $state(false);
 
     afterNavigate(({ from, to }) => {
-        if (from && from.url.pathname !== to?.url.pathname) entering = true;
+        if (from && from.url.pathname !== to?.url.pathname) {
+            entering = true;
+        }
     });
 
     // the animations of the content bubble up to here
     function onanimationend(event: AnimationEvent) {
-        if (event.target === event.currentTarget) entering = false;
+        if (event.target === event.currentTarget) {
+            entering = false;
+        }
     }
 </script>
 

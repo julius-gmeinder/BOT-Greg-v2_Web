@@ -2,7 +2,6 @@ import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 import type { Cookies } from "@sveltejs/kit";
 import { dev } from "$app/env";
 import { SESSION_SECRET } from "$app/env/private";
-
 import type { Session } from "#lib/models/index.ts";
 
 export const SESSION_COOKIE = "session";
@@ -36,7 +35,9 @@ export function decryptSession(value: string): Session | null {
         const data = Buffer.concat([decipher.update(bytes.subarray(ivLength + tagLength)), decipher.final()]);
         const session: unknown = JSON.parse(data.toString("utf8"));
 
-        if (!isSession(session) || session.expiresAt <= Date.now()) return null;
+        if (!isSession(session) || session.expiresAt <= Date.now()) {
+            return null;
+        }
 
         return session;
     } catch {
@@ -46,7 +47,9 @@ export function decryptSession(value: string): Session | null {
 
 // a cookie of an older version of the app decrypts fine, but can have other fields
 function isSession(value: unknown): value is Session {
-    if (typeof value !== "object" || value === null) return false;
+    if (typeof value !== "object" || value === null) {
+        return false;
+    }
 
     const session = value as Partial<Record<keyof Session, unknown>>;
 
@@ -65,7 +68,7 @@ export function setSessionCookie(cookies: Cookies, session: Session): void {
         httpOnly: true,
         sameSite: "lax",
         secure: !dev,
-        maxAge: Math.max(0, Math.floor((session.expiresAt - Date.now()) / 1000)),
+        maxAge: Math.max(0, Math.floor((session.expiresAt - Date.now()) / 1000))
     });
 }
 

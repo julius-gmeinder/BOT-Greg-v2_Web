@@ -1,8 +1,8 @@
 <script lang="ts">
-    import Plus from "~icons/ph/plus-bold";
-    import Save from "~icons/ph/floppy-disk-bold";
-    import Trash from "~icons/ph/trash-bold";
     import { page } from "$app/state";
+    import Save from "~icons/ph/floppy-disk-bold";
+    import Plus from "~icons/ph/plus-bold";
+    import Trash from "~icons/ph/trash-bold";
     import ActionCard from "#lib/components/config/action-card.svelte";
     import ChannelMention from "#lib/components/discord/channel-mention.svelte";
     import RoleMention from "#lib/components/discord/role-mention.svelte";
@@ -28,17 +28,17 @@
         { value: "", label: "Off" },
         { value: "1", label: "#cs2-matches" },
         { value: "2", label: "#staff-only", hint: "Greg cant write here" },
-        { value: "3", label: "#a-very-long-channel-name-that-has-to-be-cut-off-somewhere-in-the-field" },
+        { value: "3", label: "#a-very-long-channel-name-that-has-to-be-cut-off-somewhere-in-the-field" }
     ];
     const roles = [
         { value: "a", label: "Members" },
-        { value: "b", label: "Moderators" },
+        { value: "b", label: "Moderators" }
     ];
 
     const manyChannels = Array.from({ length: 200 }, (_, index) => ({
         value: `many-${index}`,
         label: `cs2-channel-${index + 1}`,
-        hint: index % 7 === 0 ? "Greg cant write here" : undefined,
+        hint: index % 7 === 0 ? "Greg cant write here" : undefined
     }));
 
     let checked = $state(true);
@@ -52,10 +52,11 @@
     let dialogOpen = $state(false);
 
     async function search(query: string) {
-        await new Promise((resolve) => setTimeout(resolve, 400));
+        await new Promise(resolve => setTimeout(resolve, 400));
+
         return teams
-            .filter((name) => name.toLowerCase().includes(query.toLowerCase()))
-            .map((name) => ({ name, value: name }));
+            .filter(name => name.toLowerCase().includes(query.toLowerCase()))
+            .map(name => ({ name, value: name }));
     }
 
     function fail(): Promise<never> {

@@ -1,9 +1,9 @@
 <script lang="ts">
-    import Check from "~icons/ph/check-bold";
-    import ChevronsUpDown from "~icons/ph/caret-up-down-bold";
-    import Server from "~icons/ph/hard-drives-bold";
     import { resolve } from "$app/paths";
     import { page } from "$app/state";
+    import ChevronsUpDown from "~icons/ph/caret-up-down-bold";
+    import Check from "~icons/ph/check-bold";
+    import Server from "~icons/ph/hard-drives-bold";
     import GuildIcon from "#lib/components/discord/guild-icon.svelte";
     import Menu from "#lib/components/ui/menu.svelte";
     import MenuItem from "#lib/components/ui/menu-item.svelte";
@@ -18,7 +18,7 @@
 
     // same subpage on the other server
     const subpage = $derived(
-        page.url.pathname.slice(resolve("/configuration/[guildId]", { guildId: guild.id }).length),
+        page.url.pathname.slice(resolve("/configuration/[guildId]", { guildId: guild.id }).length)
     );
 </script>
 
