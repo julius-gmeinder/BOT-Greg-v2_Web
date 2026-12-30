@@ -1,4 +1,4 @@
-export type Toast = {
+type Toast = {
     id: number;
     type: "success" | "error";
     message: string;

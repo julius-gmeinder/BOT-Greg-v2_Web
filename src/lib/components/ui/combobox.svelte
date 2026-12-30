@@ -141,11 +141,15 @@
             {/if}
         </div>
         <Combobox.Portal>
-            <Combobox.Content class="combobox-content" sideOffset={4} collisionPadding={8}>
+            <Combobox.Content class="popup combobox-content" sideOffset={4} collisionPadding={8}>
                 <Combobox.Viewport class="combobox-viewport">
                     {#if status === "done"}
                         {#each suggestions as item (item.value)}
-                            <Combobox.Item class="combobox-item" value={item.value} label={item.name}>
+                            <Combobox.Item
+                                class={["popup-item combobox-item", { "popup-item-current": item.value === value }]}
+                                value={item.value}
+                                label={item.name}
+                            >
                                 {#snippet children({ selected })}
                                     <span class="combobox-item-text">{item.name}</span>
                                     {#if selected}<Check aria-hidden="true" />{/if}
@@ -174,16 +178,8 @@
 <style>
     /* the list is rendered in a portal, so its vars live on :root */
     :global(:root) {
-        --combobox-content-bg: var(--color-surface);
-        --combobox-content-border: var(--color-border-popup);
-        --combobox-content-radius: var(--radius-l);
-        --combobox-content-shadow: var(--shadow-popup);
         --combobox-content-max-height: var(--size-popup-max);
-        --combobox-item-bg-current: var(--color-surface-subtle);
-        /* one step more than the current one, so it is visible there too */
-        --combobox-item-bg-hover: var(--color-surface-active);
         --combobox-item-check: var(--color-selected);
-        --combobox-item-min-height: var(--size-control-m);
         --combobox-item-padding: var(--space-2) var(--space-4);
         --combobox-item-gap: var(--space-2);
         --combobox-status-text: var(--color-text-muted);
@@ -270,42 +266,18 @@
     }
 
     :global(.combobox-content) {
-        z-index: var(--layer-popup);
         width: var(--bits-combobox-anchor-width);
         min-width: var(--bits-combobox-anchor-width);
         max-height: min(var(--combobox-content-max-height), var(--bits-combobox-content-available-height));
         overflow: hidden;
-        border: var(--border-width) solid var(--combobox-content-border);
-        border-radius: var(--combobox-content-radius);
-        background: var(--combobox-content-bg);
-        box-shadow: var(--combobox-content-shadow);
     }
 
     :global(.combobox-item) {
-        display: flex;
-        align-items: center;
         justify-content: space-between;
-        gap: var(--combobox-item-gap);
-        min-height: var(--combobox-item-min-height);
-        padding: var(--combobox-item-padding);
-        line-height: var(--line-height-tight);
-        cursor: pointer;
-        user-select: none;
-    }
-
-    :global(.combobox-item[data-selected]) {
-        background: var(--combobox-item-bg-current);
-    }
-
-    :global(.combobox-item[data-highlighted]) {
-        background: var(--combobox-item-bg-hover);
     }
 
     :global(.combobox-item svg) {
-        flex-shrink: 0;
         color: var(--combobox-item-check);
-        width: var(--combobox-icon-size);
-        height: var(--combobox-icon-size);
     }
 
     .combobox-item-text {

@@ -43,7 +43,7 @@
         --toast-error-text: var(--color-danger-text);
         --toast-close-size: var(--size-hit);
         --toast-close-text: var(--color-text-muted);
-        --toast-close-bg-hover: var(--color-surface-hover);
+        --toast-close-bg-hover: var(--color-surface-subtle);
         --toast-icon-size: var(--size-icon-l);
         --toast-duration: var(--duration-normal);
 

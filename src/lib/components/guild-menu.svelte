@@ -4,14 +4,14 @@
     import Server from "~icons/ph/hard-drives-bold";
     import { resolve } from "$app/paths";
     import { page } from "$app/state";
+    import GuildIcon from "#lib/components/guild-icon.svelte";
     import Menu from "#lib/components/ui/menu.svelte";
     import MenuItem from "#lib/components/ui/menu-item.svelte";
-
-    type Guild = { id: string; name: string; iconUrl: string | null };
+    import type { GuildView } from "#lib/models/index.ts";
 
     type Props = {
-        guild: Guild;
-        guilds: Guild[];
+        guild: GuildView;
+        guilds: GuildView[];
     };
 
     let { guild, guilds }: Props = $props();
@@ -22,14 +22,9 @@
     );
 </script>
 
-{#snippet identity({ name, iconUrl }: Guild)}
-    {#if iconUrl}
-        <img class="icon" src={iconUrl} alt="" width="20" height="20" />
-    {:else}
-        <!-- array, so an emoji does not get cut in half -->
-        <span class="icon" aria-hidden="true">{Array.from(name.trim())[0] ?? "?"}</span>
-    {/if}
-    <span class="name">{name}</span>
+{#snippet identity(entry: GuildView)}
+    <GuildIcon guild={entry} />
+    <span class="name">{entry.name}</span>
 {/snippet}
 
 <Menu label="Server: {guild.name}" fill>
@@ -84,7 +79,7 @@
         line-height: var(--line-height-tight);
     }
 
-    :global(.menu-trigger:is(:hover, [data-state="open"])) > .trigger {
+    :global(.menu-trigger:is(:hover, [data-state="open"])) .trigger {
         background: var(--guild-menu-bg-hover);
     }
 
@@ -95,30 +90,26 @@
         color: var(--guild-menu-chevron-text);
     }
 
-    .icon,
-    .slot {
-        --guild-menu-icon-size: var(--size-icon-l);
+    /* also in the list, which is rendered in a portal */
+    .trigger,
+    :global(.menu-item) {
+        --guild-icon-size: var(--size-icon-l);
+        --guild-icon-text: var(--font-size-xs);
+    }
 
+    /* the normal color is too close to the one of the button */
+    .trigger {
+        --guild-icon-bg: var(--color-frame-border);
+    }
+
+    /* as wide as the icons below it */
+    .slot {
         display: inline-flex;
         flex-shrink: 0;
         align-items: center;
         justify-content: center;
-        width: var(--guild-menu-icon-size);
-        height: var(--guild-menu-icon-size);
-    }
-
-    .icon {
-        --guild-menu-icon-bg: var(--color-surface-active);
-
-        border-radius: var(--radius-round);
-        background: var(--guild-menu-icon-bg);
-        font-size: var(--font-size-xs);
-        font-weight: var(--font-weight-bold);
-    }
-
-    /* the normal color is the one of the button in the light theme */
-    .trigger .icon {
-        --guild-menu-icon-bg: var(--color-frame-border);
+        width: var(--guild-icon-size);
+        height: var(--guild-icon-size);
     }
 
     .check {

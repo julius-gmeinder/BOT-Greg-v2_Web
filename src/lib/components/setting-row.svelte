@@ -23,7 +23,7 @@
 
 <style>
     .setting-row {
-        --setting-row-note-text: var(--color-note);
+        --setting-row-note-text: var(--color-link);
         --setting-row-note-size: var(--font-size-s);
 
         display: grid;

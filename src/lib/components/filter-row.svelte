@@ -3,6 +3,7 @@
     import RoleMention from "#lib/components/role-mention.svelte";
     import Badge from "#lib/components/ui/badge.svelte";
     import Button from "#lib/components/ui/button.svelte";
+    import Row from "#lib/components/ui/row.svelte";
     import type { FilterProps } from "#lib/models/index.ts";
     import { buildFilterTitle, isDefaultFilter } from "#lib/utils/filter.ts";
 
@@ -17,7 +18,7 @@
     const isDefault = $derived(isDefaultFilter(filter));
 </script>
 
-<div class="filter-row">
+<Row>
     <div class="text">
         <p class="title">{title}</p>
         {#if isDefault || filter.role !== null}
@@ -42,31 +43,9 @@
     <Button variant="ghost" size="s" aria-label="Delete filter {title}" onclick={ondelete}>
         <Trash aria-hidden="true" />
     </Button>
-</div>
+</Row>
 
 <style>
-    /* same look as a server in the overview */
-    .filter-row {
-        --filter-row-bg: var(--color-surface);
-        --filter-row-border: var(--color-border);
-        --filter-row-shadow: var(--shadow-resting);
-        --filter-row-radius: var(--radius-l);
-        --filter-row-padding: var(--space-3) var(--space-4);
-        --filter-row-gap: var(--space-4);
-        --filter-row-meta-text: var(--color-text-muted);
-        --filter-row-meta-size: var(--font-size-s);
-
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: var(--filter-row-gap);
-        padding: var(--filter-row-padding);
-        border: var(--border-width) solid var(--filter-row-border);
-        border-radius: var(--filter-row-radius);
-        background: var(--filter-row-bg);
-        box-shadow: var(--filter-row-shadow);
-    }
-
     .text {
         display: grid;
         gap: var(--space-1);
@@ -83,7 +62,7 @@
         flex-wrap: wrap;
         align-items: center;
         gap: var(--space-1) var(--space-2);
-        color: var(--filter-row-meta-text);
-        font-size: var(--filter-row-meta-size);
+        color: var(--color-text-muted);
+        font-size: var(--font-size-s);
     }
 </style>

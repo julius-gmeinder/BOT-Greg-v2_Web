@@ -17,13 +17,11 @@
     import ThemeToggle from "#lib/components/theme-toggle.svelte";
     import Button from "#lib/components/ui/button.svelte";
     import Dialog from "#lib/components/ui/dialog.svelte";
-    import type { Profile as ProfileData, Theme } from "#lib/models/index.ts";
-
-    type Guild = { id: string; name: string; iconUrl: string | null };
+    import type { GuildView, Profile as ProfileData, Theme } from "#lib/models/index.ts";
 
     type Props = {
-        guild: Guild;
-        guilds: Guild[];
+        guild: GuildView;
+        guilds: GuildView[];
         profile: ProfileData | null;
         theme: Theme;
     };
@@ -185,7 +183,7 @@
     .item {
         --sidebar-item-text: var(--color-text-muted);
         --sidebar-item-text-active: var(--color-text);
-        --sidebar-item-bg-hover: var(--color-surface-hover);
+        --sidebar-item-bg-hover: var(--color-surface-subtle);
         --sidebar-item-bg-current: var(--color-surface-active);
         --sidebar-item-radius: var(--radius-m);
         --sidebar-item-icon-size: var(--size-icon-m);

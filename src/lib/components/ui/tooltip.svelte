@@ -60,7 +60,13 @@
             {/snippet}
         </Tooltip.Trigger>
         <Tooltip.Portal>
-            <Tooltip.Content class="tooltip-content" side="bottom" align="start" sideOffset={8} collisionPadding={8}>
+            <Tooltip.Content
+                class="popup tooltip-content"
+                side="bottom"
+                align="start"
+                sideOffset={8}
+                collisionPadding={8}
+            >
                 {text}
             </Tooltip.Content>
         </Tooltip.Portal>
@@ -72,11 +78,7 @@
 <style>
     /* rendered in a portal, so the vars live on :root */
     :global(:root) {
-        --tooltip-bg: var(--color-surface);
-        --tooltip-border: var(--color-border-popup);
-        --tooltip-shadow: var(--shadow-popup);
         --tooltip-text: var(--color-text);
-        --tooltip-radius: var(--radius-l);
         --tooltip-padding: var(--space-2) var(--space-3);
         --tooltip-size: var(--font-size-s);
         --tooltip-max-width: var(--size-tooltip-max);
@@ -88,13 +90,8 @@
     }
 
     :global(.tooltip-content) {
-        z-index: var(--layer-popup);
         max-width: var(--tooltip-max-width);
         padding: var(--tooltip-padding);
-        border: var(--border-width) solid var(--tooltip-border);
-        border-radius: var(--tooltip-radius);
-        background: var(--tooltip-bg);
-        box-shadow: var(--tooltip-shadow);
         color: var(--tooltip-text);
         font-size: var(--tooltip-size);
         line-height: var(--line-height-normal);

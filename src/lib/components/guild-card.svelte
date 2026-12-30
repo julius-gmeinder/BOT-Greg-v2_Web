@@ -1,25 +1,20 @@
 <script lang="ts">
     import ExternalLink from "~icons/ph/arrow-square-out-bold";
+    import GuildIcon from "#lib/components/guild-icon.svelte";
     import Button from "#lib/components/ui/button.svelte";
+    import type { GuildView } from "#lib/models/index.ts";
 
     type Props = {
-        guild: { name: string; iconUrl: string | null };
+        guild: Pick<GuildView, "name" | "iconUrl">;
         inviteUrl: string;
     };
 
     let { guild, inviteUrl }: Props = $props();
-
-    // array, so an emoji does not get cut in half
-    const initial = $derived(Array.from(guild.name.trim())[0] ?? "?");
 </script>
 
 <!-- a server without greg, quieter than the rows of the others. title, because long names get cut off -->
 <div class="guild-card" title={guild.name}>
-    {#if guild.iconUrl}
-        <img class="icon" src={guild.iconUrl} alt="" width="48" height="48" />
-    {:else}
-        <span class="icon" aria-hidden="true">{initial}</span>
-    {/if}
+    <GuildIcon {guild} />
     <span class="name">{guild.name}</span>
     <Button
         variant="ghost"
@@ -40,8 +35,8 @@
         --guild-card-radius: var(--radius-l);
         --guild-card-padding: var(--space-3);
         --guild-card-gap: var(--space-3);
-        --guild-card-icon-size: var(--size-control-s);
-        --guild-card-icon-bg: var(--color-surface-active);
+        --guild-icon-size: var(--size-control-s);
+        --guild-icon-text: var(--font-size-s);
 
         display: flex;
         align-items: center;
@@ -50,19 +45,6 @@
         padding: var(--guild-card-padding);
         border: var(--border-width) solid var(--guild-card-border);
         border-radius: var(--guild-card-radius);
-    }
-
-    .icon {
-        display: inline-flex;
-        flex-shrink: 0;
-        align-items: center;
-        justify-content: center;
-        width: var(--guild-card-icon-size);
-        height: var(--guild-card-icon-size);
-        border-radius: var(--radius-round);
-        background: var(--guild-card-icon-bg);
-        font-size: var(--font-size-s);
-        font-weight: var(--font-weight-bold);
     }
 
     .name {

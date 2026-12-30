@@ -2,6 +2,7 @@
     import Link from "~icons/ph/link-bold";
     import RoleMention from "#lib/components/role-mention.svelte";
     import Button from "#lib/components/ui/button.svelte";
+    import Row from "#lib/components/ui/row.svelte";
 
     type LinkRole = {
         id: string;
@@ -27,7 +28,7 @@
     }
 </script>
 
-<div class="role-link-row">
+<Row>
     <div class="text">
         <h2 class="title">
             <RoleMention name={role.name} color={role.color} missing={role.missing} />
@@ -61,31 +62,9 @@
     >
         Link role
     </Button>
-</div>
+</Row>
 
 <style>
-    /* same look as a filter */
-    .role-link-row {
-        --role-link-row-bg: var(--color-surface);
-        --role-link-row-border: var(--color-border);
-        --role-link-row-shadow: var(--shadow-resting);
-        --role-link-row-radius: var(--radius-l);
-        --role-link-row-padding: var(--space-3) var(--space-4);
-        --role-link-row-gap: var(--space-4);
-        --role-link-row-note-text: var(--color-text-muted);
-        --role-link-row-note-size: var(--font-size-s);
-
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: var(--role-link-row-gap);
-        padding: var(--role-link-row-padding);
-        border: var(--border-width) solid var(--role-link-row-border);
-        border-radius: var(--role-link-row-radius);
-        background: var(--role-link-row-bg);
-        box-shadow: var(--role-link-row-shadow);
-    }
-
     .text {
         display: grid;
         gap: var(--space-2);
@@ -111,10 +90,10 @@
     }
 
     .note {
-        color: var(--role-link-row-note-text);
+        color: var(--color-text-muted);
         /* also upright inside of the heading */
         font-family: var(--font-sans);
-        font-size: var(--role-link-row-note-size);
+        font-size: var(--font-size-s);
         font-style: normal;
         font-weight: var(--font-weight-regular);
         letter-spacing: normal;

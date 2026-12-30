@@ -77,7 +77,6 @@
     --font-size-l: 1.0625rem;
     --font-size-xl: 1.375rem;
     --font-size-2xl: 1.75rem;
-    --font-size-3xl: 2.5rem;
     /* phones zoom into inputs below 16px */
     --font-size-input: var(--font-size-m);
     --font-weight-regular: 400;
@@ -86,7 +85,6 @@
     --font-weight-bold: 650;
     --line-height-tight: 1.2;
     --line-height-normal: 1.5;
-    --letter-spacing-tight: -0.015em;
     /* nav items */
     --letter-spacing-wide: 0.02em;
 
@@ -151,26 +149,23 @@
     --color-surface: light-dark(var(--paper-0), var(--stone-850));
     /* a surface that comes closer: hovered cards, the save bar */
     --color-surface-raised: light-dark(var(--paper-0), var(--stone-800));
-    /* areas inside of a surface */
+    /* areas inside of a surface, and what gets hovered there */
     --color-surface-subtle: light-dark(var(--paper-100), var(--stone-800));
-    --color-surface-hover: light-dark(var(--paper-100), var(--stone-800));
     --color-surface-active: light-dark(var(--paper-150), var(--stone-750));
     --color-border: light-dark(var(--paper-200), var(--stone-750));
     --color-border-hover: light-dark(var(--paper-300), var(--stone-600));
     /* everything that floats: menus, lists, tooltips, toasts, the save bar */
     --color-border-popup: light-dark(var(--paper-250), var(--stone-600));
     /* borders that are needed to see a control, at least 3:1 */
-    --color-border-control: light-dark(var(--stone-500), var(--stone-500));
+    --color-border-control: var(--stone-500);
 
     --color-text: light-dark(var(--stone-900), var(--stone-100));
     --color-text-muted: light-dark(var(--stone-600), var(--stone-400));
-    --color-text-disabled: light-dark(var(--stone-500), var(--stone-500));
 
     --color-accent: var(--amber-500);
     --color-accent-hover: light-dark(var(--amber-600), var(--amber-300));
     --color-accent-text: var(--amber-950);
     --color-accent-border: light-dark(var(--amber-600), var(--amber-500));
-    --color-accent-soft: light-dark(var(--amber-100), var(--amber-900));
     /* the check of the active row in a list */
     --color-selected: light-dark(var(--amber-700), var(--amber-500));
     /* second accent, for everything that is not the brand or the main action: secondary buttons, links, focus */
@@ -180,7 +175,6 @@
     --color-accent-alt-border: light-dark(transparent, var(--sky-400));
     --color-link: light-dark(var(--sky-700), var(--sky-300));
     --color-focus: light-dark(var(--sky-700), var(--sky-400));
-    --color-note: light-dark(var(--sky-700), var(--sky-300));
 
     --color-success-text: light-dark(var(--green-800), var(--green-300));
     --color-warning-text: light-dark(var(--amber-900), var(--amber-300));

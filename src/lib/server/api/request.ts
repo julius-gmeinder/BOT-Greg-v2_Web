@@ -19,9 +19,9 @@ const codeMessages: Record<string, string> = {
 };
 
 // some codes mean different things per endpoint, the caller can say it more precisely
-export type ErrorMessages = Partial<Record<"limit" | "duplicate" | "notFound", string>>;
+type ErrorMessages = Partial<Record<"limit" | "duplicate" | "notFound", string>>;
 
-export type SendOptions = {
+type SendOptions = {
     query?: Record<string, string>;
     body?: unknown;
     messages?: ErrorMessages;

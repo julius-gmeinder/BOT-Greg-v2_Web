@@ -23,7 +23,7 @@
     </DropdownMenu.Trigger>
     <DropdownMenu.Portal>
         <DropdownMenu.Content
-            class={["menu-content", { "menu-content-fill": fill }]}
+            class={["popup menu-content", { "menu-content-fill": fill }]}
             sideOffset={fill ? 4 : 8}
             collisionPadding={8}
             align="start"
@@ -39,10 +39,6 @@
 <style>
     /* rendered in a portal, so the vars live on :root */
     :global(:root) {
-        --menu-bg: var(--color-surface);
-        --menu-border: var(--color-border-popup);
-        --menu-radius: var(--radius-l);
-        --menu-shadow: var(--shadow-popup);
         --menu-min-width: 11rem;
         --menu-max-width: var(--size-tooltip-max);
         --menu-heading-text: var(--color-text-muted);
@@ -68,15 +64,10 @@
     }
 
     :global(.menu-content) {
-        z-index: var(--layer-popup);
         min-width: var(--menu-min-width);
         max-width: var(--menu-max-width);
         max-height: min(var(--menu-max-height), var(--bits-dropdown-menu-content-available-height));
         overflow-y: auto;
-        border: var(--border-width) solid var(--menu-border);
-        border-radius: var(--menu-radius);
-        background: var(--menu-bg);
-        box-shadow: var(--menu-shadow);
     }
 
     :global(.menu-content-fill) {

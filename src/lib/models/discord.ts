@@ -6,6 +6,13 @@ export type UserGuild = {
     isAdmin: boolean;
 };
 
+// what the pages show of a server
+export type GuildView = {
+    id: string;
+    name: string;
+    iconUrl: string | null;
+};
+
 export type Channel = {
     id: string;
     name: string;

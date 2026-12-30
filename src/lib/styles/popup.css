@@ -1,0 +1,47 @@
+/* everything that opens next to something: menus, selects, suggestions, tooltips. bits ui renders them in a portal */
+.popup {
+    --popup-bg: var(--color-surface);
+    --popup-border: var(--color-border-popup);
+    --popup-radius: var(--radius-l);
+    --popup-shadow: var(--shadow-popup);
+
+    z-index: var(--layer-popup);
+    border: var(--border-width) solid var(--popup-border);
+    border-radius: var(--popup-radius);
+    background: var(--popup-bg);
+    box-shadow: var(--popup-shadow);
+}
+
+.popup-item {
+    --popup-item-bg-current: var(--color-surface-subtle);
+    /* one step more than the current one, so it is visible there too */
+    --popup-item-bg-hover: var(--color-surface-active);
+    --popup-item-height: var(--size-control-m);
+    --popup-item-padding: var(--space-2) var(--space-4);
+    --popup-item-gap: var(--space-2);
+    --popup-item-icon-size: var(--size-icon-m);
+
+    display: flex;
+    align-items: center;
+    gap: var(--popup-item-gap);
+    min-height: var(--popup-item-height);
+    padding: var(--popup-item-padding);
+    line-height: var(--line-height-tight);
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+}
+
+.popup-item svg {
+    flex-shrink: 0;
+    width: var(--popup-item-icon-size);
+    height: var(--popup-item-icon-size);
+}
+
+.popup-item-current {
+    background: var(--popup-item-bg-current);
+}
+
+.popup-item[data-highlighted] {
+    background: var(--popup-item-bg-hover);
+}

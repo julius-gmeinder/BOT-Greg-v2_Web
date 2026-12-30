@@ -74,7 +74,7 @@
         --dialog-description-text: var(--color-text-muted);
         --dialog-close-size: var(--size-hit);
         --dialog-close-text: var(--color-text-muted);
-        --dialog-close-bg-hover: var(--color-surface-hover);
+        --dialog-close-bg-hover: var(--color-surface-subtle);
         --dialog-close-radius: var(--radius-m);
         --dialog-icon-size: var(--size-icon-l);
         --dialog-duration: var(--duration-normal);

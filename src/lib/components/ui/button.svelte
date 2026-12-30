@@ -75,7 +75,7 @@
     .button {
         /* no borders in the light theme: grey, because buttons also sit on white cards */
         --button-bg: light-dark(var(--color-surface-active), var(--color-surface));
-        --button-bg-hover: light-dark(var(--paper-200), var(--color-surface-hover));
+        --button-bg-hover: light-dark(var(--paper-200), var(--color-surface-subtle));
         --button-bg-active: light-dark(var(--paper-250), var(--color-surface-active));
         --button-text: var(--color-text);
         /* stronger than the border of a card, buttons also sit on cards */

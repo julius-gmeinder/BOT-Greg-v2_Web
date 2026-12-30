@@ -1,6 +1,6 @@
 import type { DiffEntry } from "#lib/models/index.ts";
 
-export type DiffField = {
+type DiffField = {
     label: string;
     value: string;
 };

@@ -1,19 +1,19 @@
 <script lang="ts">
     import SlidersHorizontal from "~icons/ph/sliders-horizontal-bold";
     import { resolve } from "$app/paths";
+    import GuildIcon from "#lib/components/guild-icon.svelte";
     import Button from "#lib/components/ui/button.svelte";
+    import type { GuildView } from "#lib/models/index.ts";
     import type { GuildSummary } from "#lib/server/guild-summary.ts";
 
     type Props = {
-        guild: { id: string; name: string; iconUrl: string | null };
+        guild: GuildView;
         // null = could not be loaded
         summary?: GuildSummary | null;
     };
 
     let { guild, summary }: Props = $props();
 
-    // array, so an emoji does not get cut in half
-    const initial = $derived(Array.from(guild.name.trim())[0] ?? "?");
     const status = $derived(summary ? getStatus(summary) : { text: "The status could not be loaded", act: false });
 
     // act = greg sends nothing until somebody changes that
@@ -32,11 +32,7 @@
 
 <!-- title, because long names get cut off -->
 <div class="guild-row" title={guild.name}>
-    {#if guild.iconUrl}
-        <img class="icon" src={guild.iconUrl} alt="" width="48" height="48" />
-    {:else}
-        <span class="icon" aria-hidden="true">{initial}</span>
-    {/if}
+    <GuildIcon {guild} />
     <span class="name">{guild.name}</span>
     <span class={["status", { act: status.act }]}>{status.text}</span>
     <span class="action">
@@ -63,10 +59,8 @@
         --guild-row-radius: var(--radius-l);
         --guild-row-padding: var(--space-3) var(--space-4);
         --guild-row-gap: var(--space-4);
-        --guild-row-icon-size: var(--size-control-m);
-        --guild-row-icon-bg: var(--color-surface-active);
         --guild-row-status: var(--color-text-muted);
-        --guild-row-status-act: var(--color-note);
+        --guild-row-status-act: var(--color-link);
         --guild-row-duration: var(--duration-fast);
 
         position: relative;
@@ -94,16 +88,8 @@
         box-shadow: var(--guild-row-shadow-hover);
     }
 
-    .icon {
-        display: inline-flex;
+    .guild-row > :global(.guild-icon) {
         grid-area: icon;
-        align-items: center;
-        justify-content: center;
-        width: var(--guild-row-icon-size);
-        height: var(--guild-row-icon-size);
-        border-radius: var(--radius-round);
-        background: var(--guild-row-icon-bg);
-        font-weight: var(--font-weight-bold);
     }
 
     .name {

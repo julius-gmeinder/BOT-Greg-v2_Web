@@ -7,7 +7,7 @@ const timeout = 10_000;
 // waiting longer would leave the page hanging
 const maxRetryAfter = 5;
 
-export const discordUnreachable = "Discord isnt reachable right now, please try again in a moment";
+const discordUnreachable = "Discord isnt reachable right now, please try again in a moment";
 
 // ids from urls and forms end up in request paths, "../" must not get there
 export function pathId(id: string): string {
