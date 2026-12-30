@@ -34,8 +34,9 @@
             <li>Use the Bot in violation of Discord's Terms of Service</li>
         </ul>
         <p>
-            The code of the <a href={repositoryUrls.bot} target="_blank" rel="external noreferrer">Bot</a> and its
-            <a href={repositoryUrls.api} target="_blank" rel="external noreferrer">API</a> is open source. Using and modifying
+            The code of the <a href={repositoryUrls.bot} target="_blank" rel="external noreferrer">Bot</a>, its
+            <a href={repositoryUrls.api} target="_blank" rel="external noreferrer">API</a> and this
+            <a href={repositoryUrls.web} target="_blank" rel="external noreferrer">website</a> is open source. Using and modifying
             it is allowed under the terms of its license, the GNU AGPL v3.
         </p>
     </li>
