@@ -12,8 +12,8 @@ export function addRoleLink(guildId: string, botRoleId: string, linkedRoleId: st
             limit: "You already have 20 role links, remove one first",
             duplicate: "These roles are already linked",
             // also the answer if the role of greg is not known anymore
-            notFound: "This role changed in the meantime, please reload and try again",
-        },
+            notFound: "This role changed in the meantime, please reload and try again"
+        }
     });
 }
 
@@ -21,6 +21,6 @@ export function addRoleLink(guildId: string, botRoleId: string, linkedRoleId: st
 export function deleteRoleLink(botRoleId: string, linkedRoleId: string): Promise<ApiResult<null>> {
     return sendToApi("DELETE", "api/RoleLinks", {
         body: { botRoleDiscordId: botRoleId, linkedRoleDiscordId: linkedRoleId },
-        messages: { notFound: "This link is already gone, please reload" },
+        messages: { notFound: "This link is already gone, please reload" }
     });
 }

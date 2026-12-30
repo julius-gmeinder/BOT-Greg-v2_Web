@@ -19,9 +19,11 @@ export async function requireAdmin(event: AccessEvent, guildId: string): Promise
         redirectToLogin(event);
     }
 
-    const guild = guilds.find((entry) => entry.id === guildId);
+    const guild = guilds.find(entry => entry.id === guildId);
 
-    if (!guild?.isAdmin) error(403, "You need to be an admin of this server");
+    if (!guild?.isAdmin) {
+        error(403, "You need to be an admin of this server");
+    }
 
     return guild;
 }

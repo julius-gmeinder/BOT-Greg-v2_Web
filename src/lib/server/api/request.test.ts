@@ -20,7 +20,7 @@ afterEach(() => {
 });
 
 describe("getFromApi", () => {
-    it.each(["http://api.test", "http://api.test/"])("works with the base %s", async (base) => {
+    it.each(["http://api.test", "http://api.test/"])("works with the base %s", async base => {
         env.API_BASE = base;
         fetchMock.mockResolvedValue(Response.json([1]));
 
@@ -37,8 +37,8 @@ describe("getFromApi", () => {
     it.each([
         () => Promise.resolve(new Response("", { status: 500 })),
         () => Promise.resolve(new Response("<html>", { status: 200 })),
-        () => Promise.reject(new TypeError("fetch failed")),
-    ])("answers 502 otherwise", async (respond) => {
+        () => Promise.reject(new TypeError("fetch failed"))
+    ])("answers 502 otherwise", async respond => {
         fetchMock.mockImplementation(respond);
 
         await expect(getFromApi("api/Settings")).rejects.toMatchObject({ status: 502, body: { message: unreachable } });
@@ -82,7 +82,7 @@ describe("sendToApi", () => {
         expect(await sendToApi("POST", "api/Settings")).toEqual({
             ok: false,
             code: "roleManagement",
-            message: "The role management setting has just been changed, please reload and try again",
+            message: "The role management setting has just been changed, please reload and try again"
         });
     });
 
@@ -109,8 +109,8 @@ describe("sendToApi", () => {
     it.each([
         () => Promise.resolve(new Response("oops", { status: 500 })),
         () => Promise.resolve(new Response("<html>", { status: 200 })),
-        () => Promise.reject(new TypeError("fetch failed")),
-    ])("does not throw if the api fails", async (respond) => {
+        () => Promise.reject(new TypeError("fetch failed"))
+    ])("does not throw if the api fails", async respond => {
         fetchMock.mockImplementation(respond);
 
         expect(await sendToApi("DELETE", "api/Filters")).toMatchObject({ ok: false, message: unreachable });
@@ -122,7 +122,7 @@ describe("readErrorCode", () => {
         ["limit", "limit"],
         ['"duplicate"', "duplicate"],
         ['{"errors":{}}', null],
-        ["", null],
+        ["", null]
     ])("reads %j", async (body, code) => {
         expect(await readErrorCode(new Response(body))).toBe(code);
     });

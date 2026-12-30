@@ -1,8 +1,8 @@
 <script lang="ts">
-    import Info from "~icons/ph/info-bold";
-    import OctagonAlert from "~icons/ph/warning-octagon-bold";
-    import TriangleAlert from "~icons/ph/warning-bold";
     import type { Snippet } from "svelte";
+    import Info from "~icons/ph/info-bold";
+    import TriangleAlert from "~icons/ph/warning-bold";
+    import OctagonAlert from "~icons/ph/warning-octagon-bold";
 
     type Props = {
         variant?: "info" | "warning" | "danger";

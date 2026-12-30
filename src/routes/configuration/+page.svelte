@@ -1,20 +1,32 @@
 <script lang="ts">
-    import ExternalLink from "~icons/ph/arrow-square-out-bold";
-    import RotateCw from "~icons/ph/arrow-clockwise-bold";
     import { refreshAll } from "$app/navigation";
-    import GuildCard from "#lib/components/guild-card.svelte";
-    import GuildRow from "#lib/components/guild-row.svelte";
-    import Island from "#lib/components/island.svelte";
-    import PageHeader from "#lib/components/page-header.svelte";
-    import SiteHeader from "#lib/components/site-header.svelte";
+    import RotateCw from "~icons/ph/arrow-clockwise-bold";
+    import ExternalLink from "~icons/ph/arrow-square-out-bold";
+    import GuildCard from "#lib/components/config/guild-card.svelte";
+    import GuildRow from "#lib/components/config/guild-row.svelte";
+    import Island from "#lib/components/layout/island.svelte";
+    import PageHeader from "#lib/components/layout/page-header.svelte";
+    import SiteHeader from "#lib/components/layout/site-header.svelte";
     import Button from "#lib/components/ui/button.svelte";
     import type { PageProps } from "./$types";
 
     let { data }: PageProps = $props();
 
-    const ready = $derived(data.guilds.filter((guild) => !guild.inviteUrl));
+    let refreshing = $state(false);
+
+    async function refresh() {
+        refreshing = true;
+
+        try {
+            await refreshAll();
+        } finally {
+            refreshing = false;
+        }
+    }
+
+    const ready = $derived(data.guilds.filter(guild => !guild.inviteUrl));
     const missing = $derived(
-        data.guilds.flatMap(({ inviteUrl, ...guild }) => (inviteUrl ? { ...guild, inviteUrl } : [])),
+        data.guilds.flatMap(({ inviteUrl, ...guild }) => (inviteUrl ? { ...guild, inviteUrl } : []))
     );
 </script>
 
@@ -24,7 +36,7 @@
         <PageHeader title="Your servers">
             {#snippet actions()}
                 {#if missing.length}
-                    <Button icon={RotateCw} onclick={() => refreshAll()}>Refresh</Button>
+                    <Button icon={RotateCw} loading={refreshing} onclick={refresh}>Refresh</Button>
                 {/if}
             {/snippet}
         </PageHeader>

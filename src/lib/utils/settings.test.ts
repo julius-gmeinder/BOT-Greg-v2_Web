@@ -3,12 +3,12 @@ import { mentionSettings, settingInfos } from "./settings.ts";
 
 describe("settingInfos", () => {
     it("lists every setting once, without markdown", () => {
-        expect(settingInfos.map((info) => info.key).sort()).toEqual([
+        expect(settingInfos.map(info => info.key).sort()).toEqual([
             "alertsPaused",
             "censorResults",
             "mentionOnDelays",
             "mentionOnResults",
-            "roleManagement",
+            "roleManagement"
         ]);
         expect(JSON.stringify(settingInfos)).not.toContain("**");
         expect(mentionSettings).toEqual(["mentionOnDelays", "mentionOnResults"]);

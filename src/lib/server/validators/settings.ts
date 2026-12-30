@@ -8,9 +8,13 @@ export function validateSettings(form: FormData): Partial<GuildSettings> | strin
     for (const { key } of settingInfos) {
         const value = form.get(key);
 
-        if (value === null) continue;
+        if (value === null) {
+            continue;
+        }
 
-        if (value !== "true" && value !== "false") return "Some settings are invalid, please reload the page";
+        if (value !== "true" && value !== "false") {
+            return "Some settings are invalid, please reload the page";
+        }
 
         changes[key] = value === "true";
     }

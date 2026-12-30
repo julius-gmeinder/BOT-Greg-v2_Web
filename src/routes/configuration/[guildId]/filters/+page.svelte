@@ -1,18 +1,18 @@
 <script lang="ts">
-    import Plus from "~icons/ph/plus-bold";
-    import type { PageProps } from "./$types";
     import { enhance } from "$app/forms";
-    import ActionCard from "#lib/components/action-card.svelte";
-    import FilterRow from "#lib/components/filter-row.svelte";
-    import FilterForm from "#lib/components/filter-form.svelte";
-    import PageHeader from "#lib/components/page-header.svelte";
-    import RoleMention from "#lib/components/role-mention.svelte";
-    import { submitAction } from "#lib/components/submit-action.ts";
+    import Plus from "~icons/ph/plus-bold";
+    import ActionCard from "#lib/components/config/action-card.svelte";
+    import FilterForm from "#lib/components/config/filter-form.svelte";
+    import FilterRow from "#lib/components/config/filter-row.svelte";
+    import { submitAction } from "#lib/components/config/submit-action.ts";
+    import RoleMention from "#lib/components/discord/role-mention.svelte";
+    import PageHeader from "#lib/components/layout/page-header.svelte";
     import Button from "#lib/components/ui/button.svelte";
     import Counter from "#lib/components/ui/counter.svelte";
     import Dialog from "#lib/components/ui/dialog.svelte";
     import Notice from "#lib/components/ui/notice.svelte";
     import { buildFilterTitle, maxFilters } from "#lib/utils/filter.ts";
+    import type { PageProps } from "./$types";
 
     let { data }: PageProps = $props();
 
@@ -90,8 +90,8 @@
                     success: "Filter deleted",
                     onstart: () => (deleting = true),
                     onend: () => (deleting = false),
-                    ondone: () => (deleteOpen = false),
-                }),
+                    ondone: () => (deleteOpen = false)
+                })
             )}
         >
             <input type="hidden" name="filterId" value={selected?.id} />

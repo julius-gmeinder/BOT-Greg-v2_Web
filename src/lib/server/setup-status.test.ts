@@ -8,7 +8,7 @@ const role = (id: string, position: number, permissions = "0"): Role => ({
     color: 0,
     position,
     permissions,
-    isBooster: false,
+    isBooster: false
 });
 
 const manageRoles = String(1n << 28n);
@@ -23,7 +23,7 @@ const filter = (event: string, eventEnded: boolean): Filter => ({
     event,
     eventTier: null,
     vrsRank: null,
-    hltvCoverage: null,
+    hltvCoverage: null
 });
 
 function input(changes: Partial<SetupInput> = {}): SetupInput {
@@ -32,25 +32,25 @@ function input(changes: Partial<SetupInput> = {}): SetupInput {
         config: { matchAlertChannelDiscordId: "1", resultAlertChannelDiscordId: null, alertRoleDiscordId: "alert" },
         channels: [
             { id: "1", name: "matches", canSend: true },
-            { id: "2", name: "locked", canSend: false },
+            { id: "2", name: "locked", canSend: false }
         ],
         settings: {
             alertsPaused: false,
             mentionOnDelays: false,
             mentionOnResults: false,
             censorResults: false,
-            roleManagement: true,
+            roleManagement: true
         },
         filters: [filter("Major", false)],
         roles,
         member: { userId: "bot", roleIds: ["greg"] },
         gregRoleIds: ["alert"],
-        ...changes,
+        ...changes
     };
 }
 
 function titles(changes: Partial<SetupInput> = {}) {
-    return getSetupStatus(input(changes)).map((item) => item.title);
+    return getSetupStatus(input(changes)).map(item => item.title);
 }
 
 function channels(match: string | null, result: string | null): Partial<SetupInput> {
@@ -58,8 +58,8 @@ function channels(match: string | null, result: string | null): Partial<SetupInp
         config: {
             matchAlertChannelDiscordId: match,
             resultAlertChannelDiscordId: result,
-            alertRoleDiscordId: "alert",
-        },
+            alertRoleDiscordId: "alert"
+        }
     };
 }
 
@@ -82,7 +82,7 @@ describe("getSetupStatus", () => {
         expect(titles(changes)).toEqual([
             "The channel for match alerts was deleted",
             "Greg cant send result alerts in",
-            "Alerts are paused",
+            "Alerts are paused"
         ]);
         expect(getSetupStatus(input(changes))[1].channel).toBe("locked");
     });
@@ -90,7 +90,7 @@ describe("getSetupStatus", () => {
     it("has no filters as a hint, after the problems", () => {
         const items = getSetupStatus(input({ ...channels(null, null), filters: [] }));
 
-        expect(items.map((item) => item.type)).toEqual(["problem", "hint"]);
+        expect(items.map(item => item.type)).toEqual(["problem", "hint"]);
     });
 
     it("has filters with an event that is over", () => {
@@ -102,7 +102,7 @@ describe("getSetupStatus", () => {
     it.each([
         [{ gregRoleIds: ["gone"] }, "Roles of Greg are missing in Discord"],
         [{ member: { userId: "bot", roleIds: [] } }, "Greg cant manage roles"],
-        [{ roles: [role("guild", 0), role("greg", 1, manageRoles), role("alert", 3)] }, "Greg cant manage his roles"],
+        [{ roles: [role("guild", 0), role("greg", 1, manageRoles), role("alert", 3)] }, "Greg cant manage his roles"]
     ])("finds broken roles (%#)", (changes, title) => {
         expect(titles(changes)).toEqual([title]);
     });

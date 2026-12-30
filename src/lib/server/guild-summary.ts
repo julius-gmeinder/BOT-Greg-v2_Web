@@ -12,7 +12,9 @@ export type GuildSummary = {
 };
 
 export function getAlertState(channelId: string | null, settings: GuildSettings): AlertState {
-    if (channelId === null) return "off";
+    if (channelId === null) {
+        return "off";
+    }
 
     return settings.alertsPaused ? "paused" : "on";
 }
@@ -24,13 +26,13 @@ export async function getGuildSummary(guildId: string): Promise<GuildSummary | n
         const [config, settings, filters] = await Promise.all([
             getAlertConfig(guildId),
             getSettings(guildId),
-            getFilters(guildId),
+            getFilters(guildId)
         ]);
 
         return {
             matchAlerts: getAlertState(config.matchAlertChannelDiscordId, settings),
             resultAlerts: getAlertState(config.resultAlertChannelDiscordId, settings),
-            filterCount: filters.length,
+            filterCount: filters.length
         };
     } catch {
         // already logged by the request

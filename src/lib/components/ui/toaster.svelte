@@ -33,7 +33,7 @@
         --toaster-offset: var(--space-4);
         --toaster-gap: var(--space-2);
         --toast-bg: var(--color-surface);
-        --toast-border: var(--color-border-hover);
+        --toast-border: var(--color-border-popup);
         --toast-radius: var(--radius-l);
         --toast-shadow: var(--shadow-popup);
         --toast-padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
@@ -43,7 +43,7 @@
         --toast-error-text: var(--color-danger-text);
         --toast-close-size: var(--size-hit);
         --toast-close-text: var(--color-text-muted);
-        --toast-close-bg-hover: var(--color-surface-hover);
+        --toast-close-bg-hover: var(--color-surface-subtle);
         --toast-icon-size: var(--size-icon-l);
         --toast-duration: var(--duration-normal);
 
@@ -109,6 +109,7 @@
         height: var(--toast-close-size);
         border-radius: var(--radius-m);
         color: var(--toast-close-text);
+        transition: background-color var(--duration-fast);
     }
 
     .close:hover {

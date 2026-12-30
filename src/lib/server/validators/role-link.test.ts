@@ -3,7 +3,11 @@ import { validateRoleLink } from "./role-link.ts";
 
 function form(fields: Record<string, string>): FormData {
     const data = new FormData();
-    for (const [key, value] of Object.entries(fields)) data.set(key, value);
+
+    for (const [key, value] of Object.entries(fields)) {
+        data.set(key, value);
+    }
+
     return data;
 }
 
@@ -18,10 +22,10 @@ describe("validateRoleLink", () => {
         {},
         { botRoleId: "1" },
         { botRoleId: "a", linkedRoleId: "2" },
-        { botRoleId: "1", linkedRoleId: "" },
+        { botRoleId: "1", linkedRoleId: "" }
     ];
 
-    it.each(invalid)("rejects %j", (fields) => {
+    it.each(invalid)("rejects %j", fields => {
         expect(typeof validateRoleLink(form(fields))).toBe("string");
     });
 });

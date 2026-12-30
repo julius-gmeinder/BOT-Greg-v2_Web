@@ -1,7 +1,7 @@
 <script lang="ts">
     import { Dialog } from "bits-ui";
-    import X from "~icons/ph/x-bold";
     import type { Snippet } from "svelte";
+    import X from "~icons/ph/x-bold";
 
     type Props = {
         open?: boolean;
@@ -74,10 +74,11 @@
         --dialog-description-text: var(--color-text-muted);
         --dialog-close-size: var(--size-hit);
         --dialog-close-text: var(--color-text-muted);
-        --dialog-close-bg-hover: var(--color-surface-hover);
+        --dialog-close-bg-hover: var(--color-surface-subtle);
         --dialog-close-radius: var(--radius-m);
         --dialog-icon-size: var(--size-icon-l);
         --dialog-duration: var(--duration-normal);
+        --dialog-duration-out: var(--duration-fast);
     }
 
     .dialog-trigger {
@@ -107,14 +108,50 @@
         translate: -50% -50%;
     }
 
-    :global(.dialog-overlay[data-state="open"]),
+    :global(.dialog-overlay[data-state="open"]) {
+        animation: dialog-overlay-in var(--dialog-duration) var(--easing);
+    }
+
     :global(.dialog-content[data-state="open"]) {
         animation: dialog-in var(--dialog-duration) var(--easing);
+    }
+
+    /*
+     * bits ui keeps the dialog until this is done. Own keyframes, the browser does not restart an animation with the
+     * same name. forwards, so it does not flash at the end
+     */
+    :global(.dialog-overlay[data-state="closed"]) {
+        animation: dialog-overlay-out var(--dialog-duration-out) var(--easing) forwards;
+    }
+
+    :global(.dialog-content[data-state="closed"]) {
+        animation: dialog-out var(--dialog-duration-out) var(--easing) forwards;
+    }
+
+    @keyframes -global-dialog-overlay-in {
+        from {
+            opacity: 0;
+        }
+    }
+
+    @keyframes -global-dialog-overlay-out {
+        to {
+            opacity: 0;
+        }
+    }
+
+    @keyframes -global-dialog-out {
+        to {
+            opacity: 0;
+            scale: 0.94;
+        }
     }
 
     @keyframes -global-dialog-in {
         from {
             opacity: 0;
+            scale: 0.94;
+            translate: -50% calc(-50% + var(--space-6));
         }
     }
 
@@ -153,6 +190,7 @@
         height: var(--dialog-close-size);
         border-radius: var(--dialog-close-radius);
         color: var(--dialog-close-text);
+        transition: background-color var(--duration-fast);
     }
 
     :global(.dialog-close:hover) {

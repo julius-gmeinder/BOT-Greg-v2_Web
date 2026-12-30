@@ -18,7 +18,7 @@
 
 <style>
     .counter {
-        --counter-bg: var(--color-surface-subtle);
+        --counter-bg: light-dark(var(--color-surface-active), var(--color-surface-subtle));
         --counter-text: var(--color-text-muted);
         --counter-height: var(--size-control-m);
         --counter-padding: var(--space-4);

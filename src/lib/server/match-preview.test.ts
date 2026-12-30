@@ -12,7 +12,7 @@ const match = (teamX: string | null, startsAt: string, isLive = false): Schedule
     teamY: "FaZe",
     event: "Major",
     startsAt,
-    isLive,
+    isLive
 });
 
 afterEach(() => {
@@ -26,15 +26,15 @@ describe("buildMatchPreview", () => {
                 match("later", "2026-01-01T18:00:00Z"),
                 match("next", "2026-01-01T14:00:00Z"),
                 match("live 2", "2026-01-01T11:30:00Z", true),
-                match("live 1", "2026-01-01T10:00:00Z", true),
+                match("live 1", "2026-01-01T10:00:00Z", true)
             ],
-            now,
+            now
         );
 
         expect(preview).toEqual({
             next: { teamX: "next", teamY: "FaZe", event: "Major", startsAt: "2026-01-01T14:00:00Z" },
             live: { teamX: "live 1", teamY: "FaZe", event: "Major", startsAt: "2026-01-01T10:00:00Z" },
-            count: 2,
+            count: 2
         });
     });
 
@@ -42,7 +42,7 @@ describe("buildMatchPreview", () => {
         ["unknown teams", match(null, "2026-01-01T14:00:00Z")],
         ["live matches with unknown teams", match(null, "2026-01-01T11:00:00Z", true)],
         ["matches that started since the api cached them", match("a", "2026-01-01T11:59:00Z")],
-        ["matches in more than 24 hours", match("a", "2026-01-02T12:30:00Z")],
+        ["matches in more than 24 hours", match("a", "2026-01-02T12:30:00Z")]
     ])("skips %s", (_, entry) => {
         expect(buildMatchPreview([entry], now)).toEqual({ next: null, live: null, count: 0 });
     });

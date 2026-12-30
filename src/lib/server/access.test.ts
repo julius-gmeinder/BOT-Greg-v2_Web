@@ -1,5 +1,5 @@
-import { isHttpError, isRedirect, type Cookies } from "@sveltejs/kit";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { type Cookies, isHttpError, isRedirect } from "@sveltejs/kit";
 import type { Session, UserGuild } from "#lib/models/index.ts";
 import { requireAdmin, requireSession } from "./access.ts";
 import { getUserGuilds } from "./discord/guilds.ts";
@@ -11,7 +11,7 @@ vi.mock("./session.ts", () => ({ deleteSessionCookie: vi.fn() }));
 const session: Session = { userId: "1", name: "a", avatar: null, accessToken: "token", expiresAt: 0 };
 const guilds: UserGuild[] = [
     { id: "10", name: "admin here", icon: null, isAdmin: true },
-    { id: "11", name: "member here", icon: null, isAdmin: false },
+    { id: "11", name: "member here", icon: null, isAdmin: false }
 ];
 const cookies = {} as Cookies;
 
@@ -19,7 +19,7 @@ function event(current: Session | null) {
     return {
         locals: { session: current, theme: "system" as const },
         cookies,
-        url: new URL("http://localhost/configuration/10/alerts?/save"),
+        url: new URL("http://localhost/configuration/10/alerts?/save")
     };
 }
 
@@ -28,7 +28,7 @@ async function thrown(promise: Promise<unknown>): Promise<unknown> {
         () => {
             throw new Error("did not throw");
         },
-        (err: unknown) => err,
+        (err: unknown) => err
     );
 }
 
@@ -63,7 +63,7 @@ describe("requireAdmin", () => {
         expect(deleteSessionCookie).toHaveBeenCalledWith(cookies);
     });
 
-    it.each(["11", "999", "../10"])("forbids %s", async (guildId) => {
+    it.each(["11", "999", "../10"])("forbids %s", async guildId => {
         const err = await thrown(requireAdmin(event(session), guildId));
 
         expect(isHttpError(err, 403)).toBe(true);

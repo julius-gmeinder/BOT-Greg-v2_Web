@@ -1,5 +1,4 @@
 import { DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET } from "$app/env/private";
-
 import logger from "#lib/server/logger.ts";
 
 const apiUrl = "https://discord.com/api/v10";
@@ -11,7 +10,7 @@ export function buildLoginUrl(state: string, redirectUri: string): string {
         response_type: "code",
         scope: "identify guilds",
         redirect_uri: redirectUri,
-        state,
+        state
     });
 
     return `https://discord.com/oauth2/authorize?${params.toString()}`;
@@ -19,16 +18,19 @@ export function buildLoginUrl(state: string, redirectUri: string): string {
 
 export async function exchangeCode(
     code: string,
-    redirectUri: string,
+    redirectUri: string
 ): Promise<{ accessToken: string; expiresAt: number }> {
     const res = await postForm("/oauth2/token", { grant_type: "authorization_code", code, redirect_uri: redirectUri });
 
-    if (!res.ok) throw new Error(`discord answered the code exchange with ${res.status}`);
+    if (!res.ok) {
+        throw new Error(`discord answered the code exchange with ${res.status}`);
+    }
 
     const body = (await res.json()) as { access_token?: unknown; expires_in?: unknown };
 
-    if (typeof body.access_token !== "string" || typeof body.expires_in !== "number")
+    if (typeof body.access_token !== "string" || typeof body.expires_in !== "number") {
         throw new Error("discord answered the code exchange without a token");
+    }
 
     return { accessToken: body.access_token, expiresAt: Date.now() + body.expires_in * 1000 };
 }
@@ -38,7 +40,9 @@ export async function revokeToken(token: string): Promise<void> {
     try {
         const res = await postForm("/oauth2/token/revoke", { token, token_type_hint: "access_token" });
 
-        if (!res.ok) logger.warn("login", `unable to revoke a token, discord answered with ${res.status}`);
+        if (!res.ok) {
+            logger.warn("login", `unable to revoke a token, discord answered with ${res.status}`);
+        }
     } catch (err) {
         logger.error("login", "unable to revoke a token", err);
     }
@@ -47,10 +51,12 @@ export async function revokeToken(token: string): Promise<void> {
 export async function getUser(token: string): Promise<{ id: string; name: string; avatar: string | null }> {
     const res = await fetch(`${apiUrl}/users/@me`, {
         headers: { Authorization: `Bearer ${token}` },
-        signal: AbortSignal.timeout(timeoutMs),
+        signal: AbortSignal.timeout(timeoutMs)
     });
 
-    if (!res.ok) throw new Error(`discord answered the user request with ${res.status}`);
+    if (!res.ok) {
+        throw new Error(`discord answered the user request with ${res.status}`);
+    }
 
     const user = (await res.json()) as {
         id?: unknown;
@@ -59,13 +65,14 @@ export async function getUser(token: string): Promise<{ id: string; name: string
         avatar?: unknown;
     };
 
-    if (typeof user.id !== "string" || typeof user.username !== "string")
+    if (typeof user.id !== "string" || typeof user.username !== "string") {
         throw new Error("discord answered the user request without a user");
+    }
 
     return {
         id: user.id,
         name: typeof user.global_name === "string" ? user.global_name : user.username,
-        avatar: typeof user.avatar === "string" ? user.avatar : null,
+        avatar: typeof user.avatar === "string" ? user.avatar : null
     };
 }
 
@@ -76,8 +83,8 @@ function postForm(path: string, fields: Record<string, string>): Promise<Respons
         body: new URLSearchParams({
             ...fields,
             client_id: DISCORD_CLIENT_ID,
-            client_secret: DISCORD_CLIENT_SECRET,
+            client_secret: DISCORD_CLIENT_SECRET
         }),
-        signal: AbortSignal.timeout(timeoutMs),
+        signal: AbortSignal.timeout(timeoutMs)
     });
 }

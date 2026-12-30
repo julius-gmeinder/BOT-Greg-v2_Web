@@ -7,11 +7,13 @@ const timeout = 10_000;
 // waiting longer would leave the page hanging
 const maxRetryAfter = 5;
 
-export const discordUnreachable = "Discord isnt reachable right now, please try again in a moment";
+const discordUnreachable = "Discord isnt reachable right now, please try again in a moment";
 
 // ids from urls and forms end up in request paths, "../" must not get there
 export function pathId(id: string): string {
-    if (!/^\d{1,22}$/.test(id)) throw new Error("invalid discord id");
+    if (!/^\d{1,22}$/.test(id)) {
+        throw new Error("invalid discord id");
+    }
 
     return encodeURIComponent(id);
 }
@@ -35,8 +37,13 @@ export async function readGuildData<T>(path: string): Promise<T> {
         return fail(`GET ${path} failed`, err);
     }
 
-    if (res.status === 403 || res.status === 404) error(404, "Greg isnt on this server", { code: "gregMissing" });
-    if (!res.ok) return fail(`GET ${path} answered ${res.status}`);
+    if (res.status === 403 || res.status === 404) {
+        error(404, "Greg isnt on this server", { code: "gregMissing" });
+    }
+
+    if (!res.ok) {
+        return fail(`GET ${path} answered ${res.status}`);
+    }
 
     try {
         data = (await res.json()) as T;
@@ -55,17 +62,20 @@ export function fail(message: string, err?: unknown): never {
 async function request(method: string, path: string, authorization: string, body?: unknown): Promise<Response> {
     const res = await send(method, path, authorization, body);
 
-    if (res.status !== 429) return res;
+    if (res.status !== 429) {
+        return res;
+    }
 
     const retryAfter = await readRetryAfter(res);
 
     if (retryAfter === null || retryAfter > maxRetryAfter) {
         logger.warn("discord", `${method} ${path} is rate limited, not retrying`);
+
         return res;
     }
 
     logger.warn("discord", `${method} ${path} is rate limited, retrying in ${retryAfter}s`);
-    await new Promise((resolve) => setTimeout(resolve, retryAfter * 1000));
+    await new Promise(resolve => setTimeout(resolve, retryAfter * 1000));
 
     return send(method, path, authorization, body);
 }
@@ -73,14 +83,16 @@ async function request(method: string, path: string, authorization: string, body
 async function send(method: string, path: string, authorization: string, body?: unknown): Promise<Response> {
     const headers: Record<string, string> = { Authorization: authorization };
 
-    if (body !== undefined) headers["Content-Type"] = "application/json";
+    if (body !== undefined) {
+        headers["Content-Type"] = "application/json";
+    }
 
     try {
         return await fetch(baseUrl + path, {
             method,
             headers,
             body: body === undefined ? undefined : JSON.stringify(body),
-            signal: AbortSignal.timeout(timeout),
+            signal: AbortSignal.timeout(timeout)
         });
     } catch {
         // the original error is dropped on purpose, it must never carry the token into the logs

@@ -1,7 +1,7 @@
 <script lang="ts">
-    import LoaderCircle from "~icons/ph/circle-notch-bold";
     import type { Component, Snippet } from "svelte";
     import type { HTMLAnchorAttributes, HTMLButtonAttributes, SvelteHTMLElements } from "svelte/elements";
+    import Spinner from "#lib/components/ui/spinner.svelte";
 
     type Icon = Component<SvelteHTMLElements["svg"]>;
 
@@ -35,7 +35,7 @@
 
 {#snippet content()}
     {#if loading}
-        <span class="spinner" aria-hidden="true"><LoaderCircle /></span>
+        <Spinner />
     {/if}
     <span class="content">
         {#if Icon && !loading}
@@ -73,13 +73,15 @@
 
 <style>
     .button {
-        --button-bg: var(--color-surface);
-        --button-bg-hover: var(--color-surface-hover);
-        --button-bg-active: var(--color-surface-active);
+        /* no borders in the light theme: grey, because buttons also sit on white cards */
+        --button-bg: light-dark(var(--color-surface-active), var(--color-surface));
+        --button-bg-hover: light-dark(var(--paper-200), var(--color-surface-subtle));
+        --button-bg-active: light-dark(var(--paper-250), var(--color-surface-active));
         --button-text: var(--color-text);
         /* stronger than the border of a card, buttons also sit on cards */
-        --button-border: light-dark(var(--stone-300), var(--stone-700));
-        --button-border-hover: var(--color-border-hover);
+        --button-border: light-dark(transparent, var(--stone-700));
+        --button-border-hover: light-dark(transparent, var(--color-border-hover));
+        --button-shadow: var(--shadow-resting);
         --button-height: var(--size-control-m);
         --button-padding: var(--space-4);
         --button-font-family: var(--font-sans);
@@ -93,7 +95,7 @@
         --button-icon-size: var(--size-icon-m);
         --button-opacity-disabled: var(--opacity-disabled);
         --button-duration: var(--duration-fast);
-        --button-duration-spin: var(--duration-spin);
+        --spinner-size: var(--button-icon-size);
 
         display: inline-flex;
         flex-shrink: 0;
@@ -105,6 +107,7 @@
         border: var(--button-border-width) solid var(--button-border);
         border-radius: var(--button-radius);
         background: var(--button-bg);
+        box-shadow: var(--button-shadow);
         color: var(--button-text);
         font-family: var(--button-font-family);
         font-style: var(--button-font-style);
@@ -144,8 +147,8 @@
         --button-bg-hover: var(--color-accent-hover);
         --button-bg-active: var(--color-accent-hover);
         --button-text: var(--color-accent-text);
-        --button-border: var(--color-accent-border);
-        --button-border-hover: var(--color-accent-border);
+        --button-border: light-dark(transparent, var(--color-accent-border));
+        --button-border-hover: light-dark(transparent, var(--color-accent-border));
         --button-font-family: var(--font-display);
         --button-font-style: var(--font-style-display);
         --button-text-transform: var(--text-transform-display);
@@ -167,6 +170,7 @@
         --button-bg: transparent;
         --button-border: transparent;
         --button-border-hover: transparent;
+        --button-shadow: none;
     }
 
     .danger {
@@ -191,20 +195,8 @@
         gap: var(--button-gap);
     }
 
-    .content :global(svg),
-    .spinner :global(svg) {
+    .content :global(svg) {
         width: var(--button-icon-size);
         height: var(--button-icon-size);
-    }
-
-    .spinner {
-        display: inline-flex;
-        animation: spin var(--button-duration-spin) linear infinite;
-    }
-
-    @keyframes spin {
-        to {
-            rotate: 360deg;
-        }
     }
 </style>

@@ -9,7 +9,7 @@ const fetchMock = vi.fn<typeof fetch>();
 const roles = [
     { id: "10", name: "@everyone", color: 0, position: 0, permissions: "3072" },
     { id: "21", name: "boost", color: 5, position: 1, permissions: "0", tags: { premium_subscriber: null } },
-    { id: "20", name: "mod", color: 0, position: 2, permissions: "0", tags: { bot_id: "1" } },
+    { id: "20", name: "mod", color: 0, position: 2, permissions: "0", tags: { bot_id: "1" } }
 ];
 
 function channel(id: string, type: number, position: number, parent: string | null = null, deny = "0") {
@@ -19,7 +19,7 @@ function channel(id: string, type: number, position: number, parent: string | nu
         type,
         position,
         parent_id: parent,
-        permission_overwrites: [{ id: "10", type: 0, allow: "0", deny }],
+        permission_overwrites: [{ id: "10", type: 0, allow: "0", deny }]
     };
 }
 
@@ -43,12 +43,19 @@ describe("getTextChannels", () => {
             channel("4", 0, 1, "2", "2048"),
             channel("5", 0, 0, "2"),
             channel("6", 0, 7),
-            channel("7", 2, 0),
+            channel("7", 2, 0)
         ];
-        fetchMock.mockImplementation((input) => {
+        fetchMock.mockImplementation(input => {
             const url = input as string;
-            if (url.endsWith("/channels")) return Promise.resolve(Response.json(channels));
-            if (url.endsWith("/roles")) return Promise.resolve(Response.json(roles));
+
+            if (url.endsWith("/channels")) {
+                return Promise.resolve(Response.json(channels));
+            }
+
+            if (url.endsWith("/roles")) {
+                return Promise.resolve(Response.json(roles));
+            }
+
             return Promise.resolve(Response.json({ user: { id: "42" }, roles: [] }));
         });
 
@@ -56,7 +63,7 @@ describe("getTextChannels", () => {
             { id: "6", name: "c6", canSend: true },
             { id: "5", name: "c5", canSend: true },
             { id: "4", name: "c4", canSend: false },
-            { id: "3", name: "c3", canSend: true },
+            { id: "3", name: "c3", canSend: true }
         ]);
     });
 });
@@ -67,8 +74,8 @@ describe("getRoles", () => {
 
         const result = await getRoles("10");
 
-        expect(result.map((role) => role.id)).toEqual(["20", "21", "10"]);
-        expect(result.map((role) => role.isBooster)).toEqual([false, true, false]);
+        expect(result.map(role => role.id)).toEqual(["20", "21", "10"]);
+        expect(result.map(role => role.isBooster)).toEqual([false, true, false]);
     });
 });
 
@@ -80,7 +87,7 @@ describe("createRole", () => {
         expect(JSON.parse(fetchMock.mock.calls[0][1]?.body as string)).toEqual({
             name: "Alerts",
             color: 0xfbac18,
-            permissions: "0",
+            permissions: "0"
         });
     });
 

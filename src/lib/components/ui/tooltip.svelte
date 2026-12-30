@@ -24,12 +24,15 @@
     }
 
     function toggleOnTap() {
-        if (tapped) open = !tapped.wasOpen;
+        if (tapped) {
+            open = !tapped.wasOpen;
+        }
+
         tapped = null;
     }
 
     // only add a tab stop if the content has none of its own
-    const detect: Attachment = (node) => {
+    const detect: Attachment = node => {
         hasFocusable = node.querySelector(focusable) !== null;
     };
 </script>
@@ -43,11 +46,11 @@
                     class="tooltip-trigger"
                     {...{ tabindex: hasFocusable ? undefined : 0 }}
                     aria-describedby="{id}-text"
-                    onpointerdown={(event) => {
+                    onpointerdown={event => {
                         rememberTap(event);
                         (props.onpointerdown as (event: PointerEvent) => void)(event);
                     }}
-                    onclick={(event) => {
+                    onclick={event => {
                         (props.onclick as (event: MouseEvent) => void)(event);
                         toggleOnTap();
                     }}
@@ -60,7 +63,13 @@
             {/snippet}
         </Tooltip.Trigger>
         <Tooltip.Portal>
-            <Tooltip.Content class="tooltip-content" side="bottom" align="start" sideOffset={8} collisionPadding={8}>
+            <Tooltip.Content
+                class="popup tooltip-content"
+                side="bottom"
+                align="start"
+                sideOffset={8}
+                collisionPadding={8}
+            >
                 {text}
             </Tooltip.Content>
         </Tooltip.Portal>
@@ -72,11 +81,7 @@
 <style>
     /* rendered in a portal, so the vars live on :root */
     :global(:root) {
-        --tooltip-bg: var(--color-surface);
-        --tooltip-border: var(--color-border-hover);
-        --tooltip-shadow: var(--shadow-popup);
         --tooltip-text: var(--color-text);
-        --tooltip-radius: var(--radius-l);
         --tooltip-padding: var(--space-2) var(--space-3);
         --tooltip-size: var(--font-size-s);
         --tooltip-max-width: var(--size-tooltip-max);
@@ -88,13 +93,8 @@
     }
 
     :global(.tooltip-content) {
-        z-index: var(--layer-popup);
         max-width: var(--tooltip-max-width);
         padding: var(--tooltip-padding);
-        border: var(--border-width) solid var(--tooltip-border);
-        border-radius: var(--tooltip-radius);
-        background: var(--tooltip-bg);
-        box-shadow: var(--tooltip-shadow);
         color: var(--tooltip-text);
         font-size: var(--tooltip-size);
         line-height: var(--line-height-normal);

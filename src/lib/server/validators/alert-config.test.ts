@@ -3,7 +3,11 @@ import { validateAlertConfig } from "./alert-config.ts";
 
 function form(fields: Record<string, string>): FormData {
     const data = new FormData();
-    for (const [key, value] of Object.entries(fields)) data.set(key, value);
+
+    for (const [key, value] of Object.entries(fields)) {
+        data.set(key, value);
+    }
+
     return data;
 }
 
@@ -17,11 +21,11 @@ describe("validateAlertConfig", () => {
     it("turns empty and missing fields into null", () => {
         expect(validateAlertConfig(form({ matchChannelId: "" }))).toEqual({
             matchAlertChannelDiscordId: null,
-            resultAlertChannelDiscordId: null,
+            resultAlertChannelDiscordId: null
         });
     });
 
-    it.each(["abc", "12a", " 12", "-1", "1".repeat(23)])("rejects %j", (id) => {
+    it.each(["abc", "12a", " 12", "-1", "1".repeat(23)])("rejects %j", id => {
         expect(typeof validateAlertConfig(form({ matchChannelId: id }))).toBe("string");
         expect(typeof validateAlertConfig(form({ resultChannelId: id }))).toBe("string");
     });

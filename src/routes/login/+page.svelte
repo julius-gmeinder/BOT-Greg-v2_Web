@@ -1,10 +1,10 @@
 <script lang="ts">
-    import LogIn from "~icons/ph/sign-in-bold";
-    import { onMount } from "svelte";
     import { refreshAll } from "$app/navigation";
-    import Island from "#lib/components/island.svelte";
-    import PageMeta from "#lib/components/page-meta.svelte";
-    import SiteHeader from "#lib/components/site-header.svelte";
+    import { onMount } from "svelte";
+    import LogIn from "~icons/ph/sign-in-bold";
+    import Island from "#lib/components/layout/island.svelte";
+    import PageMeta from "#lib/components/layout/page-meta.svelte";
+    import SiteHeader from "#lib/components/layout/site-header.svelte";
     import Button from "#lib/components/ui/button.svelte";
     import type { PageProps } from "./$types";
 
@@ -12,7 +12,9 @@
 
     // the session ended while the website was open, the layout still has the old profile
     onMount(() => {
-        if (data.profile) void refreshAll();
+        if (data.profile) {
+            void refreshAll();
+        }
     });
 </script>
 

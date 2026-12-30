@@ -1,4 +1,4 @@
-export type Toast = {
+type Toast = {
     id: number;
     type: "success" | "error";
     message: string;
@@ -13,7 +13,9 @@ let nextId = 0;
 
 export function showToast({ type, message }: Omit<Toast, "id">): void {
     // the list is shared by all requests on the server, so nothing gets added there
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined") {
+        return;
+    }
 
     const id = nextId++;
     toasts.push({ id, type, message });
@@ -31,6 +33,9 @@ export function stopToastTimer(id: number): void {
 
 export function dismissToast(id: number): void {
     stopToastTimer(id);
-    const index = toasts.findIndex((toast) => toast.id === id);
-    if (index !== -1) toasts.splice(index, 1);
+    const index = toasts.findIndex(toast => toast.id === id);
+
+    if (index !== -1) {
+        toasts.splice(index, 1);
+    }
 }

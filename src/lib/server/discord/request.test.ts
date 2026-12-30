@@ -92,7 +92,7 @@ describe("pathId", () => {
         expect(pathId("1290620623470465034")).toBe("1290620623470465034");
     });
 
-    it.each(["", "a", "1/../2", "1?x=1", "..", "1".repeat(23)])("rejects %j", (id) => {
+    it.each(["", "a", "1/../2", "1?x=1", "..", "1".repeat(23)])("rejects %j", id => {
         expect(() => pathId(id)).toThrow();
     });
 });

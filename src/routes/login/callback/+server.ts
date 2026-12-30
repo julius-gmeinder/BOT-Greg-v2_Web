@@ -1,15 +1,13 @@
 import { timingSafeEqual } from "node:crypto";
 import { error, redirect } from "@sveltejs/kit";
 import { dev } from "$app/env";
-
 import type { Session } from "#lib/models/index.ts";
 import { exchangeCode, getUser } from "#lib/server/discord/oauth.ts";
 import logger from "#lib/server/logger.ts";
 import { setSessionCookie } from "#lib/server/session.ts";
 import { validateReturnTo } from "#lib/server/validators/return-to.ts";
-
 import { getRedirectUri } from "../redirect-uri.ts";
-import { STATE_COOKIE, type LoginState } from "../state.ts";
+import { type LoginState, STATE_COOKIE } from "../state.ts";
 import type { RequestHandler } from "./$types";
 
 const maxSessionMs = 7 * 24 * 60 * 60 * 1000;
@@ -20,13 +18,16 @@ export const GET: RequestHandler = async ({ cookies, url }) => {
     // a state is only good for one try
     cookies.delete(STATE_COOKIE, { path: "/", httpOnly: true, sameSite: "lax", secure: !dev });
 
-    if (!login || !isSameState(url.searchParams.get("state"), login.state))
+    if (!login || !isSameState(url.searchParams.get("state"), login.state)) {
         error(400, "This login link expired or is not valid. Please log in again.");
+    }
 
     const discordError = url.searchParams.get("error");
 
     // cancelled at discord
-    if (discordError === "access_denied") redirect(303, "/");
+    if (discordError === "access_denied") {
+        redirect(303, "/");
+    }
 
     const code = url.searchParams.get("code");
 
@@ -50,7 +51,7 @@ async function createSession(code: string): Promise<Session> {
             name: user.name,
             avatar: user.avatar,
             accessToken: token.accessToken,
-            expiresAt: Math.min(token.expiresAt, Date.now() + maxSessionMs),
+            expiresAt: Math.min(token.expiresAt, Date.now() + maxSessionMs)
         };
     } catch (err) {
         logger.error("login", "unable to log a user in", err);
@@ -63,12 +64,16 @@ function unreachable(): never {
 }
 
 function readState(value: string | undefined): LoginState | null {
-    if (!value) return null;
+    if (!value) {
+        return null;
+    }
 
     try {
         const login = JSON.parse(value) as Partial<LoginState> | null;
 
-        if (typeof login?.state !== "string" || !login.state || typeof login.returnTo !== "string") return null;
+        if (typeof login?.state !== "string" || !login.state || typeof login.returnTo !== "string") {
+            return null;
+        }
 
         return { state: login.state, returnTo: login.returnTo };
     } catch {

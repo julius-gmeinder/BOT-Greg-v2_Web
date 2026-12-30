@@ -55,9 +55,11 @@
 <style>
     .card {
         --card-bg: var(--color-surface);
-        --card-bg-hover: var(--color-surface-hover);
+        --card-bg-hover: var(--color-surface-raised);
         --card-border: var(--color-border);
         --card-border-hover: var(--color-border-hover);
+        --card-shadow: var(--shadow-resting);
+        --card-shadow-hover: var(--shadow-raised);
         --card-radius: var(--radius-l);
         --card-padding: var(--space-5);
         --card-gap: var(--space-4);
@@ -76,6 +78,7 @@
         border: var(--border-width) solid var(--card-border);
         border-radius: var(--card-radius);
         background: var(--card-bg);
+        box-shadow: var(--card-shadow);
         color: inherit;
         text-decoration: none;
     }
@@ -83,12 +86,14 @@
     .link {
         transition:
             background-color var(--card-duration),
-            border-color var(--card-duration);
+            border-color var(--card-duration),
+            box-shadow var(--card-duration);
     }
 
     .link:hover {
         border-color: var(--card-border-hover);
         background: var(--card-bg-hover);
+        box-shadow: var(--card-shadow-hover);
     }
 
     .header {

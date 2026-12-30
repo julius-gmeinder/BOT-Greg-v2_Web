@@ -1,9 +1,9 @@
 <script lang="ts">
     import { Command, Popover, Select } from "bits-ui";
-    import Check from "~icons/ph/check-bold";
-    import ChevronDown from "~icons/ph/caret-down-bold";
-    import Search from "~icons/ph/magnifying-glass-bold";
     import type { Snippet } from "svelte";
+    import ChevronDown from "~icons/ph/caret-down-bold";
+    import Check from "~icons/ph/check-bold";
+    import Search from "~icons/ph/magnifying-glass-bold";
     import { matchesName } from "#lib/utils/search.ts";
 
     type Option = { value: string; label: string; hint?: string; icon?: Snippet };
@@ -31,22 +31,25 @@
         name,
         error,
         searchable = false,
-        text,
+        text
     }: Props = $props();
 
     const id = $props.id();
 
-    const selected = $derived(options.find((option) => option.value === value));
-    const items = $derived(options.map((option) => ({ value: option.value, label: option.label })));
+    const selected = $derived(options.find(option => option.value === value));
+    const items = $derived(options.map(option => ({ value: option.value, label: option.label })));
 
     let open = $state(false);
     let query = $state("");
     // the option the arrow keys are on
     let highlighted = $state("");
-    const found = $derived(options.filter((option) => matchesName(option.label, query)));
+    const found = $derived(options.filter(option => matchesName(option.label, query)));
 
     function onOpenChange(next: boolean) {
-        if (!next) return;
+        if (!next) {
+            return;
+        }
+
         query = "";
         highlighted = value;
     }
@@ -55,7 +58,10 @@
     function showSelected(isOpen: boolean) {
         const list = document.getElementById(`${id}-list`);
         const item = list?.querySelector("[data-selected]");
-        if (!isOpen || !list || !item) return;
+
+        if (!isOpen || !list || !item) {
+            return;
+        }
 
         const { top, height } = item.getBoundingClientRect();
         list.scrollTop += top + height / 2 - (list.getBoundingClientRect().top + list.clientHeight / 2);
@@ -118,7 +124,7 @@
             </Popover.Trigger>
             <Popover.Portal>
                 <Popover.Content
-                    class="select-content select-content-searchable"
+                    class="popup select-content select-content-searchable"
                     align="start"
                     sideOffset={4}
                     collisionPadding={8}
@@ -145,7 +151,7 @@
                         <Command.List id="{id}-list" class="select-list" aria-label={label}>
                             {#each found as option (option.value)}
                                 <Command.Item
-                                    class={["select-item", { "select-item-current": option.value === value }]}
+                                    class={["popup-item", { "popup-item-current": option.value === value }]}
                                     value={option.value}
                                     onSelect={() => pick(option.value)}
                                 >
@@ -173,11 +179,11 @@
                 {@render triggerContent()}
             </Select.Trigger>
             <Select.Portal>
-                <Select.Content class="select-content" sideOffset={4} collisionPadding={8}>
+                <Select.Content class="popup select-content" sideOffset={4} collisionPadding={8}>
                     <Select.Viewport class="select-viewport">
                         {#each options as option (option.value)}
                             <Select.Item
-                                class={["select-item", { "select-item-current": option.value === value }]}
+                                class={["popup-item", { "popup-item-current": option.value === value }]}
                                 value={option.value}
                                 label={option.label}
                             >
@@ -204,14 +210,7 @@
 <style>
     /* the list is rendered in a portal, so its vars live on :root */
     :global(:root) {
-        --select-content-bg: var(--color-surface);
-        --select-content-border: var(--color-border-hover);
-        --select-content-radius: var(--radius-l);
-        --select-content-shadow: var(--shadow-popup);
         --select-content-max-height: var(--size-popup-max);
-        --select-item-bg-current: var(--color-surface-subtle);
-        /* one step more than the current one, so it is visible there too */
-        --select-item-bg-hover: var(--color-surface-active);
         --select-item-check: var(--color-selected);
         --select-item-text: var(--color-text);
         --select-item-hint-text: var(--color-text-muted);
@@ -266,6 +265,7 @@
         background: var(--select-trigger-bg);
         line-height: var(--line-height-tight);
         text-align: start;
+        transition: background-color var(--duration-fast);
     }
 
     .select :global(.select-trigger:hover:not(:disabled)) {
@@ -326,15 +326,10 @@
     }
 
     :global(.select-content) {
-        z-index: var(--layer-popup);
         width: var(--bits-select-anchor-width);
         min-width: var(--bits-select-anchor-width);
         max-height: min(var(--select-content-max-height), var(--bits-select-content-available-height));
         overflow: hidden;
-        border: var(--border-width) solid var(--select-content-border);
-        border-radius: var(--select-content-radius);
-        background: var(--select-content-bg);
-        box-shadow: var(--select-content-shadow);
     }
 
     /* the search field stays, only the list below scrolls */
@@ -389,26 +384,9 @@
         overflow-y: auto;
     }
 
-    :global(.select-item) {
-        display: flex;
-        align-items: center;
-        gap: var(--select-item-gap);
-        min-height: var(--select-item-min-height);
-        padding: var(--select-item-padding);
-        color: var(--select-item-text);
-        line-height: var(--line-height-tight);
-        cursor: pointer;
-        user-select: none;
-        outline: none;
-    }
-
-    :global(.select-item-current) {
-        background: var(--select-item-bg-current);
-    }
-
-    :global(.select-item[data-highlighted]),
-    :global(.select-list .select-item[data-selected]) {
-        background: var(--select-item-bg-hover);
+    /* the command list calls the option the arrow keys are on selected, not highlighted */
+    :global(.select-list .popup-item[data-selected]) {
+        background: var(--popup-item-bg-hover);
     }
 
     .select-item-text {

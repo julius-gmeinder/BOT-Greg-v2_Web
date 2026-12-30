@@ -18,7 +18,7 @@ export async function getMatches(guildId: string): Promise<ScheduleMatch[]> {
         teamY: teamY?.name ?? null,
         event: eventName,
         startsAt: toUtc(dateTime),
-        isLive,
+        isLive
     }));
 }
 

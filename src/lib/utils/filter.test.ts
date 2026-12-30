@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import type { FilterProps } from "#lib/models/index.ts";
 import {
     buildFilterName,
-    buildFilterTitle,
     buildFilterRoleName,
+    buildFilterTitle,
     getTierName,
     isDefaultFilter,
-    maxFilters,
+    maxFilters
 } from "./filter.ts";
 
 const empty: FilterProps = { team: null, event: null, eventTier: null, vrsRank: null, hltvCoverage: null };
@@ -48,7 +48,7 @@ describe("buildFilterTitle", () => {
     it.each([
         [0, "Major"],
         [1, "S-Tier or higher"],
-        [null, "All matches"],
+        [null, "All matches"]
     ])("says that better tiers fit too (tier %s)", (eventTier, title) => {
         const filter = { team: null, event: null, eventTier, vrsRank: null, hltvCoverage: null };
 

@@ -48,9 +48,9 @@ describe("api endpoints", () => {
             () => addRoleLink("1", "2", "3"),
             "POST",
             "RoleLinks",
-            { guildDiscordId: "1", botRoleDiscordId: "2", linkedRoleDiscordId: "3" },
+            { guildDiscordId: "1", botRoleDiscordId: "2", linkedRoleDiscordId: "3" }
         ],
-        [() => deleteRoleLink("2", "3"), "DELETE", "RoleLinks", { botRoleDiscordId: "2", linkedRoleDiscordId: "3" }],
+        [() => deleteRoleLink("2", "3"), "DELETE", "RoleLinks", { botRoleDiscordId: "2", linkedRoleDiscordId: "3" }]
     ])("calls %s", async (call, method, url, body) => {
         await call();
 
@@ -65,7 +65,7 @@ describe("api endpoints", () => {
             censorResults: false,
             roleManagement: true,
             alertRoleDiscordId: "5",
-            filterRoles: [{ filterId: "f", roleDiscordId: "6" }],
+            filterRoles: [{ filterId: "f", roleDiscordId: "6" }]
         };
 
         await setSettings("1", settings);
@@ -94,13 +94,13 @@ describe("api endpoints", () => {
             teamX: { name: "NaVi", players: [] },
             teamY: null,
             isLive: false,
-            eventName: "Major",
+            eventName: "Major"
         };
         fetchMock.mockResolvedValue(
             Response.json([
                 { ...base, dateTime: "2026-01-01T18:00:00" },
-                { ...base, dateTime: "2026-01-01T18:00:00Z" },
-            ]),
+                { ...base, dateTime: "2026-01-01T18:00:00Z" }
+            ])
         );
 
         const match = { teamX: "NaVi", teamY: null, event: "Major", startsAt: "2026-01-01T18:00:00Z", isLive: false };
@@ -122,7 +122,7 @@ describe("api endpoints", () => {
         [() => addFilter("1", props, null), "limit", "20 filters"],
         [() => addFilter("1", props, null), "duplicate", "filter"],
         [() => addRoleLink("1", "2", "3"), "limit", "20 role links"],
-        [() => addRoleLink("1", "2", "3"), "duplicate", "linked"],
+        [() => addRoleLink("1", "2", "3"), "duplicate", "linked"]
     ])("has a specific text (%#)", async (call, code, text) => {
         fetchMock.mockResolvedValue(new Response(code, { status: 409 }));
 
