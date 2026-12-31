@@ -30,8 +30,8 @@ export async function getGuildSummary(guildId: string): Promise<GuildSummary | n
         ]);
 
         return {
-            matchAlerts: getAlertState(config.matchAlertChannelDiscordId, settings),
-            resultAlerts: getAlertState(config.resultAlertChannelDiscordId, settings),
+            matchAlerts: getAlertState(config.matchAlertsChannelDiscordId, settings),
+            resultAlerts: getAlertState(config.resultAlertsChannelDiscordId, settings),
             filterCount: filters.length
         };
     } catch {

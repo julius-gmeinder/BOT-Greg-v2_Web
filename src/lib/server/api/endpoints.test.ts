@@ -75,7 +75,7 @@ describe("api endpoints", () => {
     });
 
     it("never sends the alert role with the alert config", async () => {
-        const config = { matchAlertChannelDiscordId: "2", resultAlertChannelDiscordId: null };
+        const config = { matchAlertsChannelDiscordId: "2", resultAlertsChannelDiscordId: null };
 
         await setAlertConfig("1", { ...config, alertRoleDiscordId: "9" } as typeof config);
 

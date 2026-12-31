@@ -19,8 +19,8 @@ const settings: GuildSettings = {
 
 beforeEach(() => {
     vi.mocked(getAlertConfig).mockResolvedValue({
-        matchAlertChannelDiscordId: "1",
-        resultAlertChannelDiscordId: null,
+        matchAlertsChannelDiscordId: "1",
+        resultAlertsChannelDiscordId: null,
         alertRoleDiscordId: null
     });
     vi.mocked(getSettings).mockResolvedValue(settings);

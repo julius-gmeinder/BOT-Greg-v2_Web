@@ -31,10 +31,10 @@ export function getSetupStatus(input: SetupInput): StatusItem[] {
 }
 
 function getAlertProblems({ config, channels, settings }: SetupInput): StatusItem[] {
-    const { matchAlertChannelDiscordId, resultAlertChannelDiscordId } = config;
+    const { matchAlertsChannelDiscordId, resultAlertsChannelDiscordId } = config;
 
     // nothing gets sent at all, so this is the only thing that matters
-    if (matchAlertChannelDiscordId === null && resultAlertChannelDiscordId === null) {
+    if (matchAlertsChannelDiscordId === null && resultAlertsChannelDiscordId === null) {
         return [
             {
                 id: "alertsOff",
@@ -47,8 +47,8 @@ function getAlertProblems({ config, channels, settings }: SetupInput): StatusIte
     }
 
     const items = [
-        ...getChannelProblems("match alerts", matchAlertChannelDiscordId, channels),
-        ...getChannelProblems("result alerts", resultAlertChannelDiscordId, channels)
+        ...getChannelProblems("match alerts", matchAlertsChannelDiscordId, channels),
+        ...getChannelProblems("result alerts", resultAlertsChannelDiscordId, channels)
     ];
 
     if (settings.alertsPaused) {

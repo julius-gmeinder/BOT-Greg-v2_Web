@@ -29,7 +29,7 @@ const filter = (event: string, eventEnded: boolean): Filter => ({
 function input(changes: Partial<SetupInput> = {}): SetupInput {
     return {
         guildId: "guild",
-        config: { matchAlertChannelDiscordId: "1", resultAlertChannelDiscordId: null, alertRoleDiscordId: "alert" },
+        config: { matchAlertsChannelDiscordId: "1", resultAlertsChannelDiscordId: null, alertRoleDiscordId: "alert" },
         channels: [
             { id: "1", name: "matches", canSend: true },
             { id: "2", name: "locked", canSend: false }
@@ -56,8 +56,8 @@ function titles(changes: Partial<SetupInput> = {}) {
 function channels(match: string | null, result: string | null): Partial<SetupInput> {
     return {
         config: {
-            matchAlertChannelDiscordId: match,
-            resultAlertChannelDiscordId: result,
+            matchAlertsChannelDiscordId: match,
+            resultAlertsChannelDiscordId: result,
             alertRoleDiscordId: "alert"
         }
     };

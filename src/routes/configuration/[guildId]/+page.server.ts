@@ -51,8 +51,8 @@ export const load: PageServerLoad = async event => {
             member,
             gregRoleIds
         }),
-        matchAlerts: getAlert(config.matchAlertChannelDiscordId),
-        resultAlerts: getAlert(config.resultAlertChannelDiscordId),
+        matchAlerts: getAlert(config.matchAlertsChannelDiscordId),
+        resultAlerts: getAlert(config.resultAlertsChannelDiscordId),
         filterCount: filters.length,
         roleLinkCount: links.size,
         roleManagement: settings.roleManagement

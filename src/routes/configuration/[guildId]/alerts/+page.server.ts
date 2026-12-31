@@ -24,11 +24,11 @@ export const load: PageServerLoad = async event => {
 
     return {
         preview,
-        matchState: getAlertState(config.matchAlertChannelDiscordId, settings),
-        resultState: getAlertState(config.resultAlertChannelDiscordId, settings),
+        matchState: getAlertState(config.matchAlertsChannelDiscordId, settings),
+        resultState: getAlertState(config.resultAlertsChannelDiscordId, settings),
         channels,
-        matchChannelId: config.matchAlertChannelDiscordId,
-        resultChannelId: config.resultAlertChannelDiscordId
+        matchChannelId: config.matchAlertsChannelDiscordId,
+        resultChannelId: config.resultAlertsChannelDiscordId
     };
 };
 
@@ -45,7 +45,7 @@ export const actions: Actions = {
 
         const [channels, current] = await Promise.all([getTextChannels(guildId), getAlertConfig(guildId)]);
         // only what changed gets checked, a deleted channel must not block saving the other one
-        const changed = (["matchAlertChannelDiscordId", "resultAlertChannelDiscordId"] as const)
+        const changed = (["matchAlertsChannelDiscordId", "resultAlertsChannelDiscordId"] as const)
             .filter(key => changes[key] !== current[key])
             .map(key => changes[key]);
 
@@ -71,7 +71,7 @@ async function isSaved(guildId: string, changes: AlertConfigChange): Promise<boo
     const saved = await getAlertConfig(guildId);
 
     return (
-        saved.matchAlertChannelDiscordId === changes.matchAlertChannelDiscordId &&
-        saved.resultAlertChannelDiscordId === changes.resultAlertChannelDiscordId
+        saved.matchAlertsChannelDiscordId === changes.matchAlertsChannelDiscordId &&
+        saved.resultAlertsChannelDiscordId === changes.resultAlertsChannelDiscordId
     );
 }

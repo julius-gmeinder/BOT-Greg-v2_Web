@@ -10,8 +10,8 @@ export function validateAlertConfig(form: FormData): AlertConfigChange | string 
 
     // empty = alerts are off
     return {
-        matchAlertChannelDiscordId: matchChannelId || null,
-        resultAlertChannelDiscordId: resultChannelId || null
+        matchAlertsChannelDiscordId: matchChannelId || null,
+        resultAlertsChannelDiscordId: resultChannelId || null
     };
 }
 

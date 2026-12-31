@@ -15,13 +15,13 @@ describe("validateAlertConfig", () => {
     it("accepts channel ids", () => {
         const result = validateAlertConfig(form({ matchChannelId: "123", resultChannelId: "9".repeat(22) }));
 
-        expect(result).toEqual({ matchAlertChannelDiscordId: "123", resultAlertChannelDiscordId: "9".repeat(22) });
+        expect(result).toEqual({ matchAlertsChannelDiscordId: "123", resultAlertsChannelDiscordId: "9".repeat(22) });
     });
 
     it("turns empty and missing fields into null", () => {
         expect(validateAlertConfig(form({ matchChannelId: "" }))).toEqual({
-            matchAlertChannelDiscordId: null,
-            resultAlertChannelDiscordId: null
+            matchAlertsChannelDiscordId: null,
+            resultAlertsChannelDiscordId: null
         });
     });
 
